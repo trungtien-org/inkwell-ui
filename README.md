@@ -109,13 +109,17 @@ Exposed MCP tools: `list_components`, `search_components`, `get_component`, `lis
 
 ---
 
-## What's Inside
+## What's Inside (101 Registry Items · 100% Live Interactive Showcase)
 
 - **Deterministic Sketch Engine (`packages/ui/src/lib/sketch-engine.ts`):** Mulberry32 seeded Bézier bowing, double-stroke overlaps, architectural corner overshoots, scanline hachure shading, wavy/brush underlines, and curved flowchart arrows — zero jitter on React re-renders.
-- **32 Accessible Base UI Components (`@base-ui/react`):** `Button`, `InkRippleButton`, `Card`, `Badge`, `Input`, `Textarea`, `Label`, `Checkbox`, `Switch`, `RadioGroup`, `Select`, `Slider`, `Tabs`, `Dialog`, `AlertDialog`, `Popover`, `Tooltip`, `DropdownMenu`, `Accordion`, `Collapsible`, `Progress`, `Avatar`, `Alert`, `Separator`, `Kbd`, `Skeleton`, `Spinner`, `Toast`, `ToggleGroup`, `Breadcrumb`, `Pagination`, `Sheet`, `CodeBlock`.
-- **45 Custom Hand-Drawn SVG Icons (`inkwell-ui/icons`):** Calligraphic round-cap icons including `FountainPenIcon`, `BrushIcon`, `SealStampIcon`, `LotusIcon`, `BambooIcon`, `ScrollIcon`, `CompassIcon`, `SketchbookIcon`, and full UI controls.
-- **18 Signature Illustrated Blocks, Studios & Full-App Templates:**
-  - `SketchBox` / `HandDrawnFrame`, `WatercolorWashCard`, `WoodblockSeal`, `DoodleUnderline`, `HighlighterMark`, `MarginNote`, `ComicPanelGrid` & `SpeechBubble`, `SketchFlowchart`, `LivingBotanicalCanvas` (auto-pauses off-screen & respects `prefers-reduced-motion`), `FlashcardDeck`, `IllustratedTimeline`, `SketchChart`, `StorybookCallout`, `InkCommandPalette`.
+- **52 Accessible Base UI Components (`@base-ui/react` + organic primitives):** `Button`, `InkRippleButton`, `ActionButton`, `HoldButton`, `AnimatedNumber`, `Countdown`, `AnnouncementBar`, `Card`, `Badge`, `Input`, `Textarea`, `Label`, `FormField`, `PasswordInput`, `SearchInput`, `NumberInput`, `InputGroup`, `OtpInput`, `SecretField`, `TagInput`, `FileDropzone`, `Calendar`, `DatePicker`, `Carousel`, `Combobox`, `ContextMenu`, `Menubar`, `HoverCard`, `Drawer`, `Resizable`, `ScrollArea`, `Table`, `Layout & Marker Primitives`, `Checkbox`, `Switch`, `RadioGroup`, `Select`, `Slider`, `Tabs`, `Dialog`, `AlertDialog`, `Popover`, `Tooltip`, `DropdownMenu`, `Accordion`, `Collapsible`, `Progress`, `Avatar`, `Alert`, `Separator`, `Kbd`, `Skeleton`, `Spinner`, `Toast`, `ToggleGroup`, `Breadcrumb`, `Pagination`, `Sheet`, `CodeBlock`.
+- **65 Custom Hand-Drawn SVG Icons (`inkwell-ui/icons`):** Calligraphic round-cap icons including `FountainPenIcon`, `BrushIcon`, `SealStampIcon`, `LotusIcon`, `BambooIcon`, `ScrollIcon`, `CompassIcon`, `SketchbookIcon`, weather, media, and full UI controls.
+- **46 Illustrated Blocks, App Suites, Studios & Full-App Templates:**
+  - **Signature Craft:** `SketchBox` / `HandDrawnFrame`, `WatercolorWashCard`, `WoodblockSeal`, `DoodleUnderline`, `HighlighterMark`, `MarginNote`, `ComicPanelGrid` & `SpeechBubble`, `SketchFlowchart`, `LivingBotanicalCanvas` (auto-pauses off-screen & respects `prefers-reduced-motion`), `FlashcardDeck`, `IllustratedTimeline`, `SketchChart` (Bar / Line / Area), `StorybookCallout`, `InkCommandPalette`.
+  - **Data & Ops:** `DataTable`, `KanbanBoard`, `UptimeHeatmap`, `StatBar`, `Leaderboard`.
+  - **AI & Developer:** `AiAgentCard`, `ExecutionTrace`, `FullChat`, `PromptLibrary`, `SketchTerminal`, `NotificationCenter`.
+  - **Workspace & Productivity:** `AppShell`, `ControlCenter`, `FocusTimer`, `ProjectChecklist`, `ExportPanel`, `PalettePicker`, `SketchAudioPlayer`, `Questionnaire`.
+  - **SaaS, Marketing & Delight:** `PricingTable`, `AuthCard`, `MarketingShowcase`, `Sketch404`, `WeatherSketchCard`, `FolderDeck`, `FloatingDock`, `WindowFrame`, `ScenicFooter`.
   - **3 Interactive Studios:** `SketchCanvasStudio`, `WatercolorGalleryStudio`, `SealCrafterStudio`.
   - **3 Full-App Interactive Templates:** `TemplateEdTechLesson`, `TemplateTravelJournal`, `TemplateBrainstormWorkspace`.
 - **8 Modular AI Skills (`skills/`):** `inkwell-ui`, `ink-5-mediums`, `ink-sketch-engine`, `ink-watercolor-craft`, `ink-dong-ho-woodblock`, `ink-bilingual-vietnamese`, `ink-illustrated-blocks`, `ink-mcp-registry`.
@@ -128,9 +132,10 @@ Exposed MCP tools: `list_components`, `search_components`, `get_component`, `lis
 npm install
 npm run dev            # Run bilingual showcase locally
 npm run typecheck      # Strict TypeScript check across all workspaces
-npm test               # Vitest UI tests + Node CLI/MCP tests
+npm test               # Vitest UI tests + Node CLI/MCP tests + 100% live showcase coverage check
 npm run build          # Build packages/ui, packages/cli, registry, and apps/web
-npm run build:registry # Regenerate apps/web/public/r/*.json and llms.txt
+npm run build:registry # Regenerate apps/web/public/r/*.json, llms.txt & verify 100% coverage
+npm run verify:coverage # Verify 100% of registry:ui & registry:block items are live in apps/web
 ```
 
 ## License

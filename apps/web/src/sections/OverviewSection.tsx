@@ -75,11 +75,11 @@ export function OverviewSection({
             </span>
             <span>·</span>
             <span>
-              <strong className="text-[var(--ink-fg)]">53</strong> {vi ? "Mục Registry JSON" : "Registry Items"}
+              <strong className="text-[var(--ink-fg)]">101</strong> {vi ? "Mục Registry (100% Live)" : "Registry Items (100% Live)"}
             </span>
             <span>·</span>
             <span>
-              <strong className="text-[var(--ink-fg)]">45</strong> {vi ? "Icon SVG Vẽ Tay" : "Hand-Drawn Icons"}
+              <strong className="text-[var(--ink-fg)]">65</strong> {vi ? "Icon SVG Vẽ Tay" : "Hand-Drawn Icons"}
             </span>
             <span>·</span>
             <span>

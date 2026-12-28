@@ -21,6 +21,8 @@ import {
   type InkwellTheme,
 } from "inkwell-ui";
 import { COPY, type Locale, type NavTab } from "./i18n";
+import { BLOCKS_SHOWCASE_ITEMS } from "./data/blocks-showcase";
+import { UI_SHOWCASE_ITEMS } from "./data/ui-showcase";
 import { BlocksSection } from "./sections/BlocksSection";
 import { ComponentsSection } from "./sections/ComponentsSection";
 import { DocsSection } from "./sections/DocsSection";
@@ -127,6 +129,28 @@ function ShowcaseShell({
         group: "Language",
         onSelect: () => setLocale(locale === "en" ? "vi" : "en"),
       },
+      ...UI_SHOWCASE_ITEMS.map((item) => ({
+        id: `ui-${item.slug}`,
+        label: vi ? `${item.titleVi} (${item.slug})` : `${item.title} (${item.slug})`,
+        group: vi ? "Component UI" : "Base UI",
+        onSelect: () => {
+          setActiveTab("components");
+          window.setTimeout(() => {
+            document.getElementById(`item-${item.slug}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 60);
+        },
+      })),
+      ...BLOCKS_SHOWCASE_ITEMS.map((item) => ({
+        id: `block-${item.slug}`,
+        label: vi ? `${item.titleVi} (${item.slug})` : `${item.title} (${item.slug})`,
+        group: vi ? "Khối Minh Họa" : "Blocks",
+        onSelect: () => {
+          setActiveTab("blocks");
+          window.setTimeout(() => {
+            document.getElementById(`item-${item.slug}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 60);
+        },
+      })),
     ],
     [t.nav, vi, mode, locale, setActiveTab, setTheme, toggleMode, setLocale],
   );

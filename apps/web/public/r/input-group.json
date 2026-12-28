@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-group",
+  "type": "registry:ui",
+  "title": "InputGroup",
+  "description": "Unified hand-drawn input frame combining leading/trailing organic icons, text prefixes, units, and action buttons.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "inkwell-provider"
+  ],
+  "files": [
+    {
+      "path": "inkwell-ui/components/input-group.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry name=\"input-group\" type=\"ui\" title=\"InputGroup\" description=\"Unified hand-drawn input frame combining leading/trailing organic icons, text prefixes, units, and action buttons.\" dependencies=\"clsx, tailwind-merge\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport function InputGroup({\n  className,\n  ...props\n}: React.HTMLAttributes<HTMLDivElement>) {\n  return (\n    <div\n      className={cn(\n        \"ink-inset flex h-10 w-full items-center overflow-hidden focus-within:border-[var(--ink-accent)] focus-within:bg-[var(--ink-surface)]\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function InputGroupAddon({\n  className,\n  position = \"left\",\n  ...props\n}: React.HTMLAttributes<HTMLDivElement> & { position?: \"left\" | \"right\" }) {\n  return (\n    <div\n      className={cn(\n        \"flex h-full shrink-0 items-center gap-1.5 bg-[var(--ink-paper-tint)] px-3 text-xs font-medium text-[var(--ink-muted)]\",\n        position === \"left\"\n          ? \"border-r border-dashed border-[var(--ink-border-subtle)]\"\n          : \"border-l border-dashed border-[var(--ink-border-subtle)]\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport const InputGroupInput = React.forwardRef<\n  HTMLInputElement,\n  React.InputHTMLAttributes<HTMLInputElement>\n>(({ className, ...props }, ref) => (\n  <input\n    ref={ref}\n    className={cn(\n      \"h-full w-full flex-1 bg-transparent px-3 text-sm text-[var(--ink-fg)] placeholder:text-[var(--ink-muted)] focus:outline-none disabled:cursor-not-allowed disabled:opacity-50\",\n      className,\n    )}\n    {...props}\n  />\n));\nInputGroupInput.displayName = \"InputGroupInput\";\n"
+    }
+  ]
+}

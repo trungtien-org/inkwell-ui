@@ -67,7 +67,7 @@ const MCP_TOOLS = [
   },
   {
     name: "search_components",
-    description: "Search Inkwell UI components and illustrated blocks by keyword (e.g., watercolor, seal, flowchart, flashcard).",
+    description: "Search 101+ Inkwell UI components and illustrated blocks by keyword (e.g., watercolor, seal, calendar, kanban, pricing, chat, terminal).",
     inputSchema: {
       type: "object",
       required: ["query"],
@@ -285,7 +285,7 @@ export function handleJsonRpcMessage(
       id: id ?? null,
       result: {
         protocolVersion: "2024-11-05",
-        serverInfo: { name: "inkwell-ui-mcp", version: "0.1.0" },
+        serverInfo: { name: "inkwell-ui-mcp", version: "0.2.0" },
         capabilities: { tools: {} },
       },
     };

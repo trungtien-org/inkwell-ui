@@ -1,0 +1,1457 @@
+import * as React from "react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+  ActionButton,
+  Alert,
+  AlertDialog,
+  AlertDialogClose,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+  AnimatedNumber,
+  AnnouncementBar,
+  AspectRatio,
+  Avatar,
+  Badge,
+  Breadcrumb,
+  Button,
+  Calendar,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Carousel,
+  Checkbox,
+  CodeBlock,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+  Combobox,
+  ContextMenu,
+  Countdown,
+  DatePicker,
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  Drawer,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+  FileDropzone,
+  FormField,
+  FountainPenIcon,
+  HoldButton,
+  HoverCard,
+  INK_ICON_NAMES,
+  InkIcon,
+  InkMarker,
+  InkRippleButton,
+  InkwellProvider,
+  Input,
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  Kbd,
+  Label,
+  LotusIcon,
+  Menubar,
+  NumberInput,
+  OtpInput,
+  Pagination,
+  PaperDivider,
+  PasswordInput,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  Progress,
+  RadioGroup,
+  RadioItem,
+  ResizablePanelGroup,
+  ScrollArea,
+  SearchInput,
+  SecretField,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Separator,
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+  Skeleton,
+  Slider,
+  Spinner,
+  Switch,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  TagInput,
+  Textarea,
+  ToggleGroup,
+  ToggleGroupItem,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+  useInkwellToast,
+} from "inkwell-ui";
+import type { ShowcaseItemDef } from "../components/ShowcaseCard";
+
+function ActionButtonDemo({ vi }: { vi: boolean }) {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <ActionButton
+        loadingLabel={vi ? "Đang vẽ..." : "Inking..."}
+        successLabel={vi ? "Đã lưu!" : "Saved!"}
+        onAction={() => new Promise((r) => setTimeout(r, 650))}
+      >
+        {vi ? "Lưu Bản Thảo" : "Save Sketch"}
+      </ActionButton>
+      <HoldButton
+        holdingLabel={vi ? "Giữ tiếp..." : "Keep holding..."}
+        confirmedLabel={vi ? "Đã đóng ấn!" : "Sealed!"}
+      >
+        {vi ? "Nhấn Giữ Đóng Triện" : "Hold to Seal"}
+      </HoldButton>
+    </div>
+  );
+}
+
+function AnimatedNumberDemo({ vi }: { vi: boolean }) {
+  const [val, setVal] = React.useState(1248);
+  return (
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center gap-3">
+        <AnimatedNumber value={val} prefix="₫" className="text-3xl font-bold text-[var(--ink-accent)]" />
+        <Button size="sm" variant="outline" onClick={() => setVal((v) => v + 250)}>
+          +250
+        </Button>
+        <Button size="sm" variant="ghost" onClick={() => setVal(1248)}>
+          Reset
+        </Button>
+      </div>
+      <Countdown
+        initialSeconds={2 * 86400 + 5 * 3600 + 34 * 60 + 19}
+        labels={
+          vi
+            ? { days: "Ngày", hours: "Giờ", minutes: "Phút", seconds: "Giây" }
+            : { days: "Days", hours: "Hours", minutes: "Mins", seconds: "Secs" }
+        }
+      />
+    </div>
+  );
+}
+
+function CalendarDemo({ vi }: { vi: boolean }) {
+  const [selected, setSelected] = React.useState<Date>(() => new Date());
+  return (
+    <div className="flex flex-wrap items-start gap-4">
+      <Calendar
+        locale={vi ? "vi" : "en"}
+        selected={selected}
+        onSelect={setSelected}
+        eventDates={[new Date().toISOString().slice(0, 10)]}
+      />
+    </div>
+  );
+}
+
+function DrawerDemo({ vi }: { vi: boolean }) {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <div>
+      <Button variant="wash" size="sm" onClick={() => setOpen(true)}>
+        {vi ? "Mở Ngăn Giấy Dưới (Drawer)" : "Open Bottom Drawer"}
+      </Button>
+      <Drawer
+        open={open}
+        onOpenChange={setOpen}
+        title={vi ? "Ngăn Giấy Phác Thảo" : "Sketchbook Pull-Up Drawer"}
+        description={vi ? "Trượt lên từ cạnh dưới với tay cầm khâu chỉ." : "Slides up from the bottom edge with a stitched paper handle."}
+      >
+        <p className="text-sm text-[var(--ink-muted)]">
+          {vi
+            ? "Nhấn ESC hoặc chạm vùng tối bên ngoài để đóng ngăn giấy."
+            : "Press Escape or click the backdrop to fold this sheet away."}
+        </p>
+      </Drawer>
+    </div>
+  );
+}
+
+function IconsBrowserDemo({ vi }: { vi: boolean }) {
+  const [query, setQuery] = React.useState("");
+  const list = React.useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return q ? INK_ICON_NAMES.filter((n) => n.toLowerCase().includes(q)) : INK_ICON_NAMES;
+  }, [query]);
+  return (
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="ink-font-hand text-xs text-[var(--ink-muted)]">
+          {list.length} / {INK_ICON_NAMES.length} {vi ? "icon nét vẽ tay" : "organic SVG icons"}
+        </span>
+        <SearchInput
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          onClear={() => setQuery("")}
+          placeholder={vi ? "Lọc icon (Lotus, Pen, Seal...)" : "Filter icons (Lotus, Pen, Seal...)"}
+          className="h-8 w-56"
+        />
+      </div>
+      <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 md:grid-cols-9 lg:grid-cols-11">
+        {list.map((name) => (
+          <div
+            key={name}
+            className="ink-surface flex flex-col items-center gap-1 p-2 text-center hover:bg-[var(--ink-wash-a)]"
+          >
+            <InkIcon name={name} size={20} />
+            <span className="ink-font-mono w-full truncate text-[9px] text-[var(--ink-muted)]">
+              {name.replace(/Icon$/, "")}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function SliderDemo({ vi }: { vi: boolean }) {
+  const [val, setVal] = React.useState(68);
+  return (
+    <div className="space-y-2">
+      <div className="flex justify-between text-xs">
+        <span>{vi ? "Độ ướt cọ màu nước" : "Watercolor Brush Wetness"}</span>
+        <span className="ink-font-mono">{val}%</span>
+      </div>
+      <Slider value={val} min={0} max={100} onValueChange={(v) => setVal(typeof v === "number" ? v : v[0])} />
+    </div>
+  );
+}
+
+function PaginationDemo() {
+  const [page, setPage] = React.useState(2);
+  return <Pagination page={page} totalPages={6} onPageChange={setPage} />;
+}
+
+function ToastDemo({ vi }: { vi: boolean }) {
+  const { toast } = useInkwellToast();
+  return (
+    <div className="flex flex-wrap gap-2">
+      <Button
+        size="sm"
+        variant="secondary"
+        onClick={() =>
+          toast({
+            title: vi ? "Đã lưu bản thảo!" : "Sketch saved!",
+            description: vi ? "Ghi chú ghim giấy ở góc màn hình." : "Pinned sketchbook toast notification.",
+            variant: "success",
+          })
+        }
+      >
+        {vi ? "Bắn Toast Thành Công" : "Success Toast"}
+      </Button>
+      <Button
+        size="sm"
+        variant="outline"
+        onClick={() =>
+          toast({
+            title: vi ? "Lưu ý sắc tố" : "Pigment Warning",
+            description: vi ? "Chờ lớp màu nền khô trước khi tô chồng." : "Let base wash dry before glazing.",
+            variant: "warning",
+          })
+        }
+      >
+        {vi ? "Toast Cảnh Báo" : "Warning Toast"}
+      </Button>
+    </div>
+  );
+}
+
+function SelectDemo() {
+  const [paper, setPaper] = React.useState("dongho");
+  return (
+    <Select value={paper} onValueChange={(v) => v && setPaper(v)}>
+      <SelectTrigger className="max-w-xs">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="dongho">Giấy Điệp Đông Hồ</SelectItem>
+        <SelectItem value="cotton">300gsm Cold-Press Cotton</SelectItem>
+        <SelectItem value="vellum">Architect Drafting Vellum</SelectItem>
+        <SelectItem value="slate">Atelier Moss Slate</SelectItem>
+      </SelectContent>
+    </Select>
+  );
+}
+
+function FormFieldDemo({ vi }: { vi: boolean }) {
+  const [q, setQ] = React.useState("");
+  return (
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <FormField label={vi ? "Mật khẩu xưởng" : "Atelier Passphrase"} required>
+        <PasswordInput defaultValue="giay-diep-2026" />
+      </FormField>
+      <FormField label={vi ? "Tìm nhanh" : "Search Field"}>
+        <SearchInput value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ("")} placeholder="Search..." />
+      </FormField>
+      <FormField label={vi ? "Độ dày giấy (gsm)" : "Paper Weight (gsm)"}>
+        <NumberInput defaultValue={300} min={90} max={600} step={30} unit="gsm" />
+      </FormField>
+      <FormField label={vi ? "Ví dụ lỗi" : "Validation Note"} error={vi ? "Tên bản thảo cần ít nhất 3 ký tự" : "Title must be at least 3 chars"}>
+        <Input defaultValue="AB" />
+      </FormField>
+    </div>
+  );
+}
+
+function OtpDemo() {
+  const [code, setCode] = React.useState("281");
+  return (
+    <div className="space-y-2">
+      <OtpInput value={code} onChange={setCode} />
+      <div className="ink-font-mono text-xs text-[var(--ink-muted)]">Value: {code || "(empty)"}</div>
+    </div>
+  );
+}
+
+export const UI_SHOWCASE_ITEMS: ShowcaseItemDef[] = [
+  // Foundation (2)
+  {
+    slug: "inkwell-provider",
+    kind: "ui",
+    category: "Foundation",
+    categoryVi: "Nền Tảng",
+    title: "InkwellProvider (Scoped Stages)",
+    titleVi: "InkwellProvider (Cô Lập Chất Liệu)",
+    description: "Switch 5 art mediums × Light/Dark globally or inside isolated target='self' preview stages.",
+    descriptionVi: "Đổi 5 chất liệu × Sáng/Tối toàn cục hoặc cô lập từng vùng bằng target='self'.",
+    span: "full",
+    code: `<InkwellProvider target="self" theme="woodblock" mode="light">\n  <Button variant="seal">Đông Hồ</Button>\n</InkwellProvider>`,
+    render: () => (
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+        {(["ink", "draft", "watercolor", "woodblock", "chalk"] as const).map((th) => (
+          <InkwellProvider key={th} target="self" theme={th} mode="light" className="rounded-lg p-2">
+            <div className="ink-frame flex items-center justify-between p-2 text-xs">
+              <span className="ink-font-display font-bold">{th}</span>
+              <Badge variant="accent">live</Badge>
+            </div>
+          </InkwellProvider>
+        ))}
+      </div>
+    ),
+  },
+  {
+    slug: "ink-icons",
+    kind: "ui",
+    category: "Foundation",
+    categoryVi: "Nền Tảng",
+    title: `Hand-Drawn Ink Icons (${INK_ICON_NAMES.length})`,
+    titleVi: `Bộ ${INK_ICON_NAMES.length} Icon Vẽ Tay Hữu Cơ`,
+    description: "Custom calligraphic SVG icons with rounded caps — zero pixel squares.",
+    descriptionVi: "Icon SVG nét đầu tròn mềm mại tự thiết kế — tuyệt đối không ô vuông pixel.",
+    span: "full",
+    code: `import { LotusIcon, FountainPenIcon, SealStampIcon } from "inkwell-ui/icons";\n\n<LotusIcon size={24} />`,
+    render: (locale) => <IconsBrowserDemo vi={locale === "vi"} />,
+  },
+
+  // Actions & Buttons (3)
+  {
+    slug: "button",
+    kind: "ui",
+    category: "Actions",
+    categoryVi: "Nút & Hành Động",
+    title: "Button & InkRippleButton",
+    titleVi: "Button & Nút Loang Mực",
+    description: "Tactile hand-drawn buttons with ink-drop ripples, wash, and woodblock seal variants.",
+    descriptionVi: "Nút bấm vẽ tay có hiệu ứng giọt mực loang, nền màu nước và triện mộc bản.",
+    code: `<InkRippleButton variant="primary">Chấm Mực</InkRippleButton>\n<Button variant="seal">Đóng Triện</Button>`,
+    render: (locale) => (
+      <div className="flex flex-wrap gap-2">
+        <InkRippleButton variant="primary" size="sm">{locale === "vi" ? "Chấm Mực" : "Primary"}</InkRippleButton>
+        <Button variant="secondary" size="sm">Secondary</Button>
+        <Button variant="outline" size="sm">Outline</Button>
+        <Button variant="wash" size="sm">Wash</Button>
+        <Button variant="seal" size="sm">{locale === "vi" ? "Triện" : "Seal"}</Button>
+        <Button variant="ghost" size="sm">Ghost</Button>
+        <Button variant="danger" size="sm">Danger</Button>
+      </div>
+    ),
+  },
+  {
+    slug: "action-button",
+    kind: "ui",
+    category: "Actions",
+    categoryVi: "Nút & Hành Động",
+    title: "ActionButton & HoldButton",
+    titleVi: "ActionButton & Nút Nhấn-Giữ",
+    description: "Async stateful button (idle → loading → success) plus press-and-hold ink fill confirmation.",
+    descriptionVi: "Nút đa trạng thái tự động và nút nhấn-giữ tô mực đầy khung xác nhận.",
+    code: `<ActionButton onAction={saveSketch}>Save Sketch</ActionButton>\n<HoldButton onConfirm={stampSeal}>Hold to Seal</HoldButton>`,
+    render: (locale) => <ActionButtonDemo vi={locale === "vi"} />,
+  },
+  {
+    slug: "toggle-group",
+    kind: "ui",
+    category: "Actions",
+    categoryVi: "Nút & Hành Động",
+    title: "ToggleGroup",
+    titleVi: "ToggleGroup (Nhóm Nút Bật)",
+    description: "Accessible toggle button group powered by Base UI for tool or brush mode switches.",
+    descriptionVi: "Nhóm nút chọn công cụ vẽ xây dựng trên Base UI.",
+    code: `<ToggleGroup defaultValue={["ink"]}>\n  <ToggleGroupItem value="ink">Ink</ToggleGroupItem>\n  <ToggleGroupItem value="wash">Wash</ToggleGroupItem>\n</ToggleGroup>`,
+    render: () => (
+      <ToggleGroup defaultValue={["ink"]}>
+        <ToggleGroupItem value="ink">Ink</ToggleGroupItem>
+        <ToggleGroupItem value="wash">Wash</ToggleGroupItem>
+        <ToggleGroupItem value="hatch">Hatch</ToggleGroupItem>
+      </ToggleGroup>
+    ),
+  },
+
+  // Forms & Inputs (17)
+  {
+    slug: "input",
+    kind: "ui",
+    category: "Forms",
+    categoryVi: "Biểu Mẫu",
+    title: "Input",
+    titleVi: "Input (Ô Nhập Vẽ Tay)",
+    description: "Sketchbook framed input and dashed notebook underline input.",
+    descriptionVi: "Ô nhập khung giấy vẽ tay và kiểu gạch chân sổ tay.",
+    code: `<Input placeholder="Artwork title..." />\n<Input variant="underline" placeholder="Notebook margin note..." />`,
+    render: (locale) => (
+      <div className="space-y-2.5">
+        <Input defaultValue={locale === "vi" ? "Hồ Sen Mùa Thu" : "Autumn Lotus Study"} />
+        <Input variant="underline" placeholder={locale === "vi" ? "Ghi chú gạch chân..." : "Notebook underline note..."} />
+      </div>
+    ),
+  },
+  {
+    slug: "textarea",
+    kind: "ui",
+    category: "Forms",
+    categoryVi: "Biểu Mẫu",
+    title: "Textarea (Ruled Paper)",
+    titleVi: "Textarea (Giấy Kẻ Dòng)",
+    description: "Multi-line sketchbook textarea with optional ruled notebook lines.",
+    descriptionVi: "Ô nhập nhiều dòng có tùy chọn kẻ ngang như trang vở.",
+    code: `<Textarea ruled rows={3} defaultValue="Pha vàng hoa hoè..." />`,
+    render: (locale) => (
+      <Textarea
+        ruled
+        rows={3}
+        defaultValue={
+          locale === "vi"
+            ? "Pha thêm một chút vàng hoa hoè vào nền giấy điệp để tăng độ ấm."
+            : "Blend warm pagoda-tree ochre into the cold-press wash for morning light."
+        }
+      />
+    ),
+  },
+  {
+    slug: "label",
+    kind: "ui",
+    category: "Forms",
+    categoryVi: "Biểu Mẫu",
+    title: "Label",
+    titleVi: "Label (Nhãn Trường)",
+    description: "Handwritten semantic form label with optional vermilion required mark.",
+    descriptionVi: "Nhãn biểu mẫu nét chữ tay kèm dấu bắt buộc màu đỏ son.",
+    code: `<Label htmlFor="title" requiredMark>Tên tác phẩm</Label>`,
+    render: (locale) => (
+      <div className="space-y-1.5">
+        <Label htmlFor="demo-lbl" requiredMark>{locale === "vi" ? "Tên tác phẩm" : "Artwork Title"}</Label>
+        <Input id="demo-lbl" placeholder={locale === "vi" ? "Nhập tên bức tranh..." : "Enter title..."} />
+      </div>
+    ),
+  },
+  {
+    slug: "form-field",
+    kind: "ui",
+    category: "Forms",
+    categoryVi: "Biểu Mẫu",
+    title: "FormField, Password, Search & Number",
+    titleVi: "FormField, Mật Khẩu, Tìm & Số",
+    description: "FormField error/description wrapper plus PasswordInput, SearchInput, and stepper NumberInput.",
+    descriptionVi: "Trọn bộ bọc nhãn lỗi FormField, PasswordInput, SearchInput và NumberInput tăng giảm.",
+    span: "full",
+    code: `<FormField label="Paper Weight"><NumberInput defaultValue={300} unit="gsm" /></FormField>`,
+    render: (locale) => <FormFieldDemo vi={locale === "vi"} />,
+  },
+  {
+    slug: "input-group",
+    kind: "ui",
+    category: "Forms",
+    categoryVi: "Biểu Mẫu",
+    title: "InputGroup",
+    titleVi: "InputGroup (Ô Kèm Icon/Đơn Vị)",
+    description: "Unified sketchy input frame with hand-drawn icons, prefixes, and trailing units.",
+    descriptionVi: "Ghép icon vẽ tay, tiền tố và đơn vị trong cùng một khung nét tay.",
+    code: `<InputGroup>\n  <InputGroupAddon><FountainPenIcon size={14} /></InputGroupAddon>\n  <InputGroupInput placeholder="inkwell.dev/..." />\n</InputGroup>`,
+    render: () => (
+      <div className="space-y-2.5">
+        <InputGroup>
+          <InputGroupAddon>
+            <FountainPenIcon size={14} />
+            <span>https://</span>
+          </InputGroupAddon>
+          <InputGroupInput defaultValue="inkwell-ui.dev/atelier" />
+          <InputGroupAddon position="right">.vn</InputGroupAddon>
+        </InputGroup>
+      </div>
+    ),
+  },
+  {
+    slug: "checkbox",
+    kind: "ui",
+    category: "Forms",
+    categoryVi: "Biểu Mẫu",
+    title: "Checkbox",
+    titleVi: "Checkbox (Ô Kiểm Vẽ Tay)",
+    description: "Accessible Base UI checkbox with calligraphic checkmark stroke.",
+    descriptionVi: "Ô chọn trợ năng Base UI kèm dấu tích nét bút mực.",
+    code: `<Checkbox defaultChecked label="Double-stroke borders" />`,
+    render: (locale) => (
+      <div className="flex flex-wrap gap-4">
+        <Checkbox defaultChecked label={locale === "vi" ? "Nét vẽ đôi" : "Double-stroke"} />
+        <Checkbox label={locale === "vi" ? "Bóng gạch chéo" : "Cross-hatching"} />
+      </div>
+    ),
+  },
+  {
+    slug: "switch",
+    kind: "ui",
+    category: "Forms",
+    categoryVi: "Biểu Mẫu",
+    title: "Switch",
+    titleVi: "Switch (Công Tắc)",
+    description: "Organic pill switch powered by Base UI with tactile ink toggle sound.",
+    descriptionVi: "Công tắc bầu hữu cơ xây trên Base UI kèm âm thanh giấy.",
+    code: `<Switch defaultChecked label="Paper foley audio" />`,
+    render: (locale) => (
+      <div className="flex flex-wrap gap-4">
+        <Switch defaultChecked label={locale === "vi" ? "Âm thanh bút giấy" : "Paper foley"} />
+        <Switch label={locale === "vi" ? "Lưới phác thảo" : "Drafting grid"} />
+      </div>
+    ),
+  },
+  {
+    slug: "radio-group",
+    kind: "ui",
+    category: "Forms",
+    categoryVi: "Biểu Mẫu",
+    title: "RadioGroup",
+    titleVi: "RadioGroup (Chọn Đơn)",
+    description: "Accessible Base UI radio group with hand-inked circular dots.",
+    descriptionVi: "Nhóm chọn đơn với chấm mực tròn hữu cơ.",
+    code: `<RadioGroup defaultValue="hand">\n  <RadioItem value="subtle" label="Subtle" />\n  <RadioItem value="hand" label="Hand-drawn" />\n</RadioGroup>`,
+    render: (locale) => (
+      <RadioGroup defaultValue="hand" className="flex-row flex-wrap gap-4">
+        <RadioItem value="subtle" label={locale === "vi" ? "Mảnh" : "Subtle"} />
+        <RadioItem value="hand" label={locale === "vi" ? "Vẽ tay" : "Hand-drawn"} />
+        <RadioItem value="expressive" label={locale === "vi" ? "Phóng khoáng" : "Expressive"} />
+      </RadioGroup>
+    ),
+  },
+  {
+    slug: "select",
+    kind: "ui",
+    category: "Forms",
+    categoryVi: "Biểu Mẫu",
+    title: "Select",
+    titleVi: "Select (Danh Sách Chọn)",
+    description: "Base UI select dropdown styled as a floating sketchbook sheet.",
+    descriptionVi: "Hộp chọn thả xuống dạng trang sổ phác thảo.",
+    code: `<Select defaultValue="dongho">...</Select>`,
+    render: () => <SelectDemo />,
+  },
+  {
+    slug: "combobox",
+    kind: "ui",
+    category: "Forms",
+    categoryVi: "Biểu Mẫu",
+    title: "Combobox",
+    titleVi: "Combobox (Chọn Có Tìm Kiếm)",
+    description: "Searchable single or multi-select combobox with watercolor tag chips.",
+    descriptionVi: "Ô chọn nhiều mục có bộ lọc tìm kiếm tức thì và thẻ màu nước.",
+    code: `<Combobox multiple options={pigments} defaultValue={["son", "cham"]} />`,
+    render: () => (
+      <Combobox
+        multiple
+        value={undefined}
+        placeholder="Pick natural pigments..."
+        options={[
+          { value: "son", label: "Đỏ Sỏi Son", hint: "Thiên Thai vermilion" },
+          { value: "hoa-hoe", label: "Vàng Hoa Hoè", hint: "Pagoda ochre" },
+          { value: "cham", label: "Xanh Lá Chàm", hint: "Indigo leaf" },
+          { value: "than", label: "Đen Than Lá Tre", hint: "Bamboo ash" },
+        ]}
+      />
+    ),
+  },
+  {
+    slug: "slider",
+    kind: "ui",
+    category: "Forms",
+    categoryVi: "Biểu Mẫu",
+    title: "Slider",
+    titleVi: "Slider (Thanh Trượt)",
+    description: "Base UI tactile slider with hand-drawn track and ink thumb.",
+    descriptionVi: "Thanh trượt điều chỉnh độ ẩm cọ hoặc độ thô nét vẽ.",
+    code: `<Slider value={68} min={0} max={100} />`,
+    render: (locale) => <SliderDemo vi={locale === "vi"} />,
+  },
+  {
+    slug: "otp-input",
+    kind: "ui",
+    category: "Forms",
+    categoryVi: "Biểu Mẫu",
+    title: "OtpInput",
+    titleVi: "OtpInput (6 Ô Mã Xác Thực)",
+    description: "6 hand-ruled verification slots with auto-advance and paste distribution.",
+    descriptionVi: "6 ô mã xác thực kẻ tay hỗ trợ dán mã tự điền và phím mũi tên.",
+    code: `<OtpInput length={6} onComplete={verifyCode} />`,
+    render: () => <OtpDemo />,
+  },
+  {
+    slug: "secret-field",
+    kind: "ui",
+    category: "Forms",
+    categoryVi: "Biểu Mẫu",
+    title: "SecretField",
+    titleVi: "SecretField (Trường Khóa Bí Mật)",
+    description: "Masked API key or studio token with reveal eye toggle and copy feedback.",
+    descriptionVi: "Hiển thị khóa bí mật có nút ẩn/hiện và sao chép 1 chạm.",
+    code: `<SecretField label="Atelier MCP Key" value="ink_live_dongho_987654321" />`,
+    render: (locale) => (
+      <SecretField
+        label={locale === "vi" ? "Khóa Studio MCP" : "Atelier MCP Key"}
+        value="ink_live_dongho_giaydiep_2026"
+      />
+    ),
+  },
+  {
+    slug: "tag-input",
+    kind: "ui",
+    category: "Forms",
+    categoryVi: "Biểu Mẫu",
+    title: "TagInput",
+    titleVi: "TagInput (Nhãn Màu Nước)",
+    description: "Editable watercolor-tinted tag pills with Enter/comma creation and quick suggestions.",
+    descriptionVi: "Nhập nhãn dán tô màu nước hỗ trợ gợi ý thêm nhanh.",
+    code: `<TagInput suggestions={["Giấy Điệp", "Sumi-e", "Chalk"]} />`,
+    render: () => (
+      <TagInput
+        defaultValue={["Đông Hồ", "Watercolor"]}
+        suggestions={["Giấy Điệp", "Sumi-e", "Draft 2B"]}
+      />
+    ),
+  },
+  {
+    slug: "file-dropzone",
+    kind: "ui",
+    category: "Forms",
+    categoryVi: "Biểu Mẫu",
+    title: "FileDropzone",
+    titleVi: "FileDropzone (Kéo Thả Tranh/Tệp)",
+    description: "Dashed hand-drawn dropzone with file validation, size badges, and remove controls.",
+    descriptionVi: "Khung nét đứt kéo thả tranh vẽ/tệp kèm kiểm tra dung lượng.",
+    code: `<FileDropzone accept="image/*,.svg" maxSizeMb={10} />`,
+    render: () => (
+      <FileDropzone
+        initialFiles={[
+          { id: "init-1", name: "dong-ho-lotus-plate.svg", size: 48200, type: "image/svg+xml" },
+        ]}
+      />
+    ),
+  },
+  {
+    slug: "calendar",
+    kind: "ui",
+    category: "Forms",
+    categoryVi: "Biểu Mẫu",
+    title: "Calendar",
+    titleVi: "Calendar (Lịch Khoanh Mực Đỏ)",
+    description: "Hand-drawn calendar circling selected dates with deterministic sketchEllipse red ink.",
+    descriptionVi: "Lịch vẽ tay khoanh tròn ngày chọn bằng mực son và dấu chấm sự kiện.",
+    code: `<Calendar locale="vi" selected={date} onSelect={setDate} />`,
+    render: (locale) => <CalendarDemo vi={locale === "vi"} />,
+  },
+  {
+    slug: "date-picker",
+    kind: "ui",
+    category: "Forms",
+    categoryVi: "Biểu Mẫu",
+    title: "DatePicker",
+    titleVi: "DatePicker (Bộ Chọn Ngày)",
+    description: "Sketchbook date trigger opening a Base UI popover with interactive Calendar and Today/Clear.",
+    descriptionVi: "Nút chọn ngày mở hộp lịch vẽ tay kèm nút Hôm nay & Xóa.",
+    code: `<DatePicker locale="vi" onChange={setDate} />`,
+    render: (locale) => <DatePicker locale={locale} />,
+  },
+
+  // Feedback & Status (8)
+  {
+    slug: "alert",
+    kind: "ui",
+    category: "Feedback",
+    categoryVi: "Phản Hồi & Trạng Thái",
+    title: "Alert",
+    titleVi: "Alert (Thông Báo Nội Tuyến)",
+    description: "Hand-framed semantic inline alert banners in 5 pigment tones.",
+    descriptionVi: "Hộp thông báo nội tuyến với 5 sắc tố ngữ nghĩa.",
+    code: `<Alert variant="info" title="Pigment Tip">Contrast >= 4.5:1 across all 10 modes.</Alert>`,
+    render: (locale) => (
+      <div className="space-y-2.5">
+        <Alert variant="info" title={locale === "vi" ? "Mẹo phối sắc tố" : "Pigment Tip"}>
+          {locale === "vi" ? "Tương phản >= 4.5:1 trên toàn bộ 10 chế độ." : "Contrast >= 4.5:1 across all 10 medium modes."}
+        </Alert>
+        <Alert variant="success" title={locale === "vi" ? "Đã đóng ấn" : "Edition Sealed"}>
+          {locale === "vi" ? "Bản khắc gỗ đã sẵn sàng xuất bản." : "Woodblock proof passed visual verification."}
+        </Alert>
+      </div>
+    ),
+  },
+  {
+    slug: "announcement-bar",
+    kind: "ui",
+    category: "Feedback",
+    categoryVi: "Phản Hồi & Trạng Thái",
+    title: "AnnouncementBar",
+    titleVi: "AnnouncementBar (Dải Thông Báo Lượn Sóng)",
+    description: "Wavy hand-drawn announcement banner with countdown pill, CTA, and dismiss.",
+    descriptionVi: "Dải thông báo có viền lượn sóng vẽ tay, đếm ngược và nút CTA.",
+    span: "full",
+    code: `<AnnouncementBar badge="v2.0" message="101+ hand-drawn items now live!" countdownLabel="NEW" actionLabel="Explore" />`,
+    render: (locale) => (
+      <AnnouncementBar
+        badge="v2.0"
+        tone="wash"
+        countdownLabel="101 items"
+        message={
+          locale === "vi"
+            ? "Inkwell UI v2.0 ra mắt đầy đủ 101 mục vẽ tay, màu nước & mộc bản Đông Hồ!"
+            : "Inkwell UI v2.0 ships 101 hand-drawn, watercolor & Đông Hồ registry items!"
+        }
+        actionLabel={locale === "vi" ? "Xem Registry" : "Explore Registry"}
+        actionHref="./r/registry.json"
+      />
+    ),
+  },
+  {
+    slug: "badge",
+    kind: "ui",
+    category: "Feedback",
+    categoryVi: "Phản Hồi & Trạng Thái",
+    title: "Badge",
+    titleVi: "Badge (Nhãn Đóng Dấu)",
+    description: "Organic pill & seal badges across semantic and craft tones.",
+    descriptionVi: "Nhãn trạng thái dạng viên bầu và triện đỏ.",
+    code: `<Badge variant="seal">Đông Hồ</Badge>\n<Badge variant="wash">Watercolor</Badge>`,
+    render: () => (
+      <div className="flex flex-wrap gap-2">
+        <Badge>Default</Badge>
+        <Badge variant="accent">Inkwell</Badge>
+        <Badge variant="secondary">Woodblock</Badge>
+        <Badge variant="wash">Watercolor</Badge>
+        <Badge variant="seal">Đông Hồ</Badge>
+        <Badge variant="success">Ready</Badge>
+        <Badge variant="warning">Draft</Badge>
+        <Badge variant="danger">Alert</Badge>
+      </div>
+    ),
+  },
+  {
+    slug: "progress",
+    kind: "ui",
+    category: "Feedback",
+    categoryVi: "Phản Hồi & Trạng Thái",
+    title: "Progress",
+    titleVi: "Progress (Thanh Tiến Độ Gạch Chéo)",
+    description: "Hand-framed progress bar with solid ink or pen cross-hatching fill.",
+    descriptionVi: "Thanh tiến độ tô mực hoặc gạch chéo kiểu bút mực.",
+    code: `<Progress value={78} label="Sketch Progress" showValue fillStyle="hatch" />`,
+    render: (locale) => (
+      <div className="space-y-3">
+        <Progress value={78} label={locale === "vi" ? "Hoàn thiện bản khắc" : "Carving Progress"} showValue fillStyle="hatch" />
+        <Progress value={52} label={locale === "vi" ? "Phủ lớp màu nước" : "Watercolor Glaze"} showValue fillStyle="solid" />
+      </div>
+    ),
+  },
+  {
+    slug: "skeleton",
+    kind: "ui",
+    category: "Feedback",
+    categoryVi: "Phản Hồi & Trạng Thái",
+    title: "Skeleton",
+    titleVi: "Skeleton (Khung Chờ Vẽ Tay)",
+    description: "Warm pulsing paper placeholder shimmer while sketches load.",
+    descriptionVi: "Khung chờ giấy ấm mượt mà khi đang tải dữ liệu.",
+    code: `<Skeleton className="h-6 w-48" />`,
+    render: () => (
+      <div className="space-y-2">
+        <Skeleton className="h-5 w-44" />
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-4 w-3/4" />
+      </div>
+    ),
+  },
+  {
+    slug: "spinner",
+    kind: "ui",
+    category: "Feedback",
+    categoryVi: "Phản Hồi & Trạng Thái",
+    title: "Spinner",
+    titleVi: "Spinner (Vòng Xoay Mực)",
+    description: "Organic calligraphy brush ring loader in multiple sizes.",
+    descriptionVi: "Vòng xoay nét cọ mực hữu cơ với nhiều kích thước.",
+    code: `<Spinner size={28} />`,
+    render: () => (
+      <div className="flex items-center gap-4">
+        <Spinner size={18} />
+        <Spinner size={26} />
+        <Spinner size={36} />
+      </div>
+    ),
+  },
+  {
+    slug: "toast",
+    kind: "ui",
+    category: "Feedback",
+    categoryVi: "Phản Hồi & Trạng Thái",
+    title: "Toast",
+    titleVi: "Toast (Ghi Chú Ghim Góc)",
+    description: "Pinned paper-note toast queue with semantic colors and auto-dismiss.",
+    descriptionVi: "Thông báo dạng tờ giấy ghim góc màn hình tự đóng.",
+    code: `const { toast } = useInkwellToast();\ntoast({ title: "Saved!", variant: "success" });`,
+    render: (locale) => <ToastDemo vi={locale === "vi"} />,
+  },
+  {
+    slug: "animated-number",
+    kind: "ui",
+    category: "Feedback",
+    categoryVi: "Phản Hồi & Trạng Thái",
+    title: "AnimatedNumber & Countdown",
+    titleVi: "AnimatedNumber & Bảng Đếm Ngược",
+    description: "Smooth animated tabular counter plus 4 sketchy framed countdown tiles.",
+    descriptionVi: "Con số chạy mượt và 4 khung đếm ngược vẽ bằng nét SVG.",
+    code: `<AnimatedNumber value={1248} prefix="₫" />\n<Countdown initialSeconds={86400} />`,
+    render: (locale) => <AnimatedNumberDemo vi={locale === "vi"} />,
+  },
+
+  // Overlays & Menus (9)
+  {
+    slug: "dialog",
+    kind: "ui",
+    category: "Overlays",
+    categoryVi: "Hộp Thoại & Menu",
+    title: "Dialog",
+    titleVi: "Dialog (Hộp Thoại)",
+    description: "Accessible Base UI modal dialog framed as a sketchbook folio sheet.",
+    descriptionVi: "Hộp thoại trợ năng Base UI bẫy tiêu điểm và hỗ trợ ESC.",
+    code: `<Dialog><DialogTrigger render={<Button />}>Open</DialogTrigger><DialogContent>...</DialogContent></Dialog>`,
+    render: (locale) => (
+      <Dialog>
+        <DialogTrigger render={<Button variant="primary" size="sm" />}>
+          {locale === "vi" ? "Mở Hộp Thoại" : "Open Dialog"}
+        </DialogTrigger>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{locale === "vi" ? "Sổ Phác Thảo Mới" : "New Sketchbook"}</DialogTitle>
+            <DialogDescription>
+              {locale === "vi" ? "Xây dựng trên Base UI Dialog với bẫy tiêu điểm." : "Accessible Base UI Dialog with focus trapping."}
+            </DialogDescription>
+          </DialogHeader>
+          <Input placeholder={locale === "vi" ? "Tên tập ký họa..." : "Sketchbook title..."} />
+          <DialogFooter>
+            <DialogClose render={<Button variant="outline" size="sm" />}>{locale === "vi" ? "Đóng" : "Close"}</DialogClose>
+            <DialogClose render={<Button variant="primary" size="sm" />}>{locale === "vi" ? "Tạo sổ" : "Create"}</DialogClose>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    ),
+  },
+  {
+    slug: "alert-dialog",
+    kind: "ui",
+    category: "Overlays",
+    categoryVi: "Hộp Thoại & Menu",
+    title: "AlertDialog",
+    titleVi: "AlertDialog (Xác Nhận)",
+    description: "Confirmation modal for irreversible studio actions like stamping or deleting.",
+    descriptionVi: "Hộp xác nhận hành động quan trọng như đóng ấn hoặc xóa.",
+    code: `<AlertDialog>...</AlertDialog>`,
+    render: (locale) => (
+      <AlertDialog>
+        <AlertDialogTrigger render={<Button variant="outline" size="sm" />}>
+          {locale === "vi" ? "Mở AlertDialog" : "Open AlertDialog"}
+        </AlertDialogTrigger>
+        <AlertDialogContent>
+          <AlertDialogTitle>{locale === "vi" ? "Xác nhận đóng ấn?" : "Seal this edition?"}</AlertDialogTitle>
+          <AlertDialogDescription>
+            {locale === "vi" ? "Bản khắc sẽ được lưu cố định vào kho xưởng." : "This proof sheet will be finalized into your archive."}
+          </AlertDialogDescription>
+          <AlertDialogFooter>
+            <AlertDialogClose render={<Button variant="outline" size="sm" />}>{locale === "vi" ? "Hủy" : "Cancel"}</AlertDialogClose>
+            <AlertDialogClose render={<Button variant="seal" size="sm" />}>{locale === "vi" ? "Đóng Triện" : "Stamp"}</AlertDialogClose>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    ),
+  },
+  {
+    slug: "drawer",
+    kind: "ui",
+    category: "Overlays",
+    categoryVi: "Hộp Thoại & Menu",
+    title: "Drawer",
+    titleVi: "Drawer (Ngăn Giấy Trượt)",
+    description: "Pull-up bottom or slide-in side paper drawer with stitched grab handle.",
+    descriptionVi: "Tờ giấy trượt từ cạnh dưới hoặc cạnh phải kèm tay cầm khâu chỉ.",
+    code: `<Drawer open={open} onOpenChange={setOpen} title="Tools">...</Drawer>`,
+    render: (locale) => <DrawerDemo vi={locale === "vi"} />,
+  },
+  {
+    slug: "sheet",
+    kind: "ui",
+    category: "Overlays",
+    categoryVi: "Hộp Thoại & Menu",
+    title: "Sheet",
+    titleVi: "Sheet (Ngăn Kéo Cạnh)",
+    description: "Slide-over side panel inheriting the active medium paper texture.",
+    descriptionVi: "Ngăn kéo trượt cạnh màn hình thừa hưởng vân giấy chủ đề.",
+    code: `<Sheet><SheetTrigger render={<Button />}>Open Sheet</SheetTrigger><SheetContent>...</SheetContent></Sheet>`,
+    render: (locale) => (
+      <Sheet>
+        <SheetTrigger render={<Button variant="wash" size="sm" />}>
+          {locale === "vi" ? "Mở Sheet" : "Open Sheet"}
+        </SheetTrigger>
+        <SheetContent>
+          <h3 className="ink-font-display text-xl font-bold">{locale === "vi" ? "Hộp Dụng Cụ Vẽ" : "Artist Tool Sheet"}</h3>
+          <p className="mt-2 text-sm text-[var(--ink-muted)]">
+            {locale === "vi" ? "Ngăn kéo trượt mượt từ cạnh phải." : "Slide-over sketchbook drawer."}
+          </p>
+        </SheetContent>
+      </Sheet>
+    ),
+  },
+  {
+    slug: "popover",
+    kind: "ui",
+    category: "Overlays",
+    categoryVi: "Hộp Thoại & Menu",
+    title: "Popover",
+    titleVi: "Popover (Ghi Chú Nổi)",
+    description: "Floating anchored paper note powered by Base UI Popover.",
+    descriptionVi: "Ghi chú nổi neo thông minh bằng Base UI Popover.",
+    code: `<Popover><PopoverTrigger render={<Button />}>Note</PopoverTrigger><PopoverContent>...</PopoverContent></Popover>`,
+    render: (locale) => (
+      <Popover>
+        <PopoverTrigger render={<Button variant="outline" size="sm" />}>
+          {locale === "vi" ? "Mở Popover" : "Open Popover"}
+        </PopoverTrigger>
+        <PopoverContent>
+          <div className="ink-font-display font-semibold">{locale === "vi" ? "Ghi chú bên lề" : "Margin Note"}</div>
+          <p className="mt-1 text-xs text-[var(--ink-muted)]">
+            {locale === "vi" ? "Tự động định vị thông minh không vượt khung nhìn." : "Smart floating positioning powered by Base UI."}
+          </p>
+        </PopoverContent>
+      </Popover>
+    ),
+  },
+  {
+    slug: "hover-card",
+    kind: "ui",
+    category: "Overlays",
+    categoryVi: "Hộp Thoại & Menu",
+    title: "HoverCard",
+    titleVi: "HoverCard (Thẻ Xem Trước)",
+    description: "Rich watercolor margin preview card revealed on hover or focus.",
+    descriptionVi: "Thẻ ghi chú xem trước hiện ra khi rê chuột hoặc focus bàn phím.",
+    code: `<HoverCard trigger={<span>@dongho</span>}>...</HoverCard>`,
+    render: (locale) => (
+      <HoverCard
+        trigger={
+          <span className="inline-flex items-center gap-1.5 border-b-2 border-dashed border-[var(--ink-accent)] pb-0.5 text-sm font-semibold text-[var(--ink-accent)]">
+            <LotusIcon size={15} />
+            {locale === "vi" ? "Rê chuột xem: Làng Tranh Đông Hồ" : "Hover me: Đông Hồ Craft Village"}
+          </span>
+        }
+      >
+        <div className="space-y-1.5">
+          <div className="ink-font-display font-bold">Bắc Ninh · Since 16th Century</div>
+          <p className="text-xs text-[var(--ink-muted)]">
+            {locale === "vi"
+              ? "Tranh khắc gỗ trên giấy dó phủ điệp với sắc tố tự nhiên hoàn toàn."
+              : "Handmade woodblock prints on scallop-shell paper with 100% mineral pigments."}
+          </p>
+        </div>
+      </HoverCard>
+    ),
+  },
+  {
+    slug: "tooltip",
+    kind: "ui",
+    category: "Overlays",
+    categoryVi: "Hộp Thoại & Menu",
+    title: "Tooltip",
+    titleVi: "Tooltip (Chú Thích Nhanh)",
+    description: "Accessible Base UI tooltip styled as a tiny handwritten margin tag.",
+    descriptionVi: "Chú thích nhỏ gọn nét chữ tay khi rê chuột.",
+    code: `<Tooltip><TooltipTrigger render={<Button />}>Hover</TooltipTrigger><TooltipContent>Tip!</TooltipContent></Tooltip>`,
+    render: (locale) => (
+      <Tooltip>
+        <TooltipTrigger render={<Button variant="outline" size="sm" />}>
+          {locale === "vi" ? "Rê chuột xem Tooltip" : "Hover for Tooltip"}
+        </TooltipTrigger>
+        <TooltipContent>{locale === "vi" ? "Nét vẽ tay gọn gàng!" : "Handwritten margin tooltip!"}</TooltipContent>
+      </Tooltip>
+    ),
+  },
+  {
+    slug: "dropdown-menu",
+    kind: "ui",
+    category: "Overlays",
+    categoryVi: "Hộp Thoại & Menu",
+    title: "DropdownMenu",
+    titleVi: "DropdownMenu (Menu Thả Xuống)",
+    description: "Keyboard-navigable action menu built on Base UI Menu.",
+    descriptionVi: "Menu hành động điều khiển bằng bàn phím xây trên Base UI.",
+    code: `<DropdownMenu>...</DropdownMenu>`,
+    render: (locale) => (
+      <DropdownMenu>
+        <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>
+          {locale === "vi" ? "Tùy chọn ▾" : "Actions ▾"}
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem>{locale === "vi" ? "Xuất tệp SVG" : "Export SVG"}</DropdownMenuItem>
+          <DropdownMenuItem>{locale === "vi" ? "Đóng triện đỏ" : "Apply Red Seal"}</DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem>{locale === "vi" ? "Nhân bản trang" : "Duplicate Sheet"}</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    ),
+  },
+  {
+    slug: "context-menu",
+    kind: "ui",
+    category: "Overlays",
+    categoryVi: "Hộp Thoại & Menu",
+    title: "ContextMenu & Menubar",
+    titleVi: "ContextMenu & Thanh Menu",
+    description: "Right-click ink context menu and classic studio Menubar with shortcuts.",
+    descriptionVi: "Menu chuột phải khung mực và thanh Menubar Xưởng Vẽ.",
+    code: `<ContextMenu items={items}><div>Right-click here</div></ContextMenu>`,
+    render: (locale) => (
+      <div className="space-y-3">
+        <Menubar
+          menus={[
+            {
+              id: "file",
+              label: locale === "vi" ? "Tệp" : "File",
+              items: [
+                { id: "new", label: "New Sketch", shortcut: "⌘N" },
+                { id: "exp", label: "Export SVG", shortcut: "⌘E" },
+              ],
+            },
+            {
+              id: "edit",
+              label: locale === "vi" ? "Sửa" : "Edit",
+              items: [
+                { id: "undo", label: "Undo Stroke", shortcut: "⌘Z" },
+                { id: "clear", label: "Clear Paper", destructive: true, separatorBefore: true },
+              ],
+            },
+          ]}
+        />
+        <ContextMenu
+          items={[
+            { id: "stamp", label: "Stamp Woodblock Seal", shortcut: "S", checked: true },
+            { id: "wash", label: "Add Watercolor Wash", shortcut: "W" },
+            { id: "del", label: "Erase Layer", destructive: true, separatorBefore: true },
+          ]}
+        >
+          <div className="ink-surface border-dashed p-3 text-center text-xs text-[var(--ink-muted)]">
+            {locale === "vi" ? "Nhấp chuột phải vào khung giấy này để mở ContextMenu" : "Right-click inside this paper sheet to open ContextMenu"}
+          </div>
+        </ContextMenu>
+      </div>
+    ),
+  },
+
+  // Navigation & Layout (15)
+  {
+    slug: "card",
+    kind: "ui",
+    category: "Layout",
+    categoryVi: "Bố Cục & Điều Hướng",
+    title: "Card",
+    titleVi: "Card (Thẻ Khung Vẽ Tay)",
+    description: "Organic hand-drawn card container with Header, Content, and Footer slots.",
+    descriptionVi: "Khung thẻ vẽ tay với phần đầu, thân và chân linh hoạt.",
+    code: `<Card><CardHeader><CardTitle>Study 01</CardTitle></CardHeader><CardContent>...</CardContent></Card>`,
+    render: (locale) => (
+      <Card>
+        <CardHeader className="pb-2">
+          <CardTitle className="text-base">{locale === "vi" ? "Phác Thảo Số 01" : "Sketch Folio 01"}</CardTitle>
+          <CardDescription>{locale === "vi" ? "Giấy điệp Bắc Ninh · 300gsm" : "Giấy Điệp · 300gsm Cotton"}</CardDescription>
+        </CardHeader>
+        <CardContent className="text-xs text-[var(--ink-muted)]">
+          {locale === "vi" ? "Thẻ tự đổi viền, bóng và vân giấy theo chất liệu đang chọn." : "Adapts border stroke, hatching shadow, and paper texture to the active medium."}
+        </CardContent>
+      </Card>
+    ),
+  },
+  {
+    slug: "accordion",
+    kind: "ui",
+    category: "Layout",
+    categoryVi: "Bố Cục & Điều Hướng",
+    title: "Accordion",
+    titleVi: "Accordion (Mục Xếp Gấp)",
+    description: "Collapsible Base UI accordion with organic rotating chevrons.",
+    descriptionVi: "Danh sách đóng mở trợ năng Base UI.",
+    code: `<Accordion defaultValue={["a1"]}>...</Accordion>`,
+    render: (locale) => (
+      <Accordion defaultValue={["a1"]}>
+        <AccordionItem value="a1">
+          <AccordionTrigger>{locale === "vi" ? "Tại sao không dùng Pixel Art?" : "Why zero pixel art?"}</AccordionTrigger>
+          <AccordionContent>
+            {locale === "vi" ? "Tôn vinh nét cong hữu cơ, màu nước và mộc bản Đông Hồ." : "Celebrates organic strokes, watercolor washes, and woodblock craft."}
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="a2">
+          <AccordionTrigger>{locale === "vi" ? "Có hỗ trợ shadcn Registry?" : "Shadcn Registry compatible?"}</AccordionTrigger>
+          <AccordionContent>
+            {locale === "vi" ? "Có đầy đủ /r/*.json, CLI và stdio MCP." : "Full /r/*.json registry, CLI installer, and built-in stdio MCP."}
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    ),
+  },
+  {
+    slug: "collapsible",
+    kind: "ui",
+    category: "Layout",
+    categoryVi: "Bố Cục & Điều Hướng",
+    title: "Collapsible",
+    titleVi: "Collapsible (Mở Rộng Nhẹ)",
+    description: "Lightweight disclosure toggle for expandable sketchbook notes.",
+    descriptionVi: "Khối ẩn hiện ghi chú kỹ thuật gọn nhẹ.",
+    code: `<Collapsible><CollapsibleTrigger>Show note</CollapsibleTrigger><CollapsibleContent>...</CollapsibleContent></Collapsible>`,
+    render: (locale) => (
+      <Collapsible>
+        <CollapsibleTrigger render={<Button variant="outline" size="sm" />}>
+          {locale === "vi" ? "Xem ghi chú thuật toán ▾" : "Toggle Algorithm Note ▾"}
+        </CollapsibleTrigger>
+        <CollapsibleContent>
+          {locale === "vi" ? "Mulberry32 PRNG bảo đảm đường vẽ ổn định tuyệt đối." : "Mulberry32 seeded PRNG keeps SVG strokes 100% jitter-free."}
+        </CollapsibleContent>
+      </Collapsible>
+    ),
+  },
+  {
+    slug: "tabs",
+    kind: "ui",
+    category: "Layout",
+    categoryVi: "Bố Cục & Điều Hướng",
+    title: "Tabs",
+    titleVi: "Tabs (Thẻ Chuyển Mục)",
+    description: "Base UI tabs styled like sketchbook index dividers.",
+    descriptionVi: "Thanh chuyển tab lấy cảm hứng từ thẻ phân mục sổ tay.",
+    code: `<Tabs defaultValue="ink">...</Tabs>`,
+    render: (locale) => (
+      <Tabs defaultValue="ink">
+        <TabsList>
+          <TabsTrigger value="ink">{locale === "vi" ? "Mực Sắt" : "Fountain Ink"}</TabsTrigger>
+          <TabsTrigger value="dongho">{locale === "vi" ? "Đông Hồ" : "Đông Hồ"}</TabsTrigger>
+        </TabsList>
+        <TabsContent value="ink" className="text-xs text-[var(--ink-muted)]">
+          Iron-gall ink lines paired with diagonal manga cross-hatching.
+        </TabsContent>
+        <TabsContent value="dongho" className="text-xs text-[var(--ink-muted)]">
+          Scallop-shell giấy điệp paired with vermilion, ochre, and indigo pigments.
+        </TabsContent>
+      </Tabs>
+    ),
+  },
+  {
+    slug: "breadcrumb",
+    kind: "ui",
+    category: "Layout",
+    categoryVi: "Bố Cục & Điều Hướng",
+    title: "Breadcrumb",
+    titleVi: "Breadcrumb (Đường Dẫn)",
+    description: "Semantic breadcrumb trail with hand-drawn chevron separators.",
+    descriptionVi: "Đường dẫn phân cấp với dấu mũi tên vẽ tay.",
+    code: `<Breadcrumb items={[{ label: "Inkwell" }, { label: "Đông Hồ" }]} />`,
+    render: (locale) => (
+      <Breadcrumb
+        items={[
+          { label: "Inkwell" },
+          { label: locale === "vi" ? "Sổ Ký Họa" : "Sketchbook" },
+          { label: locale === "vi" ? "Mộc Bản" : "Woodblock" },
+        ]}
+      />
+    ),
+  },
+  {
+    slug: "pagination",
+    kind: "ui",
+    category: "Layout",
+    categoryVi: "Bố Cục & Điều Hướng",
+    title: "Pagination",
+    titleVi: "Pagination (Phân Trang)",
+    description: "Interactive sketchbook page navigator with ellipsis collapsing.",
+    descriptionVi: "Bộ chuyển trang sổ tay kèm nút trước/sau.",
+    code: `<Pagination page={page} totalPages={6} onPageChange={setPage} />`,
+    render: () => <PaginationDemo />,
+  },
+  {
+    slug: "carousel",
+    kind: "ui",
+    category: "Layout",
+    categoryVi: "Bố Cục & Điều Hướng",
+    title: "Carousel",
+    titleVi: "Carousel (Trình Chiếu Trang Sổ)",
+    description: "Sketchbook page-turning carousel with hand-drawn arrows and keyboard support.",
+    descriptionVi: "Trình chiếu trang sổ ký họa có mũi tên vẽ tay và phím điều hướng.",
+    code: `<Carousel slides={slides} />`,
+    render: (locale) => (
+      <Carousel
+        slides={[
+          {
+            id: "s1",
+            title: locale === "vi" ? "Trang 1 · Nét Bút Sắt" : "Plate 1 · Fountain Ink",
+            caption: "Deterministic Bézier curves",
+            content: <p className="text-sm">Double-stroke pen borders that never wobble across React renders.</p>,
+          },
+          {
+            id: "s2",
+            title: locale === "vi" ? "Trang 2 · Màu Nước Loang" : "Plate 2 · Watercolor Bloom",
+            caption: "SVG feTurbulence filters",
+            content: <p className="text-sm">Translucent washes pooling softly along organic cold-press margins.</p>,
+          },
+          {
+            id: "s3",
+            title: locale === "vi" ? "Trang 3 · Mộc Bản Đông Hồ" : "Plate 3 · Đông Hồ Woodblock",
+            caption: "Giấy điệp & cinnabar seals",
+            content: <p className="text-sm">Mineral pigments inspired by Bắc Ninh folk woodblock prints.</p>,
+          },
+        ]}
+      />
+    ),
+  },
+  {
+    slug: "resizable",
+    kind: "ui",
+    category: "Layout",
+    categoryVi: "Bố Cục & Điều Hướng",
+    title: "Resizable",
+    titleVi: "Resizable (Vách Chia Co Giãn)",
+    description: "Pointer- and keyboard-draggable notebook spine splitting two panes.",
+    descriptionVi: "Vách gáy sổ kéo co giãn thật bằng chuột hoặc phím mũi tên.",
+    code: `<ResizablePanelGroup first={<Left />} second={<Right />} />`,
+    render: (locale) => (
+      <ResizablePanelGroup
+        defaultRatio={45}
+        first={
+          <div className="space-y-1">
+            <div className="ink-font-display text-sm font-bold">{locale === "vi" ? "Trang Trái" : "Left Sheet"}</div>
+            <p className="text-xs text-[var(--ink-muted)]">
+              {locale === "vi" ? "Kéo thanh chấm giữa để đổi tỉ lệ!" : "Drag the center spine handle to resize!"}
+            </p>
+          </div>
+        }
+        second={
+          <div className="space-y-1">
+            <div className="ink-font-display text-sm font-bold">{locale === "vi" ? "Trang Phải" : "Right Canvas"}</div>
+            <p className="text-xs text-[var(--ink-muted)]">
+              {locale === "vi" ? "Hỗ trợ phím mũi tên trái/phải khi focus." : "Supports Left/Right arrow keys when focused."}
+            </p>
+          </div>
+        }
+      />
+    ),
+  },
+  {
+    slug: "scroll-area",
+    kind: "ui",
+    category: "Layout",
+    categoryVi: "Bố Cục & Điều Hướng",
+    title: "ScrollArea",
+    titleVi: "ScrollArea (Vùng Cuộn Giấy)",
+    description: "Sketchbook scroll container with subtle hand-inked scrollbar styling.",
+    descriptionVi: "Khung cuộn giấy gọn gàng cho danh sách dài.",
+    code: `<ScrollArea maxHeight={140}>...</ScrollArea>`,
+    render: () => (
+      <ScrollArea maxHeight={135}>
+        <ul className="space-y-1.5 text-xs">
+          {[
+            "01. Giấy Điệp (Scallop-shell Dó paper)",
+            "02. Đỏ Sỏi Son Thiên Thai (Vermilion)",
+            "03. Vàng Hoa Hoè (Pagoda-tree ochre)",
+            "04. Xanh Lá Chàm (Indigo leaf extract)",
+            "05. Đen Than Lá Tre (Bamboo ash charcoal)",
+            "06. Lục Rỉ Đồng (Copper verdigris)",
+          ].map((line) => (
+            <li key={line} className="border-b border-dashed border-[var(--ink-border-subtle)] pb-1">
+              {line}
+            </li>
+          ))}
+        </ul>
+      </ScrollArea>
+    ),
+  },
+  {
+    slug: "separator",
+    kind: "ui",
+    category: "Layout",
+    categoryVi: "Bố Cục & Điều Hướng",
+    title: "Separator",
+    titleVi: "Separator (Đường Kẻ Phân Cách)",
+    description: "Hand-drawn SVG line separator with optional centered handwritten label.",
+    descriptionVi: "Đường kẻ SVG vẽ tay kèm nhãn chữ tay ở giữa.",
+    code: `<Separator label="Chapter II" />`,
+    render: (locale) => (
+      <div className="space-y-3 py-2">
+        <Separator />
+        <Separator label={locale === "vi" ? "Chương II · Sắc Màu" : "Chapter II · Pigments"} />
+      </div>
+    ),
+  },
+  {
+    slug: "table",
+    kind: "ui",
+    category: "Layout",
+    categoryVi: "Bố Cục & Điều Hướng",
+    title: "Table",
+    titleVi: "Table (Bảng Sổ Cái Kẻ Tay)",
+    description: "Hand-ruled sketchbook ledger table foundation powering DataTable.",
+    descriptionVi: "Bảng dữ liệu kẻ nét tay cơ bản làm nền cho DataTable.",
+    code: `<Table><TableHeader>...</TableHeader><TableBody>...</TableBody></Table>`,
+    render: () => (
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Medium</TableHead>
+            <TableHead>Paper</TableHead>
+            <TableHead>Accent</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow>
+            <TableCell className="font-medium">Fountain Ink</TableCell>
+            <TableCell>Cotton Cream</TableCell>
+            <TableCell><Badge variant="accent">#B9382C</Badge></TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell className="font-medium">Đông Hồ</TableCell>
+            <TableCell>Giấy Điệp</TableCell>
+            <TableCell><Badge variant="seal">#C03221</Badge></TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    ),
+  },
+  {
+    slug: "layout-primitives",
+    kind: "ui",
+    category: "Layout",
+    categoryVi: "Bố Cục & Điều Hướng",
+    title: "Layout & Marker Primitives",
+    titleVi: "AspectRatio, PaperDivider & InkMarker",
+    description: "AspectRatio frame, ornamental hand-drawn PaperDivider, and circled/boxed InkMarker.",
+    descriptionVi: "Khung tỉ lệ AspectRatio, đường phân mục hoa văn và đánh dấu khoanh tròn mực đỏ.",
+    code: `<PaperDivider ornament="lotus" />\n<InkMarker variant="circle">Đông Hồ</InkMarker>`,
+    render: (locale) => (
+      <div className="space-y-3">
+        <PaperDivider ornament="lotus" />
+        <p className="text-sm leading-relaxed">
+          {locale === "vi" ? "Nhấn mạnh bằng " : "Highlight with "}
+          <InkMarker variant="circle">{locale === "vi" ? "khoanh mực đỏ" : "hand circle"}</InkMarker>,{" "}
+          <InkMarker variant="box" tone="secondary">{locale === "vi" ? "đóng khung" : "ink box"}</InkMarker>, or{" "}
+          <InkMarker variant="strike" tone="accent">{locale === "vi" ? "gạch bỏ" : "sketch strike"}</InkMarker>.
+        </p>
+        <AspectRatio ratio={16 / 5} className="ink-surface ink-wash flex items-center justify-center text-xs text-[var(--ink-muted)]">
+          AspectRatio 16:5 · Organic Frame
+        </AspectRatio>
+      </div>
+    ),
+  },
+  {
+    slug: "kbd",
+    kind: "ui",
+    category: "Layout",
+    categoryVi: "Bố Cục & Điều Hướng",
+    title: "Kbd",
+    titleVi: "Kbd (Phím Tắt)",
+    description: "Hand-framed mechanical typewriter keycap indicator.",
+    descriptionVi: "Phím tắt vẽ tay phong cách máy đánh chữ cổ điển.",
+    code: `<Kbd>⌘</Kbd> + <Kbd>K</Kbd>`,
+    render: () => (
+      <div className="flex flex-wrap items-center gap-2 text-sm">
+        <Kbd>⌘</Kbd><span>+</span><Kbd>K</Kbd>
+        <span className="mx-2 text-[var(--ink-muted)]">·</span>
+        <Kbd>Shift</Kbd><span>+</span><Kbd>Enter</Kbd>
+      </div>
+    ),
+  },
+  {
+    slug: "avatar",
+    kind: "ui",
+    category: "Layout",
+    categoryVi: "Bố Cục & Điều Hướng",
+    title: "Avatar",
+    titleVi: "Avatar (Ảnh Đại Diện)",
+    description: "Organic hand-framed Base UI avatar with initials fallback and live status dots.",
+    descriptionVi: "Ảnh đại diện viền hữu cơ kèm chấm trạng thái hoạt động.",
+    code: `<Avatar fallback="ĐH" status="online" size="lg" />`,
+    render: () => (
+      <div className="flex flex-wrap items-center gap-3">
+        <Avatar fallback="ĐH" status="online" size="sm" />
+        <Avatar fallback="MK" status="online" size="md" />
+        <Avatar fallback="TT" status="busy" size="lg" />
+        <Avatar fallback="AN" status="away" size="md" />
+      </div>
+    ),
+  },
+  {
+    slug: "code-block",
+    kind: "ui",
+    category: "Layout",
+    categoryVi: "Bố Cục & Điều Hướng",
+    title: "CodeBlock",
+    titleVi: "CodeBlock (Khối Mã Sổ Tay)",
+    description: "Sketchbook code snippet viewer with filename tab and one-click copy.",
+    descriptionVi: "Khối hiển thị mã nguồn có nhãn tệp và nút sao chép 1 chạm.",
+    code: `<CodeBlock filename="App.tsx" code="<WoodblockSeal text='SEN' />" />`,
+    render: () => (
+      <CodeBlock
+        filename="Atelier.tsx"
+        code={`<SketchBox seed="hero" fillStyle="hachure">\n  <WoodblockSeal text={"ĐÔNG\\nHỒ"} />\n</SketchBox>`}
+      />
+    ),
+  },
+];

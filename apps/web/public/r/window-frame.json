@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "window-frame",
+  "type": "registry:block",
+  "title": "WindowFrame",
+  "description": "Woodblock & hand-inked gallery window container with sculpted titlebar, minimize/expand toggles, ruled or wash interior, and status footer.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "ink-icons",
+    "inkwell-provider"
+  ],
+  "files": [
+    {
+      "path": "inkwell-ui/blocks/window-frame.tsx",
+      "type": "registry:block",
+      "content": "/**\n * @registry name=\"window-frame\" type=\"block\" title=\"WindowFrame\" description=\"Woodblock & hand-inked gallery window container with sculpted titlebar, minimize/expand toggles, ruled or wash interior, and status footer.\" dependencies=\"clsx, tailwind-merge\"\n */\nimport * as React from \"react\";\nimport { MaximizeIcon, MinimizeIcon, SketchbookIcon } from \"../icons\";\nimport { cn } from \"../lib/cn\";\nimport { useInkwell } from \"../provider/InkwellProvider\";\n\nexport interface WindowFrameProps extends React.HTMLAttributes<HTMLDivElement> {\n  title?: string;\n  subtitle?: string;\n  ruled?: boolean;\n  statusText?: string;\n}\n\nexport function WindowFrame({\n  title = \"Atelier Folio · Plate 04\",\n  subtitle = \"Giấy Điệp · 300gsm\",\n  ruled = false,\n  statusText = \"Ready · Deterministic SVG\",\n  children,\n  className,\n  ...props\n}: WindowFrameProps) {\n  const { playSound } = useInkwell();\n  const [minimized, setMinimized] = React.useState(false);\n\n  return (\n    <div className={cn(\"ink-frame overflow-hidden\", className)} {...props}>\n      <div className=\"flex items-center justify-between gap-2 border-b-[length:var(--ink-stroke-width)] border-[var(--ink-border)] bg-[var(--ink-surface-alt)] px-3.5 py-2\">\n        <div className=\"flex items-center gap-2\">\n          <SketchbookIcon size={15} className=\"text-[var(--ink-accent)]\" />\n          <span className=\"ink-font-display text-sm font-bold\">{title}</span>\n          {subtitle ? (\n            <span className=\"ink-font-hand hidden text-xs text-[var(--ink-muted)] sm:inline\">\n              · {subtitle}\n            </span>\n          ) : null}\n        </div>\n        <button\n          type=\"button\"\n          aria-label={minimized ? \"Expand frame\" : \"Minimize frame\"}\n          onClick={() => {\n            playSound(\"page\");\n            setMinimized((m) => !m);\n          }}\n          className=\"ink-interactive inline-flex h-7 w-7 items-center justify-center border border-[var(--ink-border-subtle)] bg-[var(--ink-surface)] [border-radius:var(--ink-radius-sm)]\"\n        >\n          {minimized ? <MaximizeIcon size={13} /> : <MinimizeIcon size={13} />}\n        </button>\n      </div>\n\n      {!minimized ? (\n        <div className={cn(\"p-4\", ruled ? \"ink-ruled-paper\" : \"ink-wash\")}>\n          {children}\n        </div>\n      ) : null}\n\n      <div className=\"flex items-center justify-between border-t border-dashed border-[var(--ink-border-subtle)] bg-[var(--ink-surface)] px-3.5 py-1.5 text-[11px] text-[var(--ink-muted)]\">\n        <span className=\"ink-font-mono\">{statusText}</span>\n        <span className=\"ink-font-hand\">{minimized ? \"Folded\" : \"Open\"}</span>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-area",
+  "type": "registry:ui",
+  "title": "ScrollArea",
+  "description": "Sketchbook paper scroll container with subtle hand-inked scrollbar styling and optional top/bottom fade.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "inkwell-provider"
+  ],
+  "files": [
+    {
+      "path": "inkwell-ui/components/scroll-area.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry name=\"scroll-area\" type=\"ui\" title=\"ScrollArea\" description=\"Sketchbook paper scroll container with subtle hand-inked scrollbar styling and optional top/bottom fade.\" dependencies=\"clsx, tailwind-merge\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport interface ScrollAreaProps extends React.HTMLAttributes<HTMLDivElement> {\n  maxHeight?: number | string;\n}\n\nexport function ScrollArea({\n  maxHeight = 220,\n  className,\n  style,\n  children,\n  ...props\n}: ScrollAreaProps) {\n  return (\n    <div\n      style={{\n        maxHeight: typeof maxHeight === \"number\" ? `${maxHeight}px` : maxHeight,\n        scrollbarWidth: \"thin\",\n        scrollbarColor: \"var(--ink-border-subtle) transparent\",\n        ...style,\n      }}\n      className={cn(\n        \"ink-surface overflow-y-auto overflow-x-hidden p-3.5 pr-2.5\",\n        className,\n      )}\n      {...props}\n    >\n      {children}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

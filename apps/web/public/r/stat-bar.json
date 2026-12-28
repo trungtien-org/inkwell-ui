@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat-bar",
+  "type": "registry:block",
+  "title": "StatBar",
+  "description": "Hand-drawn KPI metric strip with AnimatedNumber counters, delta pills, and organic SVG ink sparklines.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "animated-number",
+    "badge",
+    "inkwell-provider"
+  ],
+  "files": [
+    {
+      "path": "inkwell-ui/blocks/stat-bar.tsx",
+      "type": "registry:block",
+      "content": "/**\n * @registry name=\"stat-bar\" type=\"block\" title=\"StatBar\" description=\"Hand-drawn KPI metric strip with AnimatedNumber counters, delta pills, and organic SVG ink sparklines.\" dependencies=\"clsx, tailwind-merge\"\n */\nimport * as React from \"react\";\nimport { AnimatedNumber } from \"../components/animated-number\";\nimport { Badge } from \"../components/badge\";\nimport { cn } from \"../lib/cn\";\n\nexport interface StatMetric {\n  id: string;\n  label: string;\n  value: number;\n  prefix?: string;\n  suffix?: string;\n  delta?: string;\n  positive?: boolean;\n  sparkline?: number[];\n}\n\nexport interface StatBarProps extends React.HTMLAttributes<HTMLDivElement> {\n  metrics: StatMetric[];\n}\n\nfunction buildSpark(points: number[]): string {\n  if (points.length < 2) return \"\";\n  const min = Math.min(...points);\n  const max = Math.max(...points);\n  const span = max - min || 1;\n  return points\n    .map((v, i) => {\n      const x = (i / (points.length - 1)) * 96 + 2;\n      const y = 26 - ((v - min) / span) * 20;\n      return `${i === 0 ? \"M\" : \"L\"} ${x.toFixed(1)} ${y.toFixed(1)}`;\n    })\n    .join(\" \");\n}\n\nexport function StatBar({ metrics, className, ...props }: StatBarProps) {\n  return (\n    <div\n      className={cn(\n        \"grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4\",\n        className,\n      )}\n      {...props}\n    >\n      {metrics.map((m, idx) => (\n        <div\n          key={m.id}\n          className={cn(\n            \"ink-frame flex flex-col justify-between gap-2 p-4\",\n            idx % 2 === 0 && \"ink-wash\",\n          )}\n        >\n          <div className=\"flex items-center justify-between gap-2\">\n            <span className=\"ink-font-hand text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]\">\n              {m.label}\n            </span>\n            {m.delta ? (\n              <Badge\n                variant={m.positive === false ? \"danger\" : \"success\"}\n                className=\"py-0 text-[10px]\"\n              >\n                {m.delta}\n              </Badge>\n            ) : null}\n          </div>\n\n          <div className=\"flex items-end justify-between gap-2\">\n            <AnimatedNumber\n              value={m.value}\n              prefix={m.prefix}\n              suffix={m.suffix}\n              className=\"text-2xl font-bold text-[var(--ink-fg)]\"\n            />\n            {m.sparkline && m.sparkline.length >= 2 ? (\n              <svg viewBox=\"0 0 100 30\" className=\"h-7 w-20 shrink-0 overflow-visible\">\n                <path\n                  d={buildSpark(m.sparkline)}\n                  fill=\"none\"\n                  stroke={m.positive === false ? \"var(--ink-danger)\" : \"var(--ink-accent)\"}\n                  strokeWidth=\"2.1\"\n                  strokeLinecap=\"round\"\n                  strokeLinejoin=\"round\"\n                />\n              </svg>\n            ) : null}\n          </div>\n        </div>\n      ))}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

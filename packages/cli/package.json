@@ -1,0 +1,50 @@
+{
+  "name": "@inkwell-ui/cli",
+  "version": "0.1.0",
+  "description": "CLI, registry installer, AI skills manager & stdio MCP server for Inkwell UI",
+  "license": "MIT",
+  "author": "trungtien-org",
+  "homepage": "https://trungtien-org.github.io/inkwell-ui/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/trungtien-org/inkwell-ui.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/trungtien-org/inkwell-ui/issues"
+  },
+  "keywords": [
+    "inkwell-ui",
+    "cli",
+    "mcp",
+    "shadcn",
+    "registry",
+    "hand-drawn",
+    "watercolor",
+    "woodblock",
+    "react",
+    "tailwindcss"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "bin": {
+    "inkwell-ui": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test src/__tests__/cli-mcp.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3"
+  }
+}

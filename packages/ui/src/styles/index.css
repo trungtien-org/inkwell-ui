@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./themes/ink.css";
+@import "./themes/draft.css";
+@import "./themes/watercolor.css";
+@import "./themes/woodblock.css";
+@import "./themes/chalk.css";

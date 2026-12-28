@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator",
+  "type": "registry:ui",
+  "title": "Separator",
+  "description": "Deterministic hand-drawn SVG divider line.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "inkwell-provider"
+  ],
+  "files": [
+    {
+      "path": "inkwell-ui/components/separator.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry name=\"separator\" type=\"ui\" title=\"Separator\" description=\"Deterministic hand-drawn SVG divider line.\" dependencies=\"clsx, tailwind-merge\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\nimport { sketchLine } from \"../lib/sketch-engine\";\nimport { useInkwell } from \"../provider/InkwellProvider\";\n\nexport interface SeparatorProps extends React.HTMLAttributes<HTMLDivElement> {\n  orientation?: \"horizontal\" | \"vertical\";\n  seed?: string;\n  label?: string;\n}\n\nexport function Separator({\n  orientation = \"horizontal\",\n  seed = \"sep\",\n  label,\n  className,\n  ...props\n}: SeparatorProps) {\n  const { roughnessValue } = useInkwell();\n  const path = React.useMemo(\n    () => sketchLine(2, 6, 398, 6, { seed, roughness: roughnessValue * 0.75, doubleStroke: false }),\n    [seed, roughnessValue],\n  );\n\n  if (orientation === \"vertical\") {\n    return (\n      <div\n        role=\"separator\"\n        aria-orientation=\"vertical\"\n        className={cn(\"inline-block h-full min-h-[20px] w-px border-l border-dashed border-[var(--ink-border-subtle)]\", className)}\n        {...props}\n      />\n    );\n  }\n\n  return (\n    <div\n      role=\"separator\"\n      aria-orientation=\"horizontal\"\n      className={cn(\"relative my-3 flex w-full items-center gap-3\", className)}\n      {...props}\n    >\n      <svg\n        viewBox=\"0 0 400 12\"\n        preserveAspectRatio=\"none\"\n        className=\"h-3 flex-1 text-[var(--ink-border-subtle)]\"\n        aria-hidden=\"true\"\n      >\n        <path d={path.primary} fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.6\" strokeLinecap=\"round\" />\n      </svg>\n      {label ? (\n        <span className=\"ink-font-hand shrink-0 text-xs tracking-wide text-[var(--ink-muted)]\">\n          {label}\n        </span>\n      ) : null}\n      {label ? (\n        <svg\n          viewBox=\"0 0 400 12\"\n          preserveAspectRatio=\"none\"\n          className=\"h-3 flex-1 text-[var(--ink-border-subtle)]\"\n          aria-hidden=\"true\"\n        >\n          <path d={path.primary} fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.6\" strokeLinecap=\"round\" />\n        </svg>\n      ) : null}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

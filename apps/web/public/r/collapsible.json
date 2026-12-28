@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "collapsible",
+  "type": "registry:ui",
+  "title": "Collapsible",
+  "description": "Hand-folded collapsible sketchbook section powered by Base UI.",
+  "dependencies": [
+    "@base-ui/react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "inkwell-provider"
+  ],
+  "files": [
+    {
+      "path": "inkwell-ui/components/collapsible.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry name=\"collapsible\" type=\"ui\" title=\"Collapsible\" description=\"Hand-folded collapsible sketchbook section powered by Base UI.\" dependencies=\"@base-ui/react, clsx, tailwind-merge\"\n */\nimport * as React from \"react\";\nimport { Collapsible as BaseCollapsible } from \"@base-ui/react/collapsible\";\nimport { cn } from \"../lib/cn\";\n\nexport const Collapsible = BaseCollapsible.Root;\nexport const CollapsibleTrigger = BaseCollapsible.Trigger;\n\nexport function CollapsibleContent({\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseCollapsible.Panel>) {\n  return (\n    <BaseCollapsible.Panel\n      className={cn(\"mt-2 text-sm text-[var(--ink-muted)]\", className)}\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

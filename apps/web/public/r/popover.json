@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover",
+  "type": "registry:ui",
+  "title": "Popover",
+  "description": "Hand-drawn floating paper popover powered by Base UI.",
+  "dependencies": [
+    "@base-ui/react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "inkwell-provider"
+  ],
+  "files": [
+    {
+      "path": "inkwell-ui/components/popover.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry name=\"popover\" type=\"ui\" title=\"Popover\" description=\"Hand-drawn floating paper popover powered by Base UI.\" dependencies=\"@base-ui/react, clsx, tailwind-merge\"\n */\nimport * as React from \"react\";\nimport { Popover as BasePopover } from \"@base-ui/react/popover\";\nimport { cn } from \"../lib/cn\";\n\nexport const Popover = BasePopover.Root;\nexport const PopoverTrigger = BasePopover.Trigger;\nexport const PopoverClose = BasePopover.Close;\n\nexport function PopoverContent({\n  className,\n  sideOffset = 8,\n  children,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BasePopover.Popup> & { sideOffset?: number }) {\n  return (\n    <BasePopover.Portal>\n      <BasePopover.Positioner sideOffset={sideOffset} className=\"z-50 outline-none\">\n        <BasePopover.Popup\n          className={cn(\"ink-frame w-72 p-4 text-sm outline-none\", className)}\n          {...props}\n        >\n          {children}\n        </BasePopover.Popup>\n      </BasePopover.Positioner>\n    </BasePopover.Portal>\n  );\n}\n"
+    }
+  ]
+}

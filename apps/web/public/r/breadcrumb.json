@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb",
+  "type": "registry:ui",
+  "title": "Breadcrumb",
+  "description": "Hand-drawn breadcrumb trail with organic chevron separators.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "ink-icons",
+    "inkwell-provider"
+  ],
+  "files": [
+    {
+      "path": "inkwell-ui/components/breadcrumb.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry name=\"breadcrumb\" type=\"ui\" title=\"Breadcrumb\" description=\"Hand-drawn breadcrumb trail with organic chevron separators.\" dependencies=\"clsx, tailwind-merge\"\n */\nimport * as React from \"react\";\nimport { ChevronRightIcon } from \"../icons/InkIcon\";\nimport { cn } from \"../lib/cn\";\n\nexport interface BreadcrumbItemData {\n  label: string;\n  href?: string;\n  onClick?: () => void;\n}\n\nexport interface BreadcrumbProps extends React.HTMLAttributes<HTMLElement> {\n  items: BreadcrumbItemData[];\n}\n\nexport function Breadcrumb({ items, className, ...props }: BreadcrumbProps) {\n  return (\n    <nav aria-label=\"Breadcrumb\" className={cn(\"flex flex-wrap items-center gap-1.5 text-sm\", className)} {...props}>\n      {items.map((item, idx) => {\n        const isLast = idx === items.length - 1;\n        return (\n          <React.Fragment key={`${item.label}-${idx}`}>\n            {idx > 0 ? (\n              <ChevronRightIcon size={14} className=\"text-[var(--ink-muted)]\" />\n            ) : null}\n            {isLast ? (\n              <span aria-current=\"page\" className=\"ink-font-display font-semibold text-[var(--ink-fg)]\">\n                {item.label}\n              </span>\n            ) : item.href ? (\n              <a\n                href={item.href}\n                className=\"text-[var(--ink-muted)] underline-offset-4 hover:text-[var(--ink-accent)] hover:underline\"\n              >\n                {item.label}\n              </a>\n            ) : (\n              <button\n                type=\"button\"\n                onClick={item.onClick}\n                className=\"cursor-pointer text-[var(--ink-muted)] underline-offset-4 hover:text-[var(--ink-accent)] hover:underline\"\n              >\n                {item.label}\n              </button>\n            )}\n          </React.Fragment>\n        );\n      })}\n    </nav>\n  );\n}\n"
+    }
+  ]
+}

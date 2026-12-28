@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dropdown-menu",
+  "type": "registry:ui",
+  "title": "DropdownMenu",
+  "description": "Hand-framed context and action dropdown menu powered by Base UI.",
+  "dependencies": [
+    "@base-ui/react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "inkwell-provider"
+  ],
+  "files": [
+    {
+      "path": "inkwell-ui/components/dropdown-menu.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry name=\"dropdown-menu\" type=\"ui\" title=\"DropdownMenu\" description=\"Hand-framed context and action dropdown menu powered by Base UI.\" dependencies=\"@base-ui/react, clsx, tailwind-merge\"\n */\nimport * as React from \"react\";\nimport { Menu as BaseMenu } from \"@base-ui/react/menu\";\nimport { cn } from \"../lib/cn\";\n\nexport const DropdownMenu = BaseMenu.Root;\nexport const DropdownMenuTrigger = BaseMenu.Trigger;\n\nexport function DropdownMenuContent({\n  className,\n  sideOffset = 6,\n  children,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseMenu.Popup> & { sideOffset?: number }) {\n  return (\n    <BaseMenu.Portal>\n      <BaseMenu.Positioner sideOffset={sideOffset} className=\"z-50 outline-none\">\n        <BaseMenu.Popup\n          className={cn(\"ink-frame min-w-[180px] p-1.5 text-sm outline-none\", className)}\n          {...props}\n        >\n          {children}\n        </BaseMenu.Popup>\n      </BaseMenu.Positioner>\n    </BaseMenu.Portal>\n  );\n}\n\nexport function DropdownMenuItem({\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseMenu.Item>) {\n  return (\n    <BaseMenu.Item\n      className={cn(\n        \"flex cursor-pointer select-none items-center gap-2 px-3 py-2 text-sm [border-radius:var(--ink-radius-sm)] outline-none\",\n        \"data-[highlighted]:bg-[var(--ink-wash-a)] data-[disabled]:opacity-45\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function DropdownMenuSeparator({ className }: { className?: string }) {\n  return (\n    <BaseMenu.Separator\n      className={cn(\"my-1.5 border-t border-dashed border-[var(--ink-border-subtle)]\", className)}\n    />\n  );\n}\n"
+    }
+  ]
+}

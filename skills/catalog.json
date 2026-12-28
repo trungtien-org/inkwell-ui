@@ -1,0 +1,63 @@
+{
+  "name": "inkwell-ui-skills",
+  "version": "0.1.0",
+  "homepage": "https://trungtien-org.github.io/inkwell-ui/",
+  "skills": [
+    {
+      "id": "inkwell-ui",
+      "title": "Inkwell UI Core Guide",
+      "description": "Install, theme, and compose hand-drawn React 19 interfaces with Inkwell UI (zero pixel art).",
+      "tags": ["core", "react-19", "tailwind-v4"],
+      "path": "inkwell-ui/SKILL.md"
+    },
+    {
+      "id": "ink-5-mediums",
+      "title": "5 Art Mediums × Light/Dark Token Guide",
+      "description": "Design tokens and visual semantics for ink, draft, watercolor, woodblock, and chalk themes.",
+      "tags": ["themes", "tokens", "css"],
+      "path": "ink-5-mediums/SKILL.md"
+    },
+    {
+      "id": "ink-sketch-engine",
+      "title": "Deterministic Sketchy Geometry Engine",
+      "description": "Use Mulberry32 seeded sketchRect, sketchLine, sketchEllipse, sketchHachureRect, and sketchArrow without jitter.",
+      "tags": ["svg", "geometry", "procedural"],
+      "path": "ink-sketch-engine/SKILL.md"
+    },
+    {
+      "id": "ink-watercolor-craft",
+      "title": "Watercolor Edge Bloom & Paper Grain",
+      "description": "Compose translucent watercolor washes with SVG feTurbulence displacement and pigment bloom filters.",
+      "tags": ["watercolor", "svg-filters", "art"],
+      "path": "ink-watercolor-craft/SKILL.md"
+    },
+    {
+      "id": "ink-dong-ho-woodblock",
+      "title": "Vietnamese Đông Hồ Woodblock & Seal Craft",
+      "description": "Authentic giấy điệp parchment tones, mineral pigments, carved relief outlines, and WoodblockSeal personalization.",
+      "tags": ["woodblock", "dong-ho", "vietnamese"],
+      "path": "ink-dong-ho-woodblock/SKILL.md"
+    },
+    {
+      "id": "ink-bilingual-vietnamese",
+      "title": "Bilingual EN/VI Typography & Diacritics",
+      "description": "Verified Vietnamese handwriting and serif pairings (Shantell Sans, Patrick Hand, Lora, Be Vietnam Pro).",
+      "tags": ["typography", "vietnamese", "i18n"],
+      "path": "ink-bilingual-vietnamese/SKILL.md"
+    },
+    {
+      "id": "ink-illustrated-blocks",
+      "title": "Signature Illustrated Blocks & Studios",
+      "description": "Compose SketchFlowchart, LivingBotanicalCanvas, FlashcardDeck, ComicPanelGrid, and interactive studios.",
+      "tags": ["blocks", "canvas", "edtech"],
+      "path": "ink-illustrated-blocks/SKILL.md"
+    },
+    {
+      "id": "ink-mcp-registry",
+      "title": "CLI, shadcn Registry & stdio MCP Server",
+      "description": "Wire @inkwell-ui/cli, /r/*.json registry items, llms.txt, and MCP tools into AI coding agents.",
+      "tags": ["cli", "mcp", "shadcn"],
+      "path": "ink-mcp-registry/SKILL.md"
+    }
+  ]
+}

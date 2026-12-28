@@ -1,0 +1,112 @@
+# Inkwell UI
+
+> Hand-drawn ink, architectural draft, watercolor, East Asian & Vietnamese Đông Hồ woodblock, and chalkboard UI library for React 19 & Tailwind CSS v4. Strictly non-pixel — built on deterministic sketchy SVG paths, SVG watercolor/woodblock filters, zero-asset foley Web Audio, and 45 hand-drawn organic icons.
+
+## Installation
+
+### Option 1: Standalone npm package
+```bash
+npm install inkwell-ui
+```
+
+```tsx
+import { InkwellProvider, SketchBox, WoodblockSeal, Button } from "inkwell-ui";
+import "inkwell-ui/styles.css";
+
+export function App() {
+  return (
+    <InkwellProvider defaultTheme="woodblock" defaultMode="light">
+      <SketchBox seed="welcome" fillStyle="hachure">
+        <WoodblockSeal text={"ĐÔNG\nHỒ"} />
+        <Button variant="primary">Explore Craft</Button>
+      </SketchBox>
+    </InkwellProvider>
+  );
+}
+```
+
+### Option 2: Inkwell CLI & stdio MCP Server
+```bash
+npx @inkwell-ui/cli init
+npx @inkwell-ui/cli add inkwell-provider sketch-box woodblock-seal
+npx @inkwell-ui/cli skill list
+npx @inkwell-ui/cli mcp
+```
+
+### Option 3: shadcn-compatible Registry JSON
+```bash
+npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json
+```
+
+## 5 Art Mediums × Light/Dark Modes
+Switch via `<InkwellProvider>` (`target="root"` or scoped `target="self"`):
+- `data-inkwell-theme`: `"ink"` | `"draft"` | `"watercolor"` | `"woodblock"` | `"chalk"`
+- `data-inkwell-mode`: `"light"` | `"dark"`
+- `data-inkwell-roughness`: `"subtle"` | `"hand"` | `"expressive"`
+- `data-inkwell-animated`: `"true"` | `"false"`
+
+## Core CSS Tokens
+`--ink-bg`, `--ink-surface`, `--ink-surface-alt`, `--ink-fg`, `--ink-muted`, `--ink-border`, `--ink-border-subtle`, `--ink-accent`, `--ink-accent-fg`, `--ink-secondary`, `--ink-wash-a`, `--ink-wash-b`, `--ink-wash-c`, `--ink-seal`, `--ink-font-display`, `--ink-font-hand`, `--ink-font-serif`, `--ink-font-body`, `--ink-font-mono`.
+
+## Foundation Items (3)
+- **Inkwell Styles & 5 Art Mediums** (`inkwell-styles`): Core --ink-* CSS tokens, organic primitives (.ink-paper, .ink-surface, .ink-frame, .ink-wash, .ink-hatch, .ink-ruled-paper), and all 5 hand-drawn art mediums (ink, draft, watercolor, woodblock, chalk) in Light & Dark modes. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/inkwell-styles.json`
+- **InkwellProvider, Sketch Engine & Foley Synth** (`inkwell-provider`): Context provider for switching 5 art mediums, light/dark modes, roughness (subtle/hand/expressive), animated strokes, deterministic sketchy geometry engine, SVG watercolor/woodblock filters, and zero-asset Web Audio foley. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json`
+- **Hand-Drawn Ink Icons (45 organic SVG icons)** (`ink-icons`): 45 custom hand-drawn organic SVG icons (fountain pen, brush, lotus, bamboo, woodblock seal, compass, sketchbook, UI controls) with rounded calligraphic strokes. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json`
+
+## Accessible Base UI Components (32)
+- **Accordion** (`accordion`): Folded notebook accordion powered by Base UI. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/accordion.json`
+- **AlertDialog** (`alert-dialog`): Accessible confirmation alert dialog powered by Base UI. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/alert-dialog.json`
+- **Alert** (`alert`): Illustrated paper callout alert with pigment wash and left calligraphic bar. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/alert.json`
+- **Avatar** (`avatar`): Organic hand-ringed avatar portrait with optional wax-seal status indicator. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/avatar.json`
+- **Badge** (`badge`): Hand-stamped badge and watercolor tag pill. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/badge.json`
+- **Breadcrumb** (`breadcrumb`): Hand-drawn breadcrumb trail with organic chevron separators. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/breadcrumb.json`
+- **Button & InkRippleButton** (`button`): Hand-drawn tactile button with ink-drop ripple, pigment wash, stamp, and ghost variants. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/button.json`
+- **Card** (`card`): Organic hand-drawn card container with paper, hatched, and watercolor wash surfaces. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/card.json`
+- **Checkbox** (`checkbox`): Accessible hand-drawn checkbox powered by Base UI with an animated calligraphic checkmark. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/checkbox.json`
+- **CodeBlock** (`code-block`): Editorial sketchbook code snippet block with one-click copy and ruled left margin. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/code-block.json`
+- **Collapsible** (`collapsible`): Hand-folded collapsible sketchbook section powered by Base UI. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/collapsible.json`
+- **Dialog** (`dialog`): Accessible hand-framed modal dialog powered by Base UI. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/dialog.json`
+- **DropdownMenu** (`dropdown-menu`): Hand-framed context and action dropdown menu powered by Base UI. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/dropdown-menu.json`
+- **Input** (`input`): Hand-drawn text input with sketchbook frame or ruled notebook underline variants. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/input.json`
+- **Kbd** (`kbd`): Letterpress stamped keyboard shortcut keycap. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/kbd.json`
+- **Label** (`label`): Form label styled in clean Vietnamese-ready editorial typography. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/label.json`
+- **Pagination** (`pagination`): Sketchbook page-number navigator with hand-circled active page. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/pagination.json`
+- **Popover** (`popover`): Hand-drawn floating paper popover powered by Base UI. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/popover.json`
+- **Progress** (`progress`): Hand-drawn progress bar with diagonal hachure or watercolor pigment fill powered by Base UI. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/progress.json`
+- **RadioGroup** (`radio-group`): Accessible hand-circled radio buttons powered by Base UI. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/radio-group.json`
+- **Select** (`select`): Accessible sketchbook dropdown select built with Base UI. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/select.json`
+- **Separator** (`separator`): Deterministic hand-drawn SVG divider line. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/separator.json`
+- **Sheet** (`sheet`): Slide-over sketchbook drawer built on Base UI Dialog. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/sheet.json`
+- **Skeleton** (`skeleton`): Soft hatched sketchbook loading placeholder. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/skeleton.json`
+- **Slider** (`slider`): Hand-drawn track slider with ink-pebble thumb powered by Base UI. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/slider.json`
+- **Spinner** (`spinner`): Calligraphic ink-brush circle spinner respecting reduced motion. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/spinner.json`
+- **Switch** (`switch`): Hand-drawn toggle switch with organic pebble thumb powered by Base UI. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/switch.json`
+- **Tabs** (`tabs`): Accessible sketchbook tabs powered by Base UI with hand-drawn active tab accents. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/tabs.json`
+- **Textarea** (`textarea`): Sketchbook multiline textarea with optional ruled notebook lines. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/textarea.json`
+- **Toast** (`toast`): Pinned paper-note toast notification stack. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/toast.json`
+- **ToggleGroup** (`toggle-group`): Accessible segmented hand-drawn toggle group powered by Base UI. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/toggle-group.json`
+- **Tooltip** (`tooltip`): Accessible margin-note tooltip powered by Base UI. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/tooltip.json`
+
+## Signature Illustrated Blocks, Studios & Templates (18)
+- **ComicPanelGrid & SpeechBubble** (`comic-panel-grid`): Manga & storybook multi-panel grid with inked gutters, caption banners, and speech/thought bubbles. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/comic-panel-grid.json`
+- **DoodleUnderline, HighlighterMark & MarginNote** (`doodle-annotations`): Hand-drawn wavy/double/brush underlines, translucent watercolor highlighter sweeps, and editorial margin annotations. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/doodle-annotations.json`
+- **FlashcardDeck** (`flashcard-deck`): Tactile hand-drawn flip-card study deck for EdTech with spaced-repetition mastery tracking and page-turn audio. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/flashcard-deck.json`
+- **IllustratedTimeline** (`illustrated-timeline`): Storybook vertical timeline connected by a hand-drawn ink spine with stamped medallions. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/illustrated-timeline.json`
+- **InkCommandPalette** (`ink-command-palette`): Sketchbook index command palette dialog with keyboard search and instant navigation. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/ink-command-palette.json`
+- **LivingBotanicalCanvas** (`living-botanical-canvas`): Procedural watercolor, sumi-e ink bamboo, Dong Ho lotus pond, and chalkboard starry-night canvas that automatically freezes off-screen or under prefers-reduced-motion. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/living-botanical-canvas.json`
+- **SealCrafterStudio** (`seal-crafter-studio`): Signature Studio #3: Personal Dong Ho & East Asian carved woodblock seal crafter with live paper stamping and SVG download. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/seal-crafter-studio.json`
+- **SketchBox & HandDrawnFrame** (`sketch-box`): Deterministic rough SVG double-stroke frame with optional diagonal hachure fill, architectural corner overshoots, and draw-in animation. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/sketch-box.json`
+- **SketchCanvasStudio** (`sketch-canvas-studio`): Signature Studio #1: Interactive hand-drawn freehand & flowchart sketchbook with Ink, Graphite, Watercolor Brush & Chalk tools plus SVG export. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/sketch-canvas-studio.json`
+- **SketchChart** (`sketch-chart`): Deterministic hand-drawn hachure bar chart rendered as crisp SVG. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/sketch-chart.json`
+- **SketchFlowchart** (`sketch-flowchart`): Interactive hand-drawn mindmap and flowchart canvas with deterministic rough nodes, curved ink arrows, dragging, node creation, and SVG export. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/sketch-flowchart.json`
+- **StorybookCallout** (`storybook-callout`): Editorial illuminated drop-cap quote and fable block with optional woodblock seal signature. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/storybook-callout.json`
+- **TemplateBrainstormWorkspace** (`template-brainstorm-workspace`): Full-App Template #3: Creative Mindmap & AI Brainstorm Workspace combining interactive SketchFlowchart, AI sketchbook assistant notes, and margin pinboard. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/template-brainstorm-workspace.json`
+- **TemplateEdTechLesson** (`template-edtech-lesson`): Full-App Template #1: Interactive Illustrated EdTech Lesson & Quiz workspace featuring FlashcardDeck, marginalia, interactive quiz checking, and bilingual EN/VI content. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/template-edtech-lesson.json`
+- **TemplateTravelJournal** (`template-travel-journal`): Full-App Template #2: Illustrated Travel & Story Journal with WatercolorWashCard diary entries, WoodblockSeal passport stamps, live scene header, and interactive note composer. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/template-travel-journal.json`
+- **WatercolorGalleryStudio** (`watercolor-gallery-studio`): Signature Studio #2: Interactive procedural Watercolor & Dong Ho Woodblock scene gallery with wind, petal density, and live atmosphere controls. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/watercolor-gallery-studio.json`
+- **WatercolorWashCard** (`watercolor-wash-card`): Cold-press watercolor wash card with translucent pigment blooms, SVG edge displacement, and botanical ink sprig. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/watercolor-wash-card.json`
+- **WoodblockSeal** (`woodblock-seal`): Traditional Vietnamese Dong Ho & East Asian carved cinnabar chop stamp supporting custom Vietnamese, Latin, or CJK text. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/woodblock-seal.json`
+
+## Full Registry Index
+- Registry JSON: `https://trungtien-org.github.io/inkwell-ui/r/registry.json`
+- LLMs guide: `https://trungtien-org.github.io/inkwell-ui/llms.txt`

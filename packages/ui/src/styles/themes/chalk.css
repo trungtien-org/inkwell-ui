@@ -1,0 +1,83 @@
+/* ==========================================================================
+ * Theme 5: Atelier Chalkboard (`chalk`)
+ * Classic moss-green/slate blackboard in Dark mode; warm limestone plaster
+ * & dusty terracotta/sage chalk in Light mode.
+ * ========================================================================== */
+
+[data-inkwell-theme="chalk"],
+[data-inkwell-theme="chalk"][data-inkwell-mode="light"] {
+  --ink-bg: #efece3;
+  --ink-surface: #f8f6ef;
+  --ink-surface-alt: #e4dfd2;
+  --ink-paper-tint: rgba(58, 122, 104, 0.07);
+
+  --ink-fg: #242d28;
+  --ink-muted: #546159;
+  --ink-border: #3a4a41;
+  --ink-border-subtle: rgba(58, 74, 65, 0.32);
+  --ink-ring: #c85a46;
+
+  --ink-accent: #c85a46;
+  --ink-accent-fg: #fffaf5;
+  --ink-secondary: #357563;
+  --ink-secondary-fg: #f5fbf8;
+  --ink-wash-a: rgba(200, 90, 70, 0.14);
+  --ink-wash-b: rgba(53, 117, 99, 0.14);
+  --ink-wash-c: rgba(214, 166, 62, 0.18);
+  --ink-seal: #c85a46;
+  --ink-seal-fg: #fffaf5;
+
+  --ink-stroke-width: 2px;
+  --ink-frame-border-style: dashed;
+  --ink-frame-outline: none;
+  --ink-frame-outline-offset: 0px;
+  --ink-draft-mark: none;
+  --ink-shadow-offset-x: 3px;
+  --ink-shadow-offset-y: 3px;
+  --ink-shadow-color: rgba(58, 74, 65, 0.24);
+  --ink-hatch-color: rgba(58, 74, 65, 0.14);
+  --ink-font-display: "Shantell Sans", "Patrick Hand", "Be Vietnam Pro", cursive, sans-serif;
+
+  --ink-paper-pattern:
+    radial-gradient(circle at 25% 22%, rgba(255, 255, 255, 0.5) 0%, transparent 48%),
+    radial-gradient(circle at 75% 78%, rgba(58, 74, 65, 0.06) 0%, transparent 50%);
+}
+
+[data-inkwell-theme="chalk"][data-inkwell-mode="dark"] {
+  --ink-bg: #1b2721;
+  --ink-surface: #22322a;
+  --ink-surface-alt: #2a3d33;
+  --ink-paper-tint: rgba(243, 240, 230, 0.07);
+
+  --ink-fg: #f3f0e6;
+  --ink-muted: #b7c6bc;
+  --ink-border: rgba(243, 240, 230, 0.78);
+  --ink-border-subtle: rgba(243, 240, 230, 0.28);
+  --ink-ring: #f2cf7e;
+
+  --ink-accent: #f2cf7e;
+  --ink-accent-fg: #1b241e;
+  --ink-secondary: #f29d8d;
+  --ink-secondary-fg: #241614;
+  --ink-wash-a: rgba(242, 207, 126, 0.18);
+  --ink-wash-b: rgba(242, 157, 141, 0.18);
+  --ink-wash-c: rgba(145, 214, 186, 0.16);
+  --ink-seal: #e88373;
+  --ink-seal-fg: #1f1412;
+
+  --ink-stroke-width: 2px;
+  --ink-frame-border-style: dashed;
+  --ink-frame-outline: none;
+  --ink-frame-outline-offset: 0px;
+  --ink-draft-mark: none;
+  --ink-shadow-offset-x: 3px;
+  --ink-shadow-offset-y: 3px;
+  --ink-shadow-color: rgba(243, 240, 230, 0.16);
+  --ink-hatch-color: rgba(243, 240, 230, 0.12);
+
+  /* Soft powdery chalk smudge across classic green blackboard */
+  --ink-paper-pattern:
+    radial-gradient(ellipse 52% 40% at 24% 26%, rgba(243, 240, 230, 0.065) 0%, transparent 70%),
+    radial-gradient(ellipse 46% 36% at 78% 70%, rgba(243, 240, 230, 0.05) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 32% at 52% 10%, rgba(242, 207, 126, 0.04) 0%, transparent 72%);
+}

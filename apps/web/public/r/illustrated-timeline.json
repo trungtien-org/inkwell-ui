@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "illustrated-timeline",
+  "type": "registry:block",
+  "title": "IllustratedTimeline",
+  "description": "Storybook vertical timeline connected by a hand-drawn ink spine with stamped medallions.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "badge",
+    "inkwell-provider"
+  ],
+  "files": [
+    {
+      "path": "inkwell-ui/blocks/illustrated-timeline.tsx",
+      "type": "registry:block",
+      "content": "/**\n * @registry name=\"illustrated-timeline\" type=\"block\" title=\"IllustratedTimeline\" description=\"Storybook vertical timeline connected by a hand-drawn ink spine with stamped medallions.\" dependencies=\"clsx, tailwind-merge\"\n */\nimport * as React from \"react\";\nimport { Badge } from \"../components/badge\";\nimport { cn } from \"../lib/cn\";\n\nexport interface TimelineEntry {\n  id: string;\n  date: string;\n  title: string;\n  description: string;\n  tag?: string;\n}\n\nexport interface IllustratedTimelineProps extends React.HTMLAttributes<HTMLOListElement> {\n  entries: TimelineEntry[];\n}\n\nexport function IllustratedTimeline({ entries, className, ...props }: IllustratedTimelineProps) {\n  return (\n    <ol className={cn(\"relative space-y-5 pl-7\", className)} {...props}>\n      <span\n        aria-hidden=\"true\"\n        className=\"absolute top-2 bottom-2 left-2.5 w-0.5 border-l-2 border-dashed border-[var(--ink-border)]\"\n      />\n      {entries.map((entry, idx) => (\n        <li key={entry.id} className=\"relative\">\n          <span\n            aria-hidden=\"true\"\n            className={cn(\n              \"absolute -left-[25px] top-1.5 flex h-5 w-5 items-center justify-center border-[length:var(--ink-stroke-width)] border-[var(--ink-border)] bg-[var(--ink-surface)] text-[10px] font-bold [border-radius:52%_48%_46%_54%/48%_52%_48%_52%]\",\n              idx === 0 && \"bg-[var(--ink-accent)] text-[var(--ink-accent-fg)]\",\n            )}\n          >\n            {idx + 1}\n          </span>\n          <div className=\"ink-surface p-4\">\n            <div className=\"flex flex-wrap items-center justify-between gap-2\">\n              <span className=\"ink-font-hand text-sm font-semibold text-[var(--ink-accent)]\">\n                {entry.date}\n              </span>\n              {entry.tag ? <Badge variant=\"wash\">{entry.tag}</Badge> : null}\n            </div>\n            <h4 className=\"ink-font-display mt-1 text-base font-semibold text-[var(--ink-fg)]\">\n              {entry.title}\n            </h4>\n            <p className=\"mt-1 text-sm text-[var(--ink-muted)] leading-relaxed\">\n              {entry.description}\n            </p>\n          </div>\n        </li>\n      ))}\n    </ol>\n  );\n}\n"
+    }
+  ]
+}

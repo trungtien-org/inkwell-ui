@@ -1,0 +1,87 @@
+/* ==========================================================================
+ * Theme 1: Fountain Ink & Manga Cross-Hatching (`ink`)
+ * Iron-gall dip-pen strokes, warm archival cotton paper, hatched offset shadows.
+ * ========================================================================== */
+
+[data-inkwell-theme="ink"],
+[data-inkwell-theme="ink"][data-inkwell-mode="light"] {
+  --ink-bg: #faf6ee;
+  --ink-surface: #fffdf8;
+  --ink-surface-alt: #f2eadc;
+  --ink-paper-tint: rgba(120, 96, 68, 0.06);
+
+  --ink-fg: #1c1917;
+  --ink-muted: #5a5046;
+  --ink-border: #1f1b18;
+  --ink-border-subtle: rgba(31, 27, 24, 0.28);
+  --ink-ring: #b9382c;
+
+  --ink-accent: #b9382c;
+  --ink-accent-fg: #fffaf2;
+  --ink-secondary: #2b594d;
+  --ink-secondary-fg: #f8f5ed;
+  --ink-wash-a: rgba(185, 56, 44, 0.12);
+  --ink-wash-b: rgba(43, 89, 77, 0.12);
+  --ink-wash-c: rgba(196, 147, 47, 0.14);
+  --ink-seal: #b9382c;
+  --ink-seal-fg: #fff7ed;
+
+  --ink-stroke-width: 2px;
+  --ink-frame-border-style: solid;
+  --ink-frame-outline: none;
+  --ink-frame-outline-offset: 0px;
+  --ink-draft-mark: none;
+  --ink-shadow-offset-x: 4px;
+  --ink-shadow-offset-y: 4px;
+  --ink-shadow-color: rgba(28, 25, 23, 0.85);
+  --ink-hatch-color: rgba(28, 25, 23, 0.14);
+  --ink-font-display: "Shantell Sans", "Patrick Hand", "Be Vietnam Pro", cursive, sans-serif;
+
+  --ink-paper-pattern:
+    radial-gradient(circle at 12% 18%, rgba(164, 134, 96, 0.09) 0%, transparent 44%),
+    radial-gradient(circle at 86% 82%, rgba(130, 102, 72, 0.08) 0%, transparent 46%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(35, 28, 20, 0.018) 0px,
+      rgba(35, 28, 20, 0.018) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+}
+
+[data-inkwell-theme="ink"][data-inkwell-mode="dark"] {
+  --ink-bg: #151311;
+  --ink-surface: #1e1b18;
+  --ink-surface-alt: #27231f;
+  --ink-paper-tint: rgba(240, 232, 217, 0.05);
+
+  --ink-fg: #f2eadc;
+  --ink-muted: #b8ac9a;
+  --ink-border: #e7dcc7;
+  --ink-border-subtle: rgba(231, 220, 199, 0.28);
+  --ink-ring: #e46e5a;
+
+  --ink-accent: #e0624f;
+  --ink-accent-fg: #18110f;
+  --ink-secondary: #5db39d;
+  --ink-secondary-fg: #111b18;
+  --ink-wash-a: rgba(224, 98, 79, 0.18);
+  --ink-wash-b: rgba(93, 179, 157, 0.16);
+  --ink-wash-c: rgba(229, 179, 77, 0.16);
+  --ink-seal: #df5443;
+  --ink-seal-fg: #fff7ed;
+
+  --ink-stroke-width: 2px;
+  --ink-frame-border-style: solid;
+  --ink-frame-outline: none;
+  --ink-frame-outline-offset: 0px;
+  --ink-draft-mark: none;
+  --ink-shadow-offset-x: 4px;
+  --ink-shadow-offset-y: 4px;
+  --ink-shadow-color: rgba(231, 220, 199, 0.26);
+  --ink-hatch-color: rgba(242, 234, 220, 0.12);
+
+  --ink-paper-pattern:
+    radial-gradient(circle at 20% 15%, rgba(231, 204, 156, 0.05) 0%, transparent 45%),
+    radial-gradient(circle at 80% 85%, rgba(224, 98, 79, 0.05) 0%, transparent 45%);
+}

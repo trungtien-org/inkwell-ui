@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select",
+  "type": "registry:ui",
+  "title": "Select",
+  "description": "Accessible sketchbook dropdown select built with Base UI.",
+  "dependencies": [
+    "@base-ui/react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "ink-icons",
+    "inkwell-provider"
+  ],
+  "files": [
+    {
+      "path": "inkwell-ui/components/select.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry name=\"select\" type=\"ui\" title=\"Select\" description=\"Accessible sketchbook dropdown select built with Base UI.\" dependencies=\"@base-ui/react, clsx, tailwind-merge\"\n */\nimport * as React from \"react\";\nimport { Select as BaseSelect } from \"@base-ui/react/select\";\nimport { CheckIcon, ChevronDownIcon } from \"../icons/InkIcon\";\nimport { cn } from \"../lib/cn\";\n\nexport const Select = BaseSelect.Root;\nexport const SelectPortal = BaseSelect.Portal;\nexport const SelectGroup = BaseSelect.Group;\n\nexport function SelectTrigger({\n  className,\n  children,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseSelect.Trigger>) {\n  return (\n    <BaseSelect.Trigger\n      className={cn(\n        \"ink-inset ink-interactive inline-flex h-10 w-full items-center justify-between gap-2 px-3.5 text-left text-sm text-[var(--ink-fg)]\",\n        \"data-[popup-open]:border-[var(--ink-accent)] data-[disabled]:opacity-50\",\n        className,\n      )}\n      {...props}\n    >\n      <span className=\"min-w-0 flex-1 truncate\">{children}</span>\n      <BaseSelect.Icon className=\"shrink-0 text-[var(--ink-muted)] transition-transform data-[popup-open]:rotate-180\">\n        <ChevronDownIcon size={16} />\n      </BaseSelect.Icon>\n    </BaseSelect.Trigger>\n  );\n}\n\nexport function SelectValue({\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseSelect.Value>) {\n  return (\n    <BaseSelect.Value\n      className={cn(\"block truncate data-[placeholder]:text-[var(--ink-muted)]\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function SelectContent({\n  className,\n  children,\n  sideOffset = 6,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseSelect.Popup> & { sideOffset?: number }) {\n  return (\n    <BaseSelect.Portal>\n      <BaseSelect.Positioner sideOffset={sideOffset} alignItemWithTrigger={false} className=\"z-50 outline-none\">\n        <BaseSelect.Popup\n          className={cn(\n            \"ink-frame min-w-[var(--anchor-width)] max-h-72 overflow-y-auto p-1.5 text-sm outline-none\",\n            className,\n          )}\n          {...props}\n        >\n          {children}\n        </BaseSelect.Popup>\n      </BaseSelect.Positioner>\n    </BaseSelect.Portal>\n  );\n}\n\nexport function SelectItem({\n  className,\n  children,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseSelect.Item>) {\n  return (\n    <BaseSelect.Item\n      className={cn(\n        \"relative flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm [border-radius:var(--ink-radius-sm)] outline-none\",\n        \"data-[highlighted]:bg-[var(--ink-wash-a)] data-[selected]:font-semibold data-[selected]:text-[var(--ink-accent)]\",\n        className,\n      )}\n      {...props}\n    >\n      <BaseSelect.ItemText>{children}</BaseSelect.ItemText>\n      <BaseSelect.ItemIndicator>\n        <CheckIcon size={15} />\n      </BaseSelect.ItemIndicator>\n    </BaseSelect.Item>\n  );\n}\n"
+    }
+  ]
+}

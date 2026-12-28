@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd",
+  "type": "registry:ui",
+  "title": "Kbd",
+  "description": "Letterpress stamped keyboard shortcut keycap.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "inkwell-provider"
+  ],
+  "files": [
+    {
+      "path": "inkwell-ui/components/kbd.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry name=\"kbd\" type=\"ui\" title=\"Kbd\" description=\"Letterpress stamped keyboard shortcut keycap.\" dependencies=\"clsx, tailwind-merge\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport function Kbd({ className, ...props }: React.HTMLAttributes<HTMLElement>) {\n  return (\n    <kbd\n      className={cn(\n        \"ink-font-mono inline-flex min-h-[22px] min-w-[22px] items-center justify-center border border-[var(--ink-border)] bg-[var(--ink-surface-alt)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--ink-fg)] shadow-[1.5px_2px_0_var(--ink-shadow-color)] [border-radius:var(--ink-radius-sm)]\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

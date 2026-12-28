@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "type": "registry:ui",
+  "title": "Tabs",
+  "description": "Accessible sketchbook tabs powered by Base UI with hand-drawn active tab accents.",
+  "dependencies": [
+    "@base-ui/react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "inkwell-provider"
+  ],
+  "files": [
+    {
+      "path": "inkwell-ui/components/tabs.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry name=\"tabs\" type=\"ui\" title=\"Tabs\" description=\"Accessible sketchbook tabs powered by Base UI with hand-drawn active tab accents.\" dependencies=\"@base-ui/react, clsx, tailwind-merge\"\n */\nimport * as React from \"react\";\nimport { Tabs as BaseTabs } from \"@base-ui/react/tabs\";\nimport { cn } from \"../lib/cn\";\nimport { useInkwell } from \"../provider/InkwellProvider\";\n\nexport function Tabs({\n  className,\n  onValueChange,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseTabs.Root>) {\n  const { playSound } = useInkwell();\n  return (\n    <BaseTabs.Root\n      onValueChange={(val, details) => {\n        playSound(\"page\");\n        onValueChange?.(val, details);\n      }}\n      className={cn(\"flex w-full flex-col\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function TabsList({\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseTabs.List>) {\n  return (\n    <BaseTabs.List\n      className={cn(\n        \"ink-surface inline-flex flex-wrap items-center gap-1.5 bg-[var(--ink-surface-alt)] p-1.5\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function TabsTrigger({\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseTabs.Tab>) {\n  return (\n    <BaseTabs.Tab\n      className={cn(\n        \"ink-font-display inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap px-3.5 py-1.5 text-sm font-medium select-none transition-all\",\n        \"border-[length:var(--ink-stroke-width)] border-transparent [border-radius:var(--ink-radius-sm)] text-[var(--ink-muted)]\",\n        \"hover:text-[var(--ink-fg)] hover:bg-[var(--ink-surface)]/75\",\n        \"data-[active]:bg-[var(--ink-accent)] data-[active]:text-[var(--ink-accent-fg)] data-[active]:border-[var(--ink-border)] data-[active]:shadow-[2px_2px_0_var(--ink-shadow-color)]\",\n        \"focus-visible:outline-2 focus-visible:outline-dashed focus-visible:outline-[var(--ink-ring)] focus-visible:outline-offset-2\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function TabsContent({\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseTabs.Panel>) {\n  return <BaseTabs.Panel className={cn(\"mt-3.5 text-[var(--ink-fg)] outline-none\", className)} {...props} />;\n}\n"
+    }
+  ]
+}

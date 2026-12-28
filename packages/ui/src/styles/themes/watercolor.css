@@ -1,0 +1,91 @@
+/* ==========================================================================
+ * Theme 3: Watercolor Wash (`watercolor`)
+ * Cold-press cotton paper, translucent botanical washes, soft pigment edge bloom.
+ * ========================================================================== */
+
+[data-inkwell-theme="watercolor"],
+[data-inkwell-theme="watercolor"][data-inkwell-mode="light"] {
+  --ink-bg: #fcf8f0;
+  --ink-surface: #fffdf9;
+  --ink-surface-alt: #f4eee4;
+  --ink-paper-tint: rgba(42, 123, 123, 0.07);
+
+  --ink-fg: #2f2722;
+  --ink-muted: #655950;
+  --ink-border: #4d6765;
+  --ink-border-subtle: rgba(77, 103, 101, 0.28);
+  --ink-ring: #2a7b7b;
+
+  --ink-accent: #2a7b7b;
+  --ink-accent-fg: #f7fdfd;
+  --ink-secondary: #cf6b52;
+  --ink-secondary-fg: #fff9f6;
+  --ink-wash-a: rgba(42, 123, 123, 0.17);
+  --ink-wash-b: rgba(207, 107, 82, 0.16);
+  --ink-wash-c: rgba(232, 185, 86, 0.22);
+  --ink-seal: #c95742;
+  --ink-seal-fg: #fff8f5;
+
+  --ink-radius-sm: 16px 8px 14px 9px / 9px 14px 8px 16px;
+  --ink-radius-md: 28px 12px 24px 14px / 13px 26px 11px 24px;
+  --ink-radius-lg: 38px 16px 32px 18px / 16px 34px 15px 32px;
+  --ink-stroke-width: 1.65px;
+  --ink-frame-border-style: solid;
+  --ink-frame-outline: none;
+  --ink-frame-outline-offset: 0px;
+  --ink-draft-mark: none;
+  --ink-shadow-offset-x: 0px;
+  --ink-shadow-offset-y: 6px;
+  --ink-shadow-color: rgba(42, 123, 123, 0.16);
+  --ink-hatch-color: rgba(42, 123, 123, 0.12);
+  --ink-font-display: "Lora", "Shantell Sans", Georgia, serif;
+
+  --ink-paper-pattern:
+    radial-gradient(ellipse 46% 36% at 10% 12%, rgba(42, 123, 123, 0.09) 0%, transparent 70%),
+    radial-gradient(ellipse 42% 38% at 90% 24%, rgba(207, 107, 82, 0.08) 0%, transparent 72%),
+    radial-gradient(ellipse 52% 40% at 50% 96%, rgba(232, 185, 86, 0.1) 0%, transparent 70%);
+}
+
+[data-inkwell-theme="watercolor"][data-inkwell-mode="dark"] {
+  --ink-bg: #131922;
+  --ink-surface: #1b2330;
+  --ink-surface-alt: #232d3d;
+  --ink-paper-tint: rgba(114, 198, 194, 0.08);
+
+  --ink-fg: #f3ede2;
+  --ink-muted: #b3bcc8;
+  --ink-border: #76b6b4;
+  --ink-border-subtle: rgba(118, 182, 180, 0.3);
+  --ink-ring: #67c4bf;
+
+  --ink-accent: #5ec0bb;
+  --ink-accent-fg: #0c1b1d;
+  --ink-secondary: #eb8c72;
+  --ink-secondary-fg: #1d100c;
+  --ink-wash-a: rgba(94, 192, 187, 0.2);
+  --ink-wash-b: rgba(235, 140, 114, 0.18);
+  --ink-wash-c: rgba(242, 200, 106, 0.16);
+  --ink-seal: #e26d58;
+  --ink-seal-fg: #fff7f4;
+
+  --ink-stroke-width: 1.65px;
+  --ink-frame-border-style: solid;
+  --ink-frame-outline: none;
+  --ink-frame-outline-offset: 0px;
+  --ink-draft-mark: none;
+  --ink-shadow-offset-x: 0px;
+  --ink-shadow-offset-y: 8px;
+  --ink-shadow-color: rgba(6, 12, 20, 0.55);
+  --ink-hatch-color: rgba(94, 192, 187, 0.15);
+
+  --ink-paper-pattern:
+    radial-gradient(ellipse 46% 36% at 14% 16%, rgba(94, 192, 187, 0.1) 0%, transparent 70%),
+    radial-gradient(ellipse 44% 38% at 88% 26%, rgba(235, 140, 114, 0.09) 0%, transparent 72%),
+    radial-gradient(ellipse 52% 40% at 50% 92%, rgba(242, 200, 106, 0.07) 0%, transparent 70%);
+}
+
+[data-inkwell-theme="watercolor"] .ink-frame {
+  box-shadow:
+    0 6px 20px -4px var(--ink-shadow-color),
+    inset 0 0 0 1px var(--ink-wash-a);
+}

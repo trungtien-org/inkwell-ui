@@ -1,0 +1,1147 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "inkwell-ui",
+  "homepage": "https://trungtien-org.github.io/inkwell-ui",
+  "items": [
+    {
+      "name": "inkwell-styles",
+      "type": "registry:style",
+      "title": "Inkwell Styles & 5 Art Mediums",
+      "description": "Core --ink-* CSS tokens, organic primitives (.ink-paper, .ink-surface, .ink-frame, .ink-wash, .ink-hatch, .ink-ruled-paper), and all 5 hand-drawn art mediums (ink, draft, watercolor, woodblock, chalk) in Light & Dark modes.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "inkwell-ui/styles/tokens.css",
+          "type": "registry:file",
+          "target": "src/styles/tokens.css"
+        },
+        {
+          "path": "inkwell-ui/styles/themes/ink.css",
+          "type": "registry:file",
+          "target": "src/styles/themes/ink.css"
+        },
+        {
+          "path": "inkwell-ui/styles/themes/draft.css",
+          "type": "registry:file",
+          "target": "src/styles/themes/draft.css"
+        },
+        {
+          "path": "inkwell-ui/styles/themes/watercolor.css",
+          "type": "registry:file",
+          "target": "src/styles/themes/watercolor.css"
+        },
+        {
+          "path": "inkwell-ui/styles/themes/woodblock.css",
+          "type": "registry:file",
+          "target": "src/styles/themes/woodblock.css"
+        },
+        {
+          "path": "inkwell-ui/styles/themes/chalk.css",
+          "type": "registry:file",
+          "target": "src/styles/themes/chalk.css"
+        },
+        {
+          "path": "inkwell-ui/styles/index.css",
+          "type": "registry:file",
+          "target": "src/styles/index.css"
+        }
+      ]
+    },
+    {
+      "name": "inkwell-provider",
+      "type": "registry:ui",
+      "title": "InkwellProvider, Sketch Engine & Foley Synth",
+      "description": "Context provider for switching 5 art mediums, light/dark modes, roughness (subtle/hand/expressive), animated strokes, deterministic sketchy geometry engine, SVG watercolor/woodblock filters, and zero-asset Web Audio foley.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-styles"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/lib/types.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "inkwell-ui/lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "inkwell-ui/lib/sketch-engine.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "inkwell-ui/lib/sound.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "inkwell-ui/lib/svg-filters.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "inkwell-ui/lib/use-viewport-animation.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "inkwell-ui/provider/InkwellProvider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ink-icons",
+      "type": "registry:ui",
+      "title": "Hand-Drawn Ink Icons (45 organic SVG icons)",
+      "description": "45 custom hand-drawn organic SVG icons (fountain pen, brush, lotus, bamboo, woodblock seal, compass, sketchbook, UI controls) with rounded calligraphic strokes.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "inkwell-ui/icons/InkIcon.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "inkwell-ui/icons/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Folded notebook accordion powered by Base UI.",
+      "dependencies": [
+        "@base-ui/react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "AlertDialog",
+      "description": "Accessible confirmation alert dialog powered by Base UI.",
+      "dependencies": [
+        "@base-ui/react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Illustrated paper callout alert with pigment wash and left calligraphic bar.",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Organic hand-ringed avatar portrait with optional wax-seal status indicator.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Hand-stamped badge and watercolor tag pill.",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Hand-drawn breadcrumb trail with organic chevron separators.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button & InkRippleButton",
+      "description": "Hand-drawn tactile button with ink-drop ripple, pigment wash, stamp, and ghost variants.",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Organic hand-drawn card container with paper, hatched, and watercolor wash surfaces.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Accessible hand-drawn checkbox powered by Base UI with an animated calligraphic checkmark.",
+      "dependencies": [
+        "@base-ui/react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "CodeBlock",
+      "description": "Editorial sketchbook code snippet block with one-click copy and ruled left margin.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/code-block.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Hand-folded collapsible sketchbook section powered by Base UI.",
+      "dependencies": [
+        "@base-ui/react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Accessible hand-framed modal dialog powered by Base UI.",
+      "dependencies": [
+        "@base-ui/react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "DropdownMenu",
+      "description": "Hand-framed context and action dropdown menu powered by Base UI.",
+      "dependencies": [
+        "@base-ui/react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Hand-drawn text input with sketchbook frame or ruled notebook underline variants.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Letterpress stamped keyboard shortcut keycap.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Form label styled in clean Vietnamese-ready editorial typography.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Sketchbook page-number navigator with hand-circled active page.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Hand-drawn floating paper popover powered by Base UI.",
+      "dependencies": [
+        "@base-ui/react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Hand-drawn progress bar with diagonal hachure or watercolor pigment fill powered by Base UI.",
+      "dependencies": [
+        "@base-ui/react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "RadioGroup",
+      "description": "Accessible hand-circled radio buttons powered by Base UI.",
+      "dependencies": [
+        "@base-ui/react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Accessible sketchbook dropdown select built with Base UI.",
+      "dependencies": [
+        "@base-ui/react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Deterministic hand-drawn SVG divider line.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Slide-over sketchbook drawer built on Base UI Dialog.",
+      "dependencies": [
+        "@base-ui/react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Soft hatched sketchbook loading placeholder.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Hand-drawn track slider with ink-pebble thumb powered by Base UI.",
+      "dependencies": [
+        "@base-ui/react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Calligraphic ink-brush circle spinner respecting reduced motion.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Hand-drawn toggle switch with organic pebble thumb powered by Base UI.",
+      "dependencies": [
+        "@base-ui/react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Accessible sketchbook tabs powered by Base UI with hand-drawn active tab accents.",
+      "dependencies": [
+        "@base-ui/react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Sketchbook multiline textarea with optional ruled notebook lines.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Pinned paper-note toast notification stack.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "ToggleGroup",
+      "description": "Accessible segmented hand-drawn toggle group powered by Base UI.",
+      "dependencies": [
+        "@base-ui/react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Accessible margin-note tooltip powered by Base UI.",
+      "dependencies": [
+        "@base-ui/react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "comic-panel-grid",
+      "type": "registry:block",
+      "title": "ComicPanelGrid & SpeechBubble",
+      "description": "Manga & storybook multi-panel grid with inked gutters, caption banners, and speech/thought bubbles.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/comic-panel-grid.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "doodle-annotations",
+      "type": "registry:block",
+      "title": "DoodleUnderline, HighlighterMark & MarginNote",
+      "description": "Hand-drawn wavy/double/brush underlines, translucent watercolor highlighter sweeps, and editorial margin annotations.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/doodle-annotations.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "flashcard-deck",
+      "type": "registry:block",
+      "title": "FlashcardDeck",
+      "description": "Tactile hand-drawn flip-card study deck for EdTech with spaced-repetition mastery tracking and page-turn audio.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "progress",
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/flashcard-deck.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "illustrated-timeline",
+      "type": "registry:block",
+      "title": "IllustratedTimeline",
+      "description": "Storybook vertical timeline connected by a hand-drawn ink spine with stamped medallions.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "badge",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/illustrated-timeline.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "ink-command-palette",
+      "type": "registry:block",
+      "title": "InkCommandPalette",
+      "description": "Sketchbook index command palette dialog with keyboard search and instant navigation.",
+      "dependencies": [
+        "@base-ui/react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dialog",
+        "input",
+        "kbd",
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/ink-command-palette.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "living-botanical-canvas",
+      "type": "registry:block",
+      "title": "LivingBotanicalCanvas",
+      "description": "Procedural watercolor, sumi-e ink bamboo, Dong Ho lotus pond, and chalkboard starry-night canvas that automatically freezes off-screen or under prefers-reduced-motion.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/living-botanical-canvas.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "seal-crafter-studio",
+      "type": "registry:block",
+      "title": "SealCrafterStudio",
+      "description": "Signature Studio #3: Personal Dong Ho & East Asian carved woodblock seal crafter with live paper stamping and SVG download.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "input",
+        "label",
+        "switch",
+        "ink-icons",
+        "inkwell-provider",
+        "woodblock-seal"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/seal-crafter-studio.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sketch-box",
+      "type": "registry:block",
+      "title": "SketchBox & HandDrawnFrame",
+      "description": "Deterministic rough SVG double-stroke frame with optional diagonal hachure fill, architectural corner overshoots, and draw-in animation.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/sketch-box.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sketch-canvas-studio",
+      "type": "registry:block",
+      "title": "SketchCanvasStudio",
+      "description": "Signature Studio #1: Interactive hand-drawn freehand & flowchart sketchbook with Ink, Graphite, Watercolor Brush & Chalk tools plus SVG export.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "tabs",
+        "ink-icons",
+        "inkwell-provider",
+        "sketch-flowchart"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/sketch-canvas-studio.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sketch-chart",
+      "type": "registry:block",
+      "title": "SketchChart",
+      "description": "Deterministic hand-drawn hachure bar chart rendered as crisp SVG.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/sketch-chart.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sketch-flowchart",
+      "type": "registry:block",
+      "title": "SketchFlowchart",
+      "description": "Interactive hand-drawn mindmap and flowchart canvas with deterministic rough nodes, curved ink arrows, dragging, node creation, and SVG export.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/sketch-flowchart.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "storybook-callout",
+      "type": "registry:block",
+      "title": "StorybookCallout",
+      "description": "Editorial illuminated drop-cap quote and fable block with optional woodblock seal signature.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider",
+        "woodblock-seal"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/storybook-callout.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "template-brainstorm-workspace",
+      "type": "registry:block",
+      "title": "TemplateBrainstormWorkspace",
+      "description": "Full-App Template #3: Creative Mindmap & AI Brainstorm Workspace combining interactive SketchFlowchart, AI sketchbook assistant notes, and margin pinboard.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "input",
+        "ink-icons",
+        "inkwell-provider",
+        "doodle-annotations",
+        "sketch-flowchart"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/template-brainstorm-workspace.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "template-edtech-lesson",
+      "type": "registry:block",
+      "title": "TemplateEdTechLesson",
+      "description": "Full-App Template #1: Interactive Illustrated EdTech Lesson & Quiz workspace featuring FlashcardDeck, marginalia, interactive quiz checking, and bilingual EN/VI content.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "alert",
+        "badge",
+        "button",
+        "progress",
+        "ink-icons",
+        "inkwell-provider",
+        "doodle-annotations",
+        "flashcard-deck",
+        "woodblock-seal"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/template-edtech-lesson.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "template-travel-journal",
+      "type": "registry:block",
+      "title": "TemplateTravelJournal",
+      "description": "Full-App Template #2: Illustrated Travel & Story Journal with WatercolorWashCard diary entries, WoodblockSeal passport stamps, live scene header, and interactive note composer.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "input",
+        "textarea",
+        "ink-icons",
+        "inkwell-provider",
+        "living-botanical-canvas",
+        "watercolor-wash-card",
+        "woodblock-seal"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/template-travel-journal.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "watercolor-gallery-studio",
+      "type": "registry:block",
+      "title": "WatercolorGalleryStudio",
+      "description": "Signature Studio #2: Interactive procedural Watercolor & Dong Ho Woodblock scene gallery with wind, petal density, and live atmosphere controls.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "slider",
+        "switch",
+        "inkwell-provider",
+        "living-botanical-canvas"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/watercolor-gallery-studio.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "watercolor-wash-card",
+      "type": "registry:block",
+      "title": "WatercolorWashCard",
+      "description": "Cold-press watercolor wash card with translucent pigment blooms, SVG edge displacement, and botanical ink sprig.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/watercolor-wash-card.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "woodblock-seal",
+      "type": "registry:block",
+      "title": "WoodblockSeal",
+      "description": "Traditional Vietnamese Dong Ho & East Asian carved cinnabar chop stamp supporting custom Vietnamese, Latin, or CJK text.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/woodblock-seal.tsx",
+          "type": "registry:block"
+        }
+      ]
+    }
+  ]
+}

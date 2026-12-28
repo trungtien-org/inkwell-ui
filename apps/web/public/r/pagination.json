@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pagination",
+  "type": "registry:ui",
+  "title": "Pagination",
+  "description": "Sketchbook page-number navigator with hand-circled active page.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "ink-icons",
+    "inkwell-provider"
+  ],
+  "files": [
+    {
+      "path": "inkwell-ui/components/pagination.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry name=\"pagination\" type=\"ui\" title=\"Pagination\" description=\"Sketchbook page-number navigator with hand-circled active page.\" dependencies=\"clsx, tailwind-merge\"\n */\nimport { ChevronLeftIcon, ChevronRightIcon } from \"../icons/InkIcon\";\nimport { cn } from \"../lib/cn\";\nimport { useInkwell } from \"../provider/InkwellProvider\";\n\nexport interface PaginationProps {\n  page: number;\n  totalPages: number;\n  onPageChange: (page: number) => void;\n  className?: string;\n}\n\nexport function Pagination({ page, totalPages, onPageChange, className }: PaginationProps) {\n  const { playSound } = useInkwell();\n  const pages = Array.from({ length: Math.max(1, totalPages) }, (_, i) => i + 1);\n\n  const go = (next: number) => {\n    const clamped = Math.max(1, Math.min(totalPages, next));\n    if (clamped !== page) {\n      playSound(\"page\");\n      onPageChange(clamped);\n    }\n  };\n\n  return (\n    <nav aria-label=\"Pagination\" className={cn(\"inline-flex items-center gap-1.5\", className)}>\n      <button\n        type=\"button\"\n        disabled={page <= 1}\n        onClick={() => go(page - 1)}\n        aria-label=\"Previous page\"\n        className=\"ink-interactive inline-flex h-8 w-8 items-center justify-center border border-[var(--ink-border)] bg-[var(--ink-surface)] [border-radius:var(--ink-radius-sm)] disabled:opacity-40\"\n      >\n        <ChevronLeftIcon size={15} />\n      </button>\n      {pages.map((p) => {\n        const active = p === page;\n        return (\n          <button\n            key={p}\n            type=\"button\"\n            aria-current={active ? \"page\" : undefined}\n            onClick={() => go(p)}\n            className={cn(\n              \"ink-font-hand inline-flex h-8 min-w-[32px] cursor-pointer items-center justify-center px-2 text-sm font-medium transition-all\",\n              active\n                ? \"border-[length:var(--ink-stroke-width)] border-[var(--ink-border)] bg-[var(--ink-accent)] text-[var(--ink-accent-fg)] [border-radius:52%_48%_46%_54%/48%_52%_48%_52%] shadow-[2px_2px_0_var(--ink-shadow-color)]\"\n                : \"text-[var(--ink-muted)] hover:bg-[var(--ink-paper-tint)] hover:text-[var(--ink-fg)] [border-radius:var(--ink-radius-sm)]\",\n            )}\n          >\n            {p}\n          </button>\n        );\n      })}\n      <button\n        type=\"button\"\n        disabled={page >= totalPages}\n        onClick={() => go(page + 1)}\n        aria-label=\"Next page\"\n        className=\"ink-interactive inline-flex h-8 w-8 items-center justify-center border border-[var(--ink-border)] bg-[var(--ink-surface)] [border-radius:var(--ink-radius-sm)] disabled:opacity-40\"\n      >\n        <ChevronRightIcon size={15} />\n      </button>\n    </nav>\n  );\n}\n"
+    }
+  ]
+}

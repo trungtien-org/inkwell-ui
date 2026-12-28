@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dialog",
+  "type": "registry:ui",
+  "title": "Dialog",
+  "description": "Accessible hand-framed modal dialog powered by Base UI.",
+  "dependencies": [
+    "@base-ui/react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "ink-icons",
+    "inkwell-provider"
+  ],
+  "files": [
+    {
+      "path": "inkwell-ui/components/dialog.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry name=\"dialog\" type=\"ui\" title=\"Dialog\" description=\"Accessible hand-framed modal dialog powered by Base UI.\" dependencies=\"@base-ui/react, clsx, tailwind-merge\"\n */\nimport * as React from \"react\";\nimport { Dialog as BaseDialog } from \"@base-ui/react/dialog\";\nimport { CloseIcon } from \"../icons/InkIcon\";\nimport { cn } from \"../lib/cn\";\n\nexport const Dialog = BaseDialog.Root;\nexport const DialogTrigger = BaseDialog.Trigger;\nexport const DialogClose = BaseDialog.Close;\nexport const DialogPortal = BaseDialog.Portal;\n\nexport function DialogContent({\n  className,\n  children,\n  showClose = true,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseDialog.Popup> & { showClose?: boolean }) {\n  return (\n    <BaseDialog.Portal>\n      <BaseDialog.Backdrop className=\"fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px]\" />\n      <BaseDialog.Viewport className=\"fixed inset-0 z-50 flex items-center justify-center p-4\">\n        <BaseDialog.Popup\n          className={cn(\n            \"ink-frame relative w-full max-w-lg max-h-[85vh] overflow-y-auto p-6 outline-none\",\n            className,\n          )}\n          {...props}\n        >\n          {showClose ? (\n            <BaseDialog.Close\n              aria-label=\"Close\"\n              className=\"ink-interactive absolute top-4 right-4 inline-flex h-8 w-8 items-center justify-center border border-[var(--ink-border-subtle)] bg-[var(--ink-surface-alt)] [border-radius:var(--ink-radius-sm)] text-[var(--ink-fg)]\"\n            >\n              <CloseIcon size={16} />\n            </BaseDialog.Close>\n          ) : null}\n          {children}\n        </BaseDialog.Popup>\n      </BaseDialog.Viewport>\n    </BaseDialog.Portal>\n  );\n}\n\nexport function DialogHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {\n  return <div className={cn(\"flex flex-col gap-1.5 pr-8 pb-3\", className)} {...props} />;\n}\n\nexport function DialogTitle({\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseDialog.Title>) {\n  return (\n    <BaseDialog.Title\n      className={cn(\"ink-font-display text-xl font-semibold leading-tight\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function DialogDescription({\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseDialog.Description>) {\n  return (\n    <BaseDialog.Description\n      className={cn(\"text-sm text-[var(--ink-muted)] leading-relaxed\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function DialogFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {\n  return (\n    <div\n      className={cn(\n        \"mt-5 flex flex-wrap items-center justify-end gap-2.5 border-t border-dashed border-[var(--ink-border-subtle)] pt-4\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

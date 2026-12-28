@@ -1,0 +1,91 @@
+/* ==========================================================================
+ * Theme 2: Architect Draft (`draft`)
+ * 2B graphite pencil, blueprint drafting grid, subtle corner overshoot marks.
+ * ========================================================================== */
+
+[data-inkwell-theme="draft"],
+[data-inkwell-theme="draft"][data-inkwell-mode="light"] {
+  --ink-bg: #f4f2eb;
+  --ink-surface: #fbfaf5;
+  --ink-surface-alt: #eae8de;
+  --ink-paper-tint: rgba(31, 90, 138, 0.06);
+
+  --ink-fg: #232c37;
+  --ink-muted: #526173;
+  --ink-border: #2c3e52;
+  --ink-border-subtle: rgba(44, 62, 82, 0.28);
+  --ink-ring: #1f5a8a;
+
+  --ink-accent: #1f5a8a;
+  --ink-accent-fg: #f7fbff;
+  --ink-secondary: #b85d3b;
+  --ink-secondary-fg: #fff9f5;
+  --ink-wash-a: rgba(31, 90, 138, 0.13);
+  --ink-wash-b: rgba(184, 93, 59, 0.11);
+  --ink-wash-c: rgba(58, 125, 114, 0.12);
+  --ink-seal: #b85d3b;
+  --ink-seal-fg: #fff9f5;
+
+  --ink-radius-sm: 4px 2px 5px 2px / 2px 4px 2px 5px;
+  --ink-radius-md: 6px 3px 5px 3px / 3px 6px 3px 5px;
+  --ink-radius-lg: 9px 4px 8px 4px / 4px 9px 4px 8px;
+  --ink-stroke-width: 1.55px;
+  --ink-frame-border-style: solid;
+  --ink-frame-outline: none;
+  --ink-frame-outline-offset: 0px;
+  --ink-draft-mark: "+";
+  --ink-shadow-offset-x: 3px;
+  --ink-shadow-offset-y: 3px;
+  --ink-shadow-color: rgba(31, 90, 138, 0.24);
+  --ink-hatch-color: rgba(31, 90, 138, 0.14);
+  --ink-font-display: "Patrick Hand", "Shantell Sans", "Be Vietnam Pro", cursive, sans-serif;
+
+  /* Crisp architectural vellum graph paper */
+  --ink-paper-pattern:
+    linear-gradient(to right, rgba(31, 90, 138, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 90, 138, 0.065) 1px, transparent 1px),
+    linear-gradient(to right, rgba(31, 90, 138, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 90, 138, 0.03) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+}
+
+[data-inkwell-theme="draft"][data-inkwell-mode="dark"] {
+  --ink-bg: #111b27;
+  --ink-surface: #172536;
+  --ink-surface-alt: #1e3046;
+  --ink-paper-tint: rgba(110, 186, 248, 0.07);
+
+  --ink-fg: #e7f0fa;
+  --ink-muted: #9eb6cf;
+  --ink-border: #8ec5f0;
+  --ink-border-subtle: rgba(142, 197, 240, 0.3);
+  --ink-ring: #68b8f8;
+
+  --ink-accent: #5cb0f2;
+  --ink-accent-fg: #0b1622;
+  --ink-secondary: #f09768;
+  --ink-secondary-fg: #1b110c;
+  --ink-wash-a: rgba(92, 176, 242, 0.18);
+  --ink-wash-b: rgba(240, 151, 104, 0.16);
+  --ink-wash-c: rgba(102, 209, 186, 0.14);
+  --ink-seal: #e67e54;
+  --ink-seal-fg: #fff9f5;
+
+  --ink-stroke-width: 1.55px;
+  --ink-frame-border-style: solid;
+  --ink-frame-outline: none;
+  --ink-frame-outline-offset: 0px;
+  --ink-draft-mark: "+";
+  --ink-shadow-offset-x: 3px;
+  --ink-shadow-offset-y: 3px;
+  --ink-shadow-color: rgba(142, 197, 240, 0.22);
+  --ink-hatch-color: rgba(142, 197, 240, 0.14);
+
+  /* Classic cyanotype blueprint grid */
+  --ink-paper-pattern:
+    linear-gradient(to right, rgba(142, 197, 240, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(142, 197, 240, 0.1) 1px, transparent 1px),
+    linear-gradient(to right, rgba(142, 197, 240, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(142, 197, 240, 0.04) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+}

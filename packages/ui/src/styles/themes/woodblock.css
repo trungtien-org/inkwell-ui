@@ -1,0 +1,94 @@
+/* ==========================================================================
+ * Theme 4: East Asian & Vietnamese Dong Ho Woodblock (`woodblock`)
+ * Inspired by Bac Ninh's giay diep (scallop-shell Do paper), burnt bamboo-leaf
+ * black outlines, Thien Thai vermilion red, pagoda-tree ochre & indigo leaf.
+ * ========================================================================== */
+
+[data-inkwell-theme="woodblock"],
+[data-inkwell-theme="woodblock"][data-inkwell-mode="light"] {
+  --ink-bg: #f6eed9;
+  --ink-surface: #fbf5e6;
+  --ink-surface-alt: #ede1c3;
+  --ink-paper-tint: rgba(212, 155, 39, 0.1);
+
+  --ink-fg: #1e1a16;
+  --ink-muted: #5b4d3e;
+  --ink-border: #1e1a16;
+  --ink-border-subtle: rgba(30, 26, 22, 0.34);
+  --ink-ring: #c03221;
+
+  --ink-accent: #c03221;
+  --ink-accent-fg: #fff8ed;
+  --ink-secondary: #234e52;
+  --ink-secondary-fg: #f8f3e4;
+  --ink-wash-a: rgba(192, 50, 33, 0.15);
+  --ink-wash-b: rgba(212, 155, 39, 0.24);
+  --ink-wash-c: rgba(35, 78, 82, 0.16);
+  --ink-seal: #b92819;
+  --ink-seal-fg: #fff7eb;
+
+  --ink-radius-sm: 6px 3px 7px 3px / 4px 7px 3px 6px;
+  --ink-radius-md: 10px 4px 12px 5px / 5px 11px 4px 10px;
+  --ink-radius-lg: 14px 6px 15px 6px / 6px 14px 6px 13px;
+  --ink-stroke-width: 2.4px;
+  --ink-frame-border-style: solid;
+  --ink-frame-outline: 1px solid var(--ink-accent);
+  --ink-frame-outline-offset: -5px;
+  --ink-draft-mark: none;
+  --ink-shadow-offset-x: 4px;
+  --ink-shadow-offset-y: 4px;
+  --ink-shadow-color: #1e1a16;
+  --ink-hatch-color: rgba(192, 50, 33, 0.16);
+  --ink-font-display: "Lora", "Shantell Sans", Georgia, serif;
+
+  /* Giay Diep brushed scallop-shell mica shimmer + warm bamboo fiber */
+  --ink-paper-pattern:
+    radial-gradient(circle at 22% 18%, rgba(255, 252, 240, 0.72) 0%, transparent 38%),
+    radial-gradient(circle at 76% 64%, rgba(212, 155, 39, 0.11) 0%, transparent 44%),
+    repeating-linear-gradient(
+      115deg,
+      rgba(255, 250, 232, 0.32) 0px,
+      rgba(255, 250, 232, 0.32) 2px,
+      transparent 2px,
+      transparent 9px
+    );
+}
+
+[data-inkwell-theme="woodblock"][data-inkwell-mode="dark"] {
+  --ink-bg: #1b1410;
+  --ink-surface: #251c16;
+  --ink-surface-alt: #31251d;
+  --ink-paper-tint: rgba(232, 184, 75, 0.08);
+
+  --ink-fg: #f6ebd4;
+  --ink-muted: #c8b698;
+  --ink-border: #e8b84b;
+  --ink-border-subtle: rgba(232, 184, 75, 0.34);
+  --ink-ring: #e45745;
+
+  --ink-accent: #e04f3e;
+  --ink-accent-fg: #fff7ee;
+  --ink-secondary: #e8b84b;
+  --ink-secondary-fg: #1d140c;
+  --ink-wash-a: rgba(224, 79, 62, 0.2);
+  --ink-wash-b: rgba(232, 184, 75, 0.18);
+  --ink-wash-c: rgba(74, 154, 156, 0.18);
+  --ink-seal: #d94130;
+  --ink-seal-fg: #fff7ee;
+
+  --ink-stroke-width: 2.3px;
+  --ink-shadow-offset-x: 4px;
+  --ink-shadow-offset-y: 4px;
+  --ink-shadow-color: rgba(232, 184, 75, 0.3);
+  --ink-hatch-color: rgba(232, 184, 75, 0.16);
+
+  --ink-paper-pattern:
+    radial-gradient(circle at 20% 20%, rgba(232, 184, 75, 0.07) 0%, transparent 45%),
+    repeating-linear-gradient(
+      115deg,
+      rgba(232, 184, 75, 0.03) 0px,
+      rgba(232, 184, 75, 0.03) 2px,
+      transparent 2px,
+      transparent 10px
+    );
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip",
+  "type": "registry:ui",
+  "title": "Tooltip",
+  "description": "Accessible margin-note tooltip powered by Base UI.",
+  "dependencies": [
+    "@base-ui/react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "inkwell-provider"
+  ],
+  "files": [
+    {
+      "path": "inkwell-ui/components/tooltip.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry name=\"tooltip\" type=\"ui\" title=\"Tooltip\" description=\"Accessible margin-note tooltip powered by Base UI.\" dependencies=\"@base-ui/react, clsx, tailwind-merge\"\n */\nimport * as React from \"react\";\nimport { Tooltip as BaseTooltip } from \"@base-ui/react/tooltip\";\nimport { cn } from \"../lib/cn\";\n\nexport const TooltipProvider = BaseTooltip.Provider;\nexport const Tooltip = BaseTooltip.Root;\nexport const TooltipTrigger = BaseTooltip.Trigger;\n\nexport function TooltipContent({\n  className,\n  sideOffset = 8,\n  children,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseTooltip.Popup> & { sideOffset?: number }) {\n  return (\n    <BaseTooltip.Portal>\n      <BaseTooltip.Positioner sideOffset={sideOffset} className=\"z-50\">\n        <BaseTooltip.Popup\n          className={cn(\n            \"ink-surface ink-font-hand px-3 py-1.5 text-sm shadow-[2px_2px_0_var(--ink-shadow-color)]\",\n            className,\n          )}\n          {...props}\n        >\n          {children}\n        </BaseTooltip.Popup>\n      </BaseTooltip.Positioner>\n    </BaseTooltip.Portal>\n  );\n}\n"
+    }
+  ]
+}

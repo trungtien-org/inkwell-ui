@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slider",
+  "type": "registry:ui",
+  "title": "Slider",
+  "description": "Hand-drawn track slider with ink-pebble thumb powered by Base UI.",
+  "dependencies": [
+    "@base-ui/react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "inkwell-provider"
+  ],
+  "files": [
+    {
+      "path": "inkwell-ui/components/slider.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry name=\"slider\" type=\"ui\" title=\"Slider\" description=\"Hand-drawn track slider with ink-pebble thumb powered by Base UI.\" dependencies=\"@base-ui/react, clsx, tailwind-merge\"\n */\nimport * as React from \"react\";\nimport { Slider as BaseSlider } from \"@base-ui/react/slider\";\nimport { cn } from \"../lib/cn\";\n\nexport interface SliderProps extends React.ComponentPropsWithoutRef<typeof BaseSlider.Root> {}\n\nexport function Slider({ className, ...props }: SliderProps) {\n  return (\n    <BaseSlider.Root className={cn(\"relative flex w-full items-center py-2\", className)} {...props}>\n      <BaseSlider.Control className=\"flex w-full cursor-pointer items-center py-1 select-none touch-none\">\n        <BaseSlider.Track className=\"relative h-2.5 w-full overflow-hidden border-[length:var(--ink-stroke-width)] border-[var(--ink-border)] bg-[var(--ink-surface-alt)] [border-radius:var(--ink-radius-pill)]\">\n          <BaseSlider.Indicator className=\"h-full bg-[var(--ink-accent)]\" />\n        </BaseSlider.Track>\n        <BaseSlider.Thumb\n          className={cn(\n            \"block h-5 w-5 border-[length:var(--ink-stroke-width)] border-[var(--ink-border)] bg-[var(--ink-surface)]\",\n            \"[border-radius:55%_45%_48%_52%/46%_54%_46%_54%] shadow-[2px_2px_0_var(--ink-shadow-color)]\",\n            \"focus-visible:outline-2 focus-visible:outline-dashed focus-visible:outline-[var(--ink-ring)] focus-visible:outline-offset-2\",\n          )}\n        />\n      </BaseSlider.Control>\n    </BaseSlider.Root>\n  );\n}\n"
+    }
+  ]
+}

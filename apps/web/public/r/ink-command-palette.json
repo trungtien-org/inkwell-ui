@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ink-command-palette",
+  "type": "registry:block",
+  "title": "InkCommandPalette",
+  "description": "Sketchbook index command palette dialog with keyboard search and instant navigation.",
+  "dependencies": [
+    "@base-ui/react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "dialog",
+    "input",
+    "kbd",
+    "ink-icons",
+    "inkwell-provider"
+  ],
+  "files": [
+    {
+      "path": "inkwell-ui/blocks/ink-command-palette.tsx",
+      "type": "registry:block",
+      "content": "/**\n * @registry name=\"ink-command-palette\" type=\"block\" title=\"InkCommandPalette\" description=\"Sketchbook index command palette dialog with keyboard search and instant navigation.\" dependencies=\"@base-ui/react, clsx, tailwind-merge\"\n */\nimport * as React from \"react\";\nimport { Dialog, DialogContent, DialogHeader, DialogTitle } from \"../components/dialog\";\nimport { Input } from \"../components/input\";\nimport { Kbd } from \"../components/kbd\";\nimport { SearchIcon } from \"../icons/InkIcon\";\nimport { cn } from \"../lib/cn\";\n\nexport interface CommandPaletteItem {\n  id: string;\n  label: string;\n  group?: string;\n  shortcut?: string;\n  onSelect: () => void;\n}\n\nexport interface InkCommandPaletteProps {\n  open: boolean;\n  onOpenChange: (open: boolean) => void;\n  items: CommandPaletteItem[];\n  placeholder?: string;\n  title?: string;\n}\n\nexport function InkCommandPalette({\n  open,\n  onOpenChange,\n  items,\n  placeholder = \"Search sketchbook...\",\n  title = \"Sketchbook Index\",\n}: InkCommandPaletteProps) {\n  const [query, setQuery] = React.useState(\"\");\n\n  const filtered = React.useMemo(() => {\n    const q = query.trim().toLowerCase();\n    if (!q) return items;\n    return items.filter(\n      (i) =>\n        i.label.toLowerCase().includes(q) ||\n        (i.group && i.group.toLowerCase().includes(q)),\n    );\n  }, [items, query]);\n\n  return (\n    <Dialog open={open} onOpenChange={onOpenChange}>\n      <DialogContent className=\"max-w-lg p-5\">\n        <DialogHeader className=\"pb-2\">\n          <DialogTitle className=\"text-base\">{title}</DialogTitle>\n        </DialogHeader>\n        <div className=\"relative\">\n          <SearchIcon\n            size={16}\n            className=\"pointer-events-none absolute top-3 left-3 text-[var(--ink-muted)]\"\n          />\n          <Input\n            autoFocus\n            value={query}\n            onChange={(e) => setQuery(e.target.value)}\n            placeholder={placeholder}\n            className=\"pl-9\"\n          />\n        </div>\n        <div className=\"mt-3 max-h-64 space-y-1 overflow-y-auto\">\n          {filtered.length === 0 ? (\n            <p className=\"ink-font-hand py-6 text-center text-sm text-[var(--ink-muted)]\">\n              No matching entries found.\n            </p>\n          ) : (\n            filtered.map((item) => (\n              <button\n                key={item.id}\n                type=\"button\"\n                onClick={() => {\n                  item.onSelect();\n                  onOpenChange(false);\n                }}\n                className={cn(\n                  \"flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-left text-sm transition-colors [border-radius:var(--ink-radius-sm)] hover:bg-[var(--ink-wash-a)]\",\n                )}\n              >\n                <div>\n                  <span className=\"font-medium text-[var(--ink-fg)]\">{item.label}</span>\n                  {item.group ? (\n                    <span className=\"ml-2 text-xs text-[var(--ink-muted)]\">· {item.group}</span>\n                  ) : null}\n                </div>\n                {item.shortcut ? <Kbd>{item.shortcut}</Kbd> : null}\n              </button>\n            ))\n          )}\n        </div>\n      </DialogContent>\n    </Dialog>\n  );\n}\n"
+    }
+  ]
+}

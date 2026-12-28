@@ -59,6 +59,12 @@ describe("@inkwell-ui/cli & MCP server", () => {
         method: "tools/call",
         params: { name: "search_components", arguments: { query: "woodblock" } },
       }),
+      JSON.stringify({
+        jsonrpc: "2.0",
+        id: 5,
+        method: "tools/call",
+        params: { name: "list_components", arguments: { type: "all" } },
+      }),
     ].join("\n") + "\n";
 
     const res = spawnSync(process.execPath, [CLI_BIN, "mcp"], {
@@ -69,10 +75,12 @@ describe("@inkwell-ui/cli & MCP server", () => {
     assert.equal(res.status, 0, res.stderr);
 
     const lines = res.stdout.trim().split("\n").map((l) => JSON.parse(l));
-    assert.equal(lines.length, 4);
+    assert.equal(lines.length, 5);
     assert.equal(lines[0].result.serverInfo.name, "inkwell-ui-mcp");
     assert.ok(lines[1].result.tools.length >= 8);
     assert.match(lines[2].result.content[0].text, /woodblock/);
     assert.match(lines[3].result.content[0].text, /woodblock-seal/);
+    const listed = JSON.parse(lines[4].result.content[0].text);
+    assert.ok(listed.count >= 98, `Expected >=98 registry items, got ${listed.count}`);
   });
 });

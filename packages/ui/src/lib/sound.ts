@@ -44,7 +44,7 @@ export function playInkSound(
   const now = ctx.currentTime;
 
   try {
-    if (kind === "nib" || kind === "toggle") {
+    if (kind === "nib" || kind === "pen" || kind === "toggle") {
       // Crisp fountain-pen nib touch on cotton paper
       const src = ctx.createBufferSource();
       src.buffer = createNoiseBuffer(ctx, 0.055);

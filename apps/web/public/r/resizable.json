@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "resizable",
+  "type": "registry:ui",
+  "title": "Resizable",
+  "description": "Interactive notebook-spine resizable split panels with pointer drag and keyboard arrow adjustment.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "ink-icons",
+    "inkwell-provider"
+  ],
+  "files": [
+    {
+      "path": "inkwell-ui/components/resizable.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry name=\"resizable\" type=\"ui\" title=\"Resizable\" description=\"Interactive notebook-spine resizable split panels with pointer drag and keyboard arrow adjustment.\" dependencies=\"clsx, tailwind-merge\"\n */\nimport * as React from \"react\";\nimport { GripIcon } from \"../icons\";\nimport { cn } from \"../lib/cn\";\n\nexport interface ResizablePanelGroupProps extends React.HTMLAttributes<HTMLDivElement> {\n  direction?: \"horizontal\" | \"vertical\";\n  defaultRatio?: number; // 20..80\n  minRatio?: number;\n  maxRatio?: number;\n  first: React.ReactNode;\n  second: React.ReactNode;\n}\n\nexport function ResizablePanelGroup({\n  direction = \"horizontal\",\n  defaultRatio = 45,\n  minRatio = 20,\n  maxRatio = 80,\n  first,\n  second,\n  className,\n  ...props\n}: ResizablePanelGroupProps) {\n  const containerRef = React.useRef<HTMLDivElement>(null);\n  const [ratio, setRatio] = React.useState(defaultRatio);\n  const [dragging, setDragging] = React.useState(false);\n\n  const clamp = React.useCallback(\n    (v: number) => Math.max(minRatio, Math.min(maxRatio, v)),\n    [minRatio, maxRatio],\n  );\n\n  React.useEffect(() => {\n    if (!dragging) return;\n    const onMove = (e: PointerEvent) => {\n      const rect = containerRef.current?.getBoundingClientRect();\n      if (!rect) return;\n      const pct =\n        direction === \"horizontal\"\n          ? ((e.clientX - rect.left) / rect.width) * 100\n          : ((e.clientY - rect.top) / rect.height) * 100;\n      setRatio(clamp(pct));\n    };\n    const onUp = () => setDragging(false);\n    window.addEventListener(\"pointermove\", onMove);\n    window.addEventListener(\"pointerup\", onUp);\n    return () => {\n      window.removeEventListener(\"pointermove\", onMove);\n      window.removeEventListener(\"pointerup\", onUp);\n    };\n  }, [dragging, direction, clamp]);\n\n  const isHoriz = direction === \"horizontal\";\n\n  return (\n    <div\n      ref={containerRef}\n      className={cn(\n        \"ink-frame flex overflow-hidden\",\n        isHoriz ? \"min-h-[190px] flex-row\" : \"min-h-[260px] flex-col\",\n        dragging && \"select-none\",\n        className,\n      )}\n      {...props}\n    >\n      <div\n        style={isHoriz ? { width: `${ratio}%` } : { height: `${ratio}%` }}\n        className=\"overflow-auto p-3.5\"\n      >\n        {first}\n      </div>\n\n      <div\n        role=\"separator\"\n        aria-orientation={isHoriz ? \"vertical\" : \"horizontal\"}\n        aria-valuenow={Math.round(ratio)}\n        aria-valuemin={minRatio}\n        aria-valuemax={maxRatio}\n        tabIndex={0}\n        onPointerDown={(e) => {\n          e.preventDefault();\n          setDragging(true);\n        }}\n        onKeyDown={(e) => {\n          if ((isHoriz && e.key === \"ArrowLeft\") || (!isHoriz && e.key === \"ArrowUp\")) {\n            e.preventDefault();\n            setRatio((r) => clamp(r - 5));\n          }\n          if ((isHoriz && e.key === \"ArrowRight\") || (!isHoriz && e.key === \"ArrowDown\")) {\n            e.preventDefault();\n            setRatio((r) => clamp(r + 5));\n          }\n        }}\n        className={cn(\n          \"relative flex shrink-0 items-center justify-center bg-[var(--ink-surface-alt)] transition-colors hover:bg-[var(--ink-wash-a)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-ring)]\",\n          isHoriz\n            ? \"w-3 cursor-col-resize border-x border-dashed border-[var(--ink-border-subtle)]\"\n            : \"h-3 cursor-row-resize border-y border-dashed border-[var(--ink-border-subtle)]\",\n          dragging && \"bg-[var(--ink-wash-a)]\",\n        )}\n      >\n        <GripIcon\n          size={12}\n          className={cn(\"text-[var(--ink-muted)]\", !isHoriz && \"rotate-90\")}\n        />\n      </div>\n\n      <div className=\"min-w-0 flex-1 overflow-auto p-3.5\">{second}</div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

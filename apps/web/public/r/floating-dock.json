@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "floating-dock",
+  "type": "registry:block",
+  "title": "FloatingDock",
+  "description": "Floating hand-drawn artist tool & brush tray with tactile elevation, active ink dot, and tool labels.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "ink-icons",
+    "inkwell-provider"
+  ],
+  "files": [
+    {
+      "path": "inkwell-ui/blocks/floating-dock.tsx",
+      "type": "registry:block",
+      "content": "/**\n * @registry name=\"floating-dock\" type=\"block\" title=\"FloatingDock\" description=\"Floating hand-drawn artist tool & brush tray with tactile elevation, active ink dot, and tool labels.\" dependencies=\"clsx, tailwind-merge\"\n */\nimport * as React from \"react\";\nimport {\n  BrushIcon,\n  CompassIcon,\n  FountainPenIcon,\n  LayersIcon,\n  PaletteIcon,\n  SealStampIcon,\n} from \"../icons\";\nimport { cn } from \"../lib/cn\";\nimport { useInkwell } from \"../provider/InkwellProvider\";\n\nexport interface DockTool {\n  id: string;\n  label: string;\n  icon: React.ReactNode;\n}\n\nexport interface FloatingDockProps extends React.HTMLAttributes<HTMLDivElement> {\n  tools?: DockTool[];\n  activeId?: string;\n  onSelectTool?: (id: string) => void;\n}\n\nconst DEFAULT_TOOLS: DockTool[] = [\n  { id: \"pen\", label: \"Fountain Pen\", icon: <FountainPenIcon size={18} /> },\n  { id: \"brush\", label: \"Watercolor Brush\", icon: <BrushIcon size={18} /> },\n  { id: \"palette\", label: \"Pigment Pan\", icon: <PaletteIcon size={18} /> },\n  { id: \"compass\", label: \"Draft Compass\", icon: <CompassIcon size={18} /> },\n  { id: \"layers\", label: \"Paper Layers\", icon: <LayersIcon size={18} /> },\n  { id: \"seal\", label: \"Woodblock Seal\", icon: <SealStampIcon size={18} /> },\n];\n\nexport function FloatingDock({\n  tools = DEFAULT_TOOLS,\n  activeId: controlledId,\n  onSelectTool,\n  className,\n  ...props\n}: FloatingDockProps) {\n  const { playSound } = useInkwell();\n  const [internalId, setInternalId] = React.useState(tools[0]?.id ?? \"pen\");\n  const activeId = controlledId ?? internalId;\n\n  const select = (id: string) => {\n    playSound(id === \"seal\" ? \"stamp\" : id === \"brush\" ? \"brush\" : \"pen\");\n    if (controlledId === undefined) setInternalId(id);\n    onSelectTool?.(id);\n  };\n\n  const activeTool = tools.find((t) => t.id === activeId);\n\n  return (\n    <div className={cn(\"inline-flex flex-col items-center gap-2\", className)} {...props}>\n      <div\n        role=\"toolbar\"\n        aria-label=\"Artist tool dock\"\n        className=\"ink-frame inline-flex flex-wrap items-center gap-1.5 px-2.5 py-2 [border-radius:var(--ink-radius-pill)]\"\n      >\n        {tools.map((tool) => {\n          const active = tool.id === activeId;\n          return (\n            <button\n              key={tool.id}\n              type=\"button\"\n              title={tool.label}\n              aria-label={tool.label}\n              aria-pressed={active}\n              onClick={() => select(tool.id)}\n              className={cn(\n                \"relative flex h-10 w-10 cursor-pointer items-center justify-center border transition-all duration-150 hover:-translate-y-1.5 [border-radius:var(--ink-radius-sm)]\",\n                active\n                  ? \"border-[var(--ink-border)] bg-[var(--ink-accent)] text-[var(--ink-accent-fg)] -translate-y-1 shadow-[2px_3px_0_var(--ink-shadow-color)]\"\n                  : \"border-transparent bg-[var(--ink-surface-alt)] text-[var(--ink-fg)] hover:border-[var(--ink-border-subtle)]\",\n              )}\n            >\n              {tool.icon}\n              {active ? (\n                <span className=\"absolute -bottom-1.5 h-1.5 w-1.5 rounded-full bg-[var(--ink-seal)]\" />\n              ) : null}\n            </button>\n          );\n        })}\n      </div>\n      {activeTool ? (\n        <span className=\"ink-font-hand text-xs text-[var(--ink-muted)]\">\n          Active tool: <strong className=\"text-[var(--ink-fg)]\">{activeTool.label}</strong>\n        </span>\n      ) : null}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

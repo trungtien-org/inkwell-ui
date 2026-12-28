@@ -18,7 +18,7 @@ export const COPY = {
     heroTitleUnderline: "living ink & pigment",
     heroSubtitle:
       "One unified accessible React 19 component API that transforms across 5 organic art mediums — Fountain Ink, Architect Draft, Cold-Press Watercolor, Vietnamese Đông Hồ Woodblock, and Atelier Chalkboard — in Light & Dark modes.",
-    ctaComponents: "Explore 50+ Components",
+    ctaComponents: "Explore 101 Live Items",
     ctaStudios: "Open Art Studios",
     mediumsTitle: "Five Tactile Art Mediums, One Unified API",
     mediumsDesc:
@@ -64,7 +64,7 @@ export const COPY = {
     heroTitleUnderline: "mực sống & sắc màu thủ công",
     heroSubtitle:
       "Một bộ API React 19 thống nhất chuyển hóa tức thì qua 5 chất liệu hội họa hữu cơ — Mực Sắt, Phác Thảo Kiến Trúc, Màu Nước Giấy Lạnh, Tranh Khắc Gỗ Đông Hồ và Bảng Phấn — ở cả chế độ Sáng & Tối.",
-    ctaComponents: "Khám phá 50+ Component",
+    ctaComponents: "Khám phá 101 Mục Live",
     ctaStudios: "Mở Xưởng Sáng Tạo",
     mediumsTitle: "Năm Chất Liệu Hội Họa, Một Bộ API Thống Nhất",
     mediumsDesc:

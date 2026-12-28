@@ -13,7 +13,7 @@ interface IconDef {
 }
 
 /**
- * 42 hand-crafted organic hand-drawn SVG icons (24x24 viewBox, calligraphic round caps).
+ * 65 hand-crafted organic hand-drawn SVG icons (24x24 viewBox, calligraphic round caps).
  * Zero pixel squares — every stroke uses slight natural human curves.
  */
 const ICON_DEFS = {
@@ -317,6 +317,142 @@ const ICON_DEFS = {
       "M8.4 9.4h7.2M8.4 12.6h4.8",
     ],
   },
+  CalendarIcon: {
+    category: "ui",
+    paths: [
+      "M4.5 6.4h15c.9 0 1.6.7 1.6 1.6v10.6c0 .9-.7 1.6-1.6 1.6h-15c-.9 0-1.6-.7-1.6-1.6V8c0-.9.7-1.6 1.6-1.6z",
+      "M8.2 3.8v3.6M15.8 3.8v3.6M3.4 10.6h17.2",
+      "M8.4 14.4h.2M12 14.4h.2M15.6 14.4h.2M8.4 17.4h.2M12 17.4h.2",
+    ],
+  },
+  ClockIcon: {
+    category: "ui",
+    paths: [
+      "M12 3.4a8.6 8.6 0 1 0 0 17.2 8.6 8.6 0 0 0 0-17.2z",
+      "M12 7.2v5l3.6 2.1",
+    ],
+  },
+  BellIcon: {
+    category: "ui",
+    paths: [
+      "M6.4 15.8c0-2.5.4-6.4 1.6-8.4 1-1.7 2.4-2.6 4-2.6s3 .9 4 2.6c1.2 2 1.6 5.9 1.6 8.4",
+      "M4.2 16.2c5.2.3 10.4.3 15.6 0",
+      "M9.8 18.8c.6 1.1 1.4 1.6 2.2 1.6s1.6-.5 2.2-1.6",
+    ],
+  },
+  LockIcon: {
+    category: "ui",
+    paths: [
+      "M5.4 10.6h13.2c.9 0 1.6.7 1.6 1.6v6.8c0 .9-.7 1.6-1.6 1.6H5.4c-.9 0-1.6-.7-1.6-1.6v-6.8c0-.9.7-1.6 1.6-1.6z",
+      "M8.2 10.5V7.6a3.8 3.8 0 0 1 7.6 0v2.9",
+      "M12 14.2v2.6",
+    ],
+  },
+  EyeOffIcon: {
+    category: "ui",
+    paths: [
+      "M3.6 3.6l16.8 16.8",
+      "M9.8 5.8c.7-.2 1.4-.3 2.2-.3 3.5 0 6.9 2.1 9.4 6.5-.9 1.6-2 2.9-3.2 3.9",
+      "M6.2 7.7C4.8 8.8 3.6 10.2 2.6 12c2.5 4.4 5.9 6.5 9.4 6.5 1.4 0 2.7-.3 4-.9",
+    ],
+  },
+  PlayIcon: {
+    category: "media",
+    paths: [
+      "M6.8 4.8l12.4 7.2-12.4 7.2V4.8z",
+    ],
+  },
+  PauseIcon: {
+    category: "media",
+    paths: [
+      "M7.4 5.2h3.1v13.6H7.4V5.2z",
+      "M13.5 5.2h3.1v13.6h-3.1V5.2z",
+    ],
+  },
+  SendIcon: {
+    category: "media",
+    paths: [
+      "M20.2 3.8L10.6 13.4",
+      "M20.2 3.8l-6.4 16.4-3.2-6.8-6.8-3.2 16.4-6.4z",
+    ],
+  },
+  FilterIcon: {
+    category: "ui",
+    paths: [
+      "M3.8 5.2h16.4l-6.4 7.4v5.6l-3.6 1.6v-7.2L3.8 5.2z",
+    ],
+  },
+  SortIcon: {
+    category: "ui",
+    paths: [
+      "M8.2 5.2v13.6M5.2 8.2l3-3 3 3",
+      "M15.8 18.8V5.2M12.8 15.8l3 3 3-3",
+    ],
+  },
+  GripIcon: {
+    category: "ui",
+    paths: [
+      "M9 6.5a.9.9 0 1 0 0 .1zM15 6.5a.9.9 0 1 0 0 .1z",
+      "M9 12a.9.9 0 1 0 0 .1zM15 12a.9.9 0 1 0 0 .1z",
+      "M9 17.5a.9.9 0 1 0 0 .1zM15 17.5a.9.9 0 1 0 0 .1z",
+    ],
+  },
+  CloudIcon: {
+    category: "nature",
+    paths: [
+      "M6.6 18.2h11.2a3.8 3.8 0 0 0 .5-7.6 5.4 5.4 0 0 0-10.3-1.4A4.2 4.2 0 0 0 6.6 18.2z",
+    ],
+  },
+  CloudRainIcon: {
+    category: "nature",
+    paths: [
+      "M6.4 14.8h11.2a3.6 3.6 0 0 0 .4-7.2 5.1 5.1 0 0 0-9.8-1.3A3.9 3.9 0 0 0 6.4 14.8z",
+      "M8.2 17.6l-1.2 2.8M12.4 17.6l-1.2 2.8M16.6 17.6l-1.2 2.8",
+    ],
+  },
+  CloudMistIcon: {
+    category: "nature",
+    paths: [
+      "M6.4 13.6h11.2a3.4 3.4 0 0 0 .4-6.8 4.8 4.8 0 0 0-9.4-1.2A3.7 3.7 0 0 0 6.4 13.6z",
+      "M4.5 16.8c4.8-.4 9.8.4 14.8 0M6.2 19.8c3.8-.3 7.8.3 11.6 0",
+    ],
+  },
+  TrophyIcon: {
+    category: "craft",
+    paths: [
+      "M7.4 4.4h9.2v5.4c0 2.6-2 4.8-4.6 4.8s-4.6-2.2-4.6-4.8V4.4z",
+      "M7.4 6.2H4.6c0 2.4 1 4 2.8 4.4M16.6 6.2h2.8c0 2.4-1 4-2.8 4.4",
+      "M12 14.6v4.6M8.2 19.4h7.6",
+    ],
+  },
+  PaperclipIcon: {
+    category: "editor",
+    paths: [
+      "M16.8 7.8l-7.6 7.6a2.3 2.3 0 0 1-3.3-3.3l8.2-8.2a3.8 3.8 0 0 1 5.4 5.4l-8.4 8.4a5.2 5.2 0 0 1-7.4-7.4l7.2-7.2",
+    ],
+  },
+  MaximizeIcon: {
+    category: "ui",
+    paths: [
+      "M4.6 9.4V4.6h4.8M19.4 9.4V4.6h-4.8M4.6 14.6v4.8h4.8M19.4 14.6v4.8h-4.8",
+    ],
+  },
+  MinimizeIcon: {
+    category: "ui",
+    paths: [
+      "M9.4 4.6v4.8H4.6M14.6 4.6v4.8h4.8M9.4 19.4v-4.8H4.6M14.6 19.4v-4.8h4.8",
+    ],
+  },
+  ChevronUpIcon: {
+    category: "ui",
+    paths: ["M5.8 14.8c2.1-2.1 4.2-4.1 6.2-5.9 2.1 1.9 4.2 3.9 6.2 5.9"],
+  },
+  PinIcon: {
+    category: "craft",
+    paths: [
+      "M14.4 4.2l5.4 5.4-1.8 1.8-1.4-.4-3.6 3.6.6 2.8-1.4 1.4-3.2-3.2-4.6 4.6 4.6-4.6-3.2-3.2 1.4-1.4 2.8.6 3.6-3.6-.4-1.4 1.8-1.8z",
+    ],
+  },
 } as const satisfies Record<string, IconDef>;
 
 export type InkIconName = keyof typeof ICON_DEFS;
@@ -397,6 +533,26 @@ export const VolumeIcon = createInkIcon("VolumeIcon");
 export const SoundOffIcon = createInkIcon("SoundOffIcon");
 export const FolderIcon = createInkIcon("FolderIcon");
 export const MessageIcon = createInkIcon("MessageIcon");
+export const CalendarIcon = createInkIcon("CalendarIcon");
+export const ClockIcon = createInkIcon("ClockIcon");
+export const BellIcon = createInkIcon("BellIcon");
+export const LockIcon = createInkIcon("LockIcon");
+export const EyeOffIcon = createInkIcon("EyeOffIcon");
+export const PlayIcon = createInkIcon("PlayIcon");
+export const PauseIcon = createInkIcon("PauseIcon");
+export const SendIcon = createInkIcon("SendIcon");
+export const FilterIcon = createInkIcon("FilterIcon");
+export const SortIcon = createInkIcon("SortIcon");
+export const GripIcon = createInkIcon("GripIcon");
+export const CloudIcon = createInkIcon("CloudIcon");
+export const CloudRainIcon = createInkIcon("CloudRainIcon");
+export const CloudMistIcon = createInkIcon("CloudMistIcon");
+export const TrophyIcon = createInkIcon("TrophyIcon");
+export const PaperclipIcon = createInkIcon("PaperclipIcon");
+export const MaximizeIcon = createInkIcon("MaximizeIcon");
+export const MinimizeIcon = createInkIcon("MinimizeIcon");
+export const ChevronUpIcon = createInkIcon("ChevronUpIcon");
+export const PinIcon = createInkIcon("PinIcon");
 
 export const INK_ICONS = {
   FountainPenIcon,
@@ -419,6 +575,7 @@ export const INK_ICONS = {
   ChevronDownIcon,
   ChevronRightIcon,
   ChevronLeftIcon,
+  ChevronUpIcon,
   ArrowRightIcon,
   PlusIcon,
   MinusIcon,
@@ -429,6 +586,7 @@ export const INK_ICONS = {
   TrashIcon,
   EditIcon,
   EyeIcon,
+  EyeOffIcon,
   RefreshIcon,
   ShareIcon,
   StarIcon,
@@ -444,6 +602,24 @@ export const INK_ICONS = {
   SoundOffIcon,
   FolderIcon,
   MessageIcon,
+  CalendarIcon,
+  ClockIcon,
+  BellIcon,
+  LockIcon,
+  PlayIcon,
+  PauseIcon,
+  SendIcon,
+  FilterIcon,
+  SortIcon,
+  GripIcon,
+  CloudIcon,
+  CloudRainIcon,
+  CloudMistIcon,
+  TrophyIcon,
+  PaperclipIcon,
+  MaximizeIcon,
+  MinimizeIcon,
+  PinIcon,
 } as const;
 
 export const INK_ICON_NAMES = Object.keys(INK_ICONS) as InkIconName[];

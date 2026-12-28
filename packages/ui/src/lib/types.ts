@@ -6,6 +6,7 @@ export type InkwellRoughness = "subtle" | "hand" | "expressive";
 
 export type InkwellSoundKind =
   | "nib"
+  | "pen"
   | "brush"
   | "stamp"
   | "chalk"

@@ -94,8 +94,8 @@
     {
       "name": "ink-icons",
       "type": "registry:ui",
-      "title": "Hand-Drawn Ink Icons (45 organic SVG icons)",
-      "description": "45 custom hand-drawn organic SVG icons (fountain pen, brush, lotus, bamboo, woodblock seal, compass, sketchbook, UI controls) with rounded calligraphic strokes.",
+      "title": "Hand-Drawn Ink Icons (65 organic SVG icons)",
+      "description": "65 custom hand-drawn organic SVG icons (fountain pen, brush, lotus, bamboo, woodblock seal, compass, sketchbook, UI controls) with rounded calligraphic strokes.",
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -129,6 +129,28 @@
       "files": [
         {
           "path": "inkwell-ui/components/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "action-button",
+      "type": "registry:ui",
+      "title": "ActionButton & HoldButton",
+      "description": "Stateful ink action button (idle -> loading -> success/error) and tactile press-and-hold HoldButton that fills its organic frame with ink or watercolor wash.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "ink-icons",
+        "inkwell-provider",
+        "button",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/action-button.tsx",
           "type": "registry:ui"
         }
       ]
@@ -170,6 +192,46 @@
       "files": [
         {
           "path": "inkwell-ui/components/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "animated-number",
+      "type": "registry:ui",
+      "title": "AnimatedNumber & Countdown",
+      "description": "Smooth hand-drawn tabular number ticker and 4-frame sketchbook countdown display.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/animated-number.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "announcement-bar",
+      "type": "registry:ui",
+      "title": "AnnouncementBar",
+      "description": "Hand-drawn wavy-bordered announcement banner with tone washes, countdown pill, CTA, and dismiss control.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "ink-icons",
+        "inkwell-provider",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/announcement-bar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -254,6 +316,26 @@
       ]
     },
     {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "Hand-drawn sketchbook calendar with red/ochre hand-circled date markers via sketchEllipse, range selection, event dots, and EN/VI localization.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
@@ -268,6 +350,26 @@
       "files": [
         {
           "path": "inkwell-ui/components/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Sketchbook page-turning slide carousel with hand-drawn navigation arrows, organic ink dot indicators, and keyboard support.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/carousel.tsx",
           "type": "registry:ui"
         }
       ]
@@ -333,6 +435,70 @@
       ]
     },
     {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Searchable single or multi-select sketchbook combobox with grouped options, watercolor tag chips, clear button, and keyboard navigation.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "ContextMenu & Menubar",
+      "description": "Right-click ink-framed context menu and classic sketchbook studio Menubar with keyboard shortcuts, checkable items, and destructive actions.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "DatePicker",
+      "description": "Hand-drawn date picker combining a sketchbook trigger, Base UI popover, and interactive Calendar with Today & Clear shortcuts.",
+      "dependencies": [
+        "@base-ui/react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "ink-icons",
+        "inkwell-provider",
+        "button",
+        "calendar",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
@@ -354,6 +520,26 @@
       ]
     },
     {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Pull-up bottom or slide-in side sketchbook paper drawer with hand-stitched handle, backdrop, and keyboard Escape dismiss.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "dropdown-menu",
       "type": "registry:ui",
       "title": "DropdownMenu",
@@ -369,6 +555,87 @@
       "files": [
         {
           "path": "inkwell-ui/components/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-dropzone",
+      "type": "registry:ui",
+      "title": "FileDropzone",
+      "description": "Hand-drawn dashed SVG artwork & file dropzone with drag states, size/format validation, file chips, and removal.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "ink-icons",
+        "inkwell-provider",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/file-dropzone.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "form-field",
+      "type": "registry:ui",
+      "title": "FormField, PasswordInput, SearchInput & NumberInput",
+      "description": "Accessible form field wrapper with hand-drawn error notes, plus PasswordInput, SearchInput, and tactile stepper NumberInput.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "ink-icons",
+        "inkwell-provider",
+        "input",
+        "label"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/form-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "HoverCard",
+      "description": "Floating sketchbook margin-note preview card shown on hover or keyboard focus.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "InputGroup",
+      "description": "Unified hand-drawn input frame combining leading/trailing organic icons, text prefixes, units, and action buttons.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/input-group.tsx",
           "type": "registry:ui"
         }
       ]
@@ -426,6 +693,44 @@
       "files": [
         {
           "path": "inkwell-ui/components/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "layout-primitives",
+      "type": "registry:ui",
+      "title": "Layout & Marker Primitives",
+      "description": "AspectRatio frame, ornamental hand-drawn PaperDivider, and circled/boxed InkMarker emphasis primitives.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/layout-primitives.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "otp-input",
+      "type": "registry:ui",
+      "title": "OtpInput",
+      "description": "6-slot hand-ruled verification code input with paste distribution, auto-advance, arrow navigation, and optional masking.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/otp-input.tsx",
           "type": "registry:ui"
         }
       ]
@@ -506,6 +811,65 @@
       "files": [
         {
           "path": "inkwell-ui/components/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Interactive notebook-spine resizable split panels with pointer drag and keyboard arrow adjustment.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/resizable.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "ScrollArea",
+      "description": "Sketchbook paper scroll container with subtle hand-inked scrollbar styling and optional top/bottom fade.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "secret-field",
+      "type": "registry:ui",
+      "title": "SecretField",
+      "description": "Masked sketchbook secret / API key field with ink reveal toggle and one-click copy confirmation.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/secret-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -650,6 +1014,25 @@
       ]
     },
     {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Hand-ruled sketchbook ledger table primitives (Table, Header, Body, Footer, Row, Head, Cell, Caption).",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
@@ -665,6 +1048,26 @@
       "files": [
         {
           "path": "inkwell-ui/components/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:ui",
+      "title": "TagInput",
+      "description": "Interactive watercolor-tinted tag chip input with Enter/comma creation, Backspace deletion, and quick suggestion pills.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/components/tag-input.tsx",
           "type": "registry:ui"
         }
       ]
@@ -749,6 +1152,76 @@
       ]
     },
     {
+      "name": "ai-agent-card",
+      "type": "registry:block",
+      "title": "AiAgentCard",
+      "description": "Creative AI Muse & assistant card with live thinking/sketching/tool-calling states, hand-drawn tool badges, and interactive step trigger.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "spinner",
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/ai-agent-card.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "app-shell",
+      "type": "registry:block",
+      "title": "AppShell",
+      "description": "Creative sketchbook application layout shell with collapsible sidebar, topbar, active page selector, and canvas stage.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/app-shell.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "auth-card",
+      "type": "registry:block",
+      "title": "AuthCard",
+      "description": "Woodblock-sealed Sign In / Sign Up card with hand-drawn inputs, password visibility toggle, mode switch, and instant validation.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "button",
+        "form-field",
+        "input",
+        "separator",
+        "ink-icons",
+        "inkwell-provider",
+        "woodblock-seal"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/auth-card.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "comic-panel-grid",
       "type": "registry:block",
       "title": "ComicPanelGrid & SpeechBubble",
@@ -763,6 +1236,52 @@
       "files": [
         {
           "path": "inkwell-ui/blocks/comic-panel-grid.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "control-center",
+      "type": "registry:block",
+      "title": "ControlCenter",
+      "description": "Live studio control panel for switching 5 art mediums, Light/Dark mode, roughness level, animated strokes, and paper foley audio.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "switch",
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/control-center.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:block",
+      "title": "DataTable",
+      "description": "Sortable, searchable, selectable, and paginated hand-drawn ledger DataTable built on Inkwell Table.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "badge",
+        "checkbox",
+        "form-field",
+        "pagination",
+        "table",
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/data-table.tsx",
           "type": "registry:block"
         }
       ]
@@ -787,6 +1306,50 @@
       ]
     },
     {
+      "name": "execution-trace",
+      "type": "registry:block",
+      "title": "ExecutionTrace",
+      "description": "Notebook-styled expandable AI agent reasoning & tool execution waterfall with hand-drawn spine, status badges, and duration metrics.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "badge",
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/execution-trace.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "export-panel",
+      "type": "registry:block",
+      "title": "ExportPanel",
+      "description": "Artwork & design token export panel supporting SVG, PNG, and JSON presets with scale, paper-grain toggle, and one-click download.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "switch",
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/export-panel.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "flashcard-deck",
       "type": "registry:block",
       "title": "FlashcardDeck",
@@ -805,6 +1368,91 @@
       "files": [
         {
           "path": "inkwell-ui/blocks/flashcard-deck.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "floating-dock",
+      "type": "registry:block",
+      "title": "FloatingDock",
+      "description": "Floating hand-drawn artist tool & brush tray with tactile elevation, active ink dot, and tool labels.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/floating-dock.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "focus-timer",
+      "type": "registry:block",
+      "title": "FocusTimer",
+      "description": "Interactive hand-drawn Pomodoro & studio focus timer with organic SVG ink ring, session presets, and start/pause/reset controls.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "button",
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/focus-timer.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "folder-deck",
+      "type": "registry:block",
+      "title": "FolderDeck",
+      "description": "Paperclip-bound interactive manuscript folder stack that fans open on selection to reveal archive sheets and tags.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "badge",
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/folder-deck.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "full-chat",
+      "type": "registry:block",
+      "title": "FullChat",
+      "description": "Multi-channel hand-drawn chat workspace with comic/ink speech bubbles, channel switcher, live message composer, and quick prompts.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "input",
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/full-chat.tsx",
           "type": "registry:block"
         }
       ]
@@ -854,6 +1502,52 @@
       ]
     },
     {
+      "name": "kanban-board",
+      "type": "registry:block",
+      "title": "KanbanBoard",
+      "description": "Interactive hand-drawn sticky-note & sketchbook column Kanban board with live card moves and quick task creation.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "input",
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/kanban-board.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "leaderboard",
+      "type": "registry:block",
+      "title": "Leaderboard",
+      "description": "Illustrated studio ranking leaderboard with hand-drawn laurel/seal emblems for top 3, hachure score bars, and period toggle.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "progress",
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/leaderboard.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "living-botanical-canvas",
       "type": "registry:block",
       "title": "LivingBotanicalCanvas",
@@ -868,6 +1562,189 @@
       "files": [
         {
           "path": "inkwell-ui/blocks/living-botanical-canvas.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "marketing-showcase",
+      "type": "registry:block",
+      "title": "MarketingShowcase",
+      "description": "Illustrated Bento showcase grid combining watercolor washes, SketchBox hachure frames, metrics, and Đông Hồ badges.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "animated-number",
+        "badge",
+        "ink-icons",
+        "inkwell-provider",
+        "sketch-box",
+        "woodblock-seal"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/marketing-showcase.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "notification-center",
+      "type": "registry:block",
+      "title": "NotificationCenter",
+      "description": "Sketchbook notification tray with vermilion unread ink dots, category filter tabs, and mark-all-read controls.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/notification-center.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "palette-picker",
+      "type": "registry:block",
+      "title": "PalettePicker",
+      "description": "Watercolor mixing pan & Vietnamese Đông Hồ natural mineral pigment tray with interactive selection and hex copying.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "badge",
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/palette-picker.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "pricing-table",
+      "type": "registry:block",
+      "title": "PricingTable",
+      "description": "3-tier hand-drawn pricing table with Monthly/Yearly toggle, hand-circled recommended tier, hachure accent header, and feature checkmarks.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "switch",
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/pricing-table.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "project-checklist",
+      "type": "registry:block",
+      "title": "ProjectChecklist",
+      "description": "Interactive sketchbook checklist with hand-drawn ink strikethrough SVG strokes on completed items, hachure progress bar, and quick add.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "input",
+        "progress",
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/project-checklist.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "prompt-library",
+      "type": "registry:block",
+      "title": "PromptLibrary",
+      "description": "Searchable sketchbook prompt notebook with watercolor category filters, favorite stars, and one-click prompt copying.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "form-field",
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/prompt-library.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "questionnaire",
+      "type": "registry:block",
+      "title": "Questionnaire",
+      "description": "Multi-step interactive illustrated survey & quiz with brush-stroke progress bar, hand-drawn option cards, and sealed summary.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "button",
+        "progress",
+        "ink-icons",
+        "inkwell-provider",
+        "woodblock-seal"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/questionnaire.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "scenic-footer",
+      "type": "registry:block",
+      "title": "ScenicFooter",
+      "description": "Illustrated hand-drawn landscape footer with ink-washed hills, lotus silhouettes, newsletter sketch input, and WoodblockSeal.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "ink-icons",
+        "inkwell-provider",
+        "woodblock-seal"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/scenic-footer.tsx",
           "type": "registry:block"
         }
       ]
@@ -894,6 +1771,48 @@
       "files": [
         {
           "path": "inkwell-ui/blocks/seal-crafter-studio.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sketch-404",
+      "type": "registry:block",
+      "title": "Sketch404",
+      "description": "Hand-drawn 404 page featuring an interactive paper-labyrinth compass puzzle to guide the ink pen home.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/sketch-404.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sketch-audio-player",
+      "type": "registry:block",
+      "title": "SketchAudioPlayer",
+      "description": "Hand-drawn ambient audio & podcast player with organic SVG ink waveform bars, scrubbable progress, and track switcher.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/sketch-audio-player.tsx",
           "type": "registry:block"
         }
       ]
@@ -945,7 +1864,7 @@
       "name": "sketch-chart",
       "type": "registry:block",
       "title": "SketchChart",
-      "description": "Deterministic hand-drawn hachure bar chart rendered as crisp SVG.",
+      "description": "Deterministic hand-drawn SVG chart supporting hachure bar, organic line, and translucent watercolor area variants.",
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -978,6 +1897,47 @@
       "files": [
         {
           "path": "inkwell-ui/blocks/sketch-flowchart.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sketch-terminal",
+      "type": "registry:block",
+      "title": "SketchTerminal",
+      "description": "Interactive hand-drawn ink/chalk command terminal supporting live commands (help, theme, seal, ls, clear) and command history.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/sketch-terminal.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "stat-bar",
+      "type": "registry:block",
+      "title": "StatBar",
+      "description": "Hand-drawn KPI metric strip with AnimatedNumber counters, delta pills, and organic SVG ink sparklines.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "animated-number",
+        "badge",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/stat-bar.tsx",
           "type": "registry:block"
         }
       ]
@@ -1082,6 +2042,26 @@
       ]
     },
     {
+      "name": "uptime-heatmap",
+      "type": "registry:block",
+      "title": "UptimeHeatmap",
+      "description": "90-day watercolor & sumi-e pigment density activity heatmap with interactive hover inspection and pigment legend.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "badge",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/uptime-heatmap.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "watercolor-gallery-studio",
       "type": "registry:block",
       "title": "WatercolorGalleryStudio",
@@ -1120,6 +2100,46 @@
       "files": [
         {
           "path": "inkwell-ui/blocks/watercolor-wash-card.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "weather-sketch-card",
+      "type": "registry:block",
+      "title": "WeatherSketchCard",
+      "description": "Watercolor-illustrated weather card with interactive sunny/rainy/misty/starry scene switcher, hand-drawn SVG sky art, and 4-day forecast.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/weather-sketch-card.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "window-frame",
+      "type": "registry:block",
+      "title": "WindowFrame",
+      "description": "Woodblock & hand-inked gallery window container with sculpted titlebar, minimize/expand toggles, ruled or wash interior, and status footer.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "ink-icons",
+        "inkwell-provider"
+      ],
+      "files": [
+        {
+          "path": "inkwell-ui/blocks/window-frame.tsx",
           "type": "registry:block"
         }
       ]

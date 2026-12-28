@@ -1,20 +1,38 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import {
+  ActionButton,
+  AiAgentCard,
+  AnimatedNumber,
+  AnnouncementBar,
   Button,
+  Calendar,
   Card,
   CardTitle,
+  DataTable,
   DoodleUnderline,
   FlashcardDeck,
+  FocusTimer,
   HighlighterMark,
+  HoldButton,
   INK_ICON_NAMES,
   InkIcon,
   InkwellProvider,
+  KanbanBoard,
+  OtpInput,
+  PalettePicker,
+  PricingTable,
+  ProjectChecklist,
+  Sketch404,
   SketchBox,
   SketchChart,
   SketchFlowchart,
+  SketchTerminal,
+  StatBar,
   TemplateEdTechLesson,
+  UptimeHeatmap,
   WatercolorWashCard,
+  WeatherSketchCard,
   WoodblockSeal,
   createPrng,
   hashSeed,
@@ -96,10 +114,45 @@ describe("InkwellProvider & Theme Switching", () => {
 });
 
 describe("Components, Icons & Signature Blocks", () => {
-  it("exports 40+ hand-drawn organic SVG icons", () => {
-    expect(INK_ICON_NAMES.length).toBeGreaterThanOrEqual(40);
+  it("exports 65+ hand-drawn organic SVG icons", () => {
+    expect(INK_ICON_NAMES.length).toBeGreaterThanOrEqual(65);
     const { container } = render(<InkIcon name="LotusIcon" title="Lotus" />);
     expect(container.querySelector("svg")).not.toBeNull();
+  });
+
+  it("renders v2 Base UI components and App/Data/AI/SaaS blocks interactively", () => {
+    render(
+      <InkwellProvider defaultTheme="woodblock" defaultMode="light">
+        <ActionButton>Save</ActionButton>
+        <HoldButton>Hold</HoldButton>
+        <AnimatedNumber value={101} />
+        <AnnouncementBar message="v2.0 live" />
+        <Calendar locale="vi" />
+        <OtpInput value="123" />
+        <SketchChart variant="area" data={[{ label: "A", value: 40 }, { label: "B", value: 85 }]} />
+        <StatBar metrics={[{ id: "s1", label: "Items", value: 101 }]} />
+        <DataTable
+          data={[{ id: "1", name: "Giấy Điệp", medium: "Đông Hồ" }]}
+          columns={[{ key: "name", header: "Name", sortable: true }, { key: "medium", header: "Medium" }]}
+        />
+        <KanbanBoard />
+        <UptimeHeatmap />
+        <AiAgentCard />
+        <SketchTerminal />
+        <FocusTimer />
+        <ProjectChecklist />
+        <PalettePicker />
+        <PricingTable />
+        <Sketch404 />
+        <WeatherSketchCard />
+      </InkwellProvider>,
+    );
+
+    expect(screen.getByText("v2.0 live")).toBeInTheDocument();
+    expect(screen.getByText("Giấy Điệp")).toBeInTheDocument();
+    expect(screen.getByText("Inkwell Muse")).toBeInTheDocument();
+    expect(screen.getByText("Atelier Pro")).toBeInTheDocument();
+    expect(screen.getByText("404")).toBeInTheDocument();
   });
 
   it("renders core components and illustrated blocks cleanly", () => {

@@ -28,7 +28,7 @@ export function DocsSection({
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="seal">v2.2.0</Badge>
+            <Badge variant="seal">v2.3.0</Badge>
             <Badge variant="wash">102 Registry Items · 0 ../ Imports</Badge>
           </div>
           <h1 className="ink-font-display text-3xl font-bold">

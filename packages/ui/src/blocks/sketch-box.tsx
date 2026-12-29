@@ -94,7 +94,7 @@ export function SketchBox({
     <div
       ref={ref}
       className={cn(
-        "relative bg-[var(--ink-surface)] text-[var(--ink-fg)] p-5 [background-image:var(--ink-surface-pattern)] [background-size:var(--ink-surface-size)]",
+        "group/sketchbox relative bg-[var(--ink-surface)] text-[var(--ink-fg)] p-5 [background-image:var(--ink-surface-pattern)] [background-size:var(--ink-surface-size)] transition-transform duration-150",
         fillStyle === "wash" && "ink-wash",
         theme === "watercolor" && "ink-wash rounded-[26px]",
         theme === "woodblock" && "shadow-[4px_4px_0_var(--ink-shadow-color)]",
@@ -134,9 +134,11 @@ export function SketchBox({
             fill="none"
             stroke={strokeColor ?? "var(--ink-border)"}
             strokeOpacity="0.45"
-            strokeWidth="1.15"
+            strokeWidth={theme === "chalk" ? 1.35 : 1.15}
+            strokeDasharray={theme === "chalk" ? "5 6" : undefined}
             strokeLinecap="round"
             strokeLinejoin="round"
+            className="transition-opacity duration-200 group-hover/sketchbox:opacity-80 group-focus-within/sketchbox:opacity-85"
           />
         ) : null}
       </svg>

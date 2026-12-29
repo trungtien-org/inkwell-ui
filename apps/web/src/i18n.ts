@@ -13,7 +13,7 @@ export type NavRouteKey =
 
 export const COPY = {
   en: {
-    brandSubtitle: "Hand-Drawn Craft UI · v2.2",
+    brandSubtitle: "Hand-Drawn Craft UI · v2.3",
     skipToContent: "Skip to main content",
     nav: {
       home: "Overview",
@@ -26,7 +26,7 @@ export const COPY = {
       docs: "Docs",
       releases: "Releases",
     },
-    heroBadge: "v2.2.0 · React 19 · Tailwind v4 · Zero Pixel Art",
+    heroBadge: "v2.3.0 · React 19 · Tailwind v4 · Zero Pixel Art",
     heroTitlePrefix: "Interfaces sketched with",
     heroTitleUnderline: "living ink & pigment",
     heroSubtitle:
@@ -59,11 +59,11 @@ export const COPY = {
     vietTypeQuote:
       "Nghệ thuật vẽ tay hữu cơ trên giấy điệp — Đậm nhạt nét mực tàu, phác thảo chì kiến trúc, màu nước loang dịu và mộc bản Đông Hồ.",
     quickInstallTitle: "Install Immediately via shadcn Registry",
-    footerNote: "Crafted with organic SVG paths, mineral pigments & React 19. Strictly non-pixel · v2.2.0.",
+    footerNote: "Crafted with organic SVG paths, mineral pigments & React 19. Strictly non-pixel · v2.3.0.",
     roughnessLabels: { subtle: "Subtle", hand: "Hand", expressive: "Expressive" },
   },
   vi: {
-    brandSubtitle: "Thư Viện UI Vẽ Tay · v2.2",
+    brandSubtitle: "Thư Viện UI Vẽ Tay · v2.3",
     skipToContent: "Chuyển tới nội dung chính",
     nav: {
       home: "Tổng Quan",
@@ -76,7 +76,7 @@ export const COPY = {
       docs: "Tài Liệu",
       releases: "Phát Hành",
     },
-    heroBadge: "v2.2.0 · React 19 · Tailwind v4 · Không Pixel Art",
+    heroBadge: "v2.3.0 · React 19 · Tailwind v4 · Không Pixel Art",
     heroTitlePrefix: "Giao diện vẽ bằng",
     heroTitleUnderline: "mực sống & sắc màu thủ công",
     heroSubtitle:
@@ -109,7 +109,7 @@ export const COPY = {
     vietTypeQuote:
       "Nghệ thuật vẽ tay hữu cơ trên giấy điệp — Đậm nhạt nét mực tàu, phác thảo chì kiến trúc, màu nước loang dịu và mộc bản Đông Hồ.",
     quickInstallTitle: "Cài Chạy Thật Ngay Qua shadcn Registry",
-    footerNote: "Chế tác bằng đường vẽ SVG hữu cơ, sắc tố khoáng tự nhiên & React 19. Tuyệt đối không dùng pixel art · v2.2.0.",
+    footerNote: "Chế tác bằng đường vẽ SVG hữu cơ, sắc tố khoáng tự nhiên & React 19. Tuyệt đối không dùng pixel art · v2.3.0.",
     roughnessLabels: { subtle: "Mảnh", hand: "Vẽ tay", expressive: "Phóng khoáng" },
   },
 } as const;

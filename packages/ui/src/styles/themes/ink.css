@@ -6,27 +6,28 @@
 
 [data-inkwell-theme="ink"],
 [data-inkwell-theme="ink"][data-inkwell-mode="light"] {
-  --ink-bg: #fdfbf5;
-  --ink-surface: #ffffff;
-  --ink-surface-alt: #f3efe6;
-  --ink-paper-tint: rgba(17, 17, 19, 0.055);
+  /* Warm kozo / ivory Bristol sheet & warm sumi ink (never cool blue-grey) */
+  --ink-bg: #fbf8f1;
+  --ink-surface: #fffdf9;
+  --ink-surface-alt: #f1ebe0;
+  --ink-paper-tint: rgba(24, 20, 16, 0.055);
 
-  --ink-fg: #111113;
-  --ink-muted: #4b4844;
-  --ink-border: #111113;
-  --ink-border-strong: #111113;
-  --ink-border-subtle: rgba(17, 17, 19, 0.34);
-  --ink-ring: #c82828;
+  --ink-fg: #161310;
+  --ink-muted: #524a42;
+  --ink-border: #181411;
+  --ink-border-strong: #14110e;
+  --ink-border-subtle: rgba(24, 20, 17, 0.32);
+  --ink-ring: #b83324;
 
-  /* Restrained India ink + red editor's pen accent */
-  --ink-accent: #151518;
-  --ink-accent-fg: #fdfbf5;
-  --ink-secondary: #c82828;
+  /* Restrained sumi lacquer black + vermilion lacquer editor accent */
+  --ink-accent: #1b1714;
+  --ink-accent-fg: #fbf8f1;
+  --ink-secondary: #b83324;
   --ink-secondary-fg: #fffaf8;
-  --ink-wash-a: rgba(17, 17, 19, 0.08);
-  --ink-wash-b: rgba(200, 40, 40, 0.11);
-  --ink-wash-c: rgba(17, 17, 19, 0.05);
-  --ink-seal: #c82828;
+  --ink-wash-a: rgba(24, 20, 17, 0.08);
+  --ink-wash-b: rgba(184, 51, 36, 0.11);
+  --ink-wash-c: rgba(180, 152, 92, 0.14);
+  --ink-seal: #b83324;
   --ink-seal-fg: #fffaf8;
 
   /* Organic wobbly dip-pen contours */
@@ -125,26 +126,27 @@
 }
 
 [data-inkwell-theme="ink"][data-inkwell-mode="dark"] {
-  --ink-bg: #111114;
-  --ink-surface: #19191e;
-  --ink-surface-alt: #23232a;
-  --ink-paper-tint: rgba(245, 242, 234, 0.06);
+  /* Warm charcoal sumi night (zero cold blue cast) */
+  --ink-bg: #131110;
+  --ink-surface: #1b1917;
+  --ink-surface-alt: #25221f;
+  --ink-paper-tint: rgba(244, 239, 229, 0.06);
 
-  --ink-fg: #f5f2ea;
-  --ink-muted: #b6b1a6;
-  --ink-border: #ece7db;
-  --ink-border-strong: #f5f2ea;
-  --ink-border-subtle: rgba(236, 231, 219, 0.34);
-  --ink-ring: #f05252;
+  --ink-fg: #f4efe5;
+  --ink-muted: #b9b1a3;
+  --ink-border: #ebe4d5;
+  --ink-border-strong: #f4efe5;
+  --ink-border-subtle: rgba(235, 228, 213, 0.34);
+  --ink-ring: #e85848;
 
-  --ink-accent: #f5f2ea;
-  --ink-accent-fg: #111114;
-  --ink-secondary: #e84848;
+  --ink-accent: #f4efe5;
+  --ink-accent-fg: #131110;
+  --ink-secondary: #e25343;
   --ink-secondary-fg: #fffaf8;
-  --ink-wash-a: rgba(245, 242, 234, 0.1);
-  --ink-wash-b: rgba(232, 72, 72, 0.16);
-  --ink-wash-c: rgba(245, 242, 234, 0.06);
-  --ink-seal: #e84848;
+  --ink-wash-a: rgba(244, 239, 229, 0.1);
+  --ink-wash-b: rgba(226, 83, 67, 0.16);
+  --ink-wash-c: rgba(205, 178, 118, 0.12);
+  --ink-seal: #e25343;
   --ink-seal-fg: #fffaf8;
 
   --ink-shadow-color: rgba(236, 231, 219, 0.55);

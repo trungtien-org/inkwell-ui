@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const SKILLS_VERSION = "2.2.0";
+const SKILLS_VERSION = "2.3.0";
 
 export interface SkillMeta {
   id: string;

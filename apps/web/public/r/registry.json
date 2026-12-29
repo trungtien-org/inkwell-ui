@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "inkwell-ui",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "homepage": "https://trungtien-org.github.io/inkwell-ui",
   "items": [
     {
@@ -1327,8 +1327,8 @@
     {
       "name": "doodle-annotations",
       "type": "registry:block",
-      "title": "DoodleUnderline, HighlighterMark & MarginNote",
-      "description": "Hand-drawn wavy/double/brush underlines, translucent watercolor highlighter sweeps, and editorial margin annotations.",
+      "title": "DoodleUnderline, DoodleCircle, HighlighterMark & MarginNote",
+      "description": "Hand-drawn wavy/double/chalk-double/highlighter/brush underlines, organic hand-circled emphasis loops, translucent watercolor highlighter sweeps, and editorial margin annotations.",
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -2089,7 +2089,7 @@
       "name": "template-sumi-dev",
       "type": "registry:block",
       "title": "TemplateSumiDevStudio",
-      "description": "Minimalist Sumi-e ink-wash developer IDE & code review studio inspired by Sumi, featuring file tree, ink-annotated code canvas, diff toggle, and live test strip.",
+      "description": "Minimalist Sumi-e ink-wash developer IDE & code review studio inspired by Sumi, featuring handscroll file tree with vermilion selection marks, toned-paper code canvas, diff toggle, margin AI ink reviewer, and tactile vermilion seal verification.",
       "dependencies": [
         "clsx",
         "tailwind-merge"

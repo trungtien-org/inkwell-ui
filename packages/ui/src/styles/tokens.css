@@ -334,6 +334,21 @@ html[data-inkwell-theme] body {
   line-height: 28px;
 }
 
+/* Sumi-e Vermilion-to-Ink Hairline Heading Rule */
+.ink-sumi-rule {
+  background-image: linear-gradient(
+    90deg,
+    var(--ink-seal) 0px,
+    var(--ink-seal) 34px,
+    var(--ink-border-subtle) 34px,
+    transparent 100%
+  );
+  background-position: left bottom;
+  background-size: 100% 1.5px;
+  background-repeat: no-repeat;
+  padding-bottom: 0.35em;
+}
+
 /* Animated SVG Stroke Draw-In */
 @keyframes inkwell-draw-stroke {
   from {
@@ -385,6 +400,15 @@ html[data-inkwell-theme] body {
   --ink-radius-lg: 255px 28px 225px 28px / 28px 225px 28px 255px;
 }
 
+[data-inkwell-animated="false"] .ink-animate-draw,
+[data-inkwell-animated="false"] .ink-interactive,
+[data-inkwell-animated="false"] .ink-frame,
+[data-inkwell-animated="false"] .ink-card,
+[data-inkwell-animated="false"] .ink-btn {
+  animation: none !important;
+  transition: none !important;
+}
+
 /* Accessibility: Strict prefers-reduced-motion override */
 @media (prefers-reduced-motion: reduce) {
   .ink-animate-draw {
@@ -395,8 +419,10 @@ html[data-inkwell-theme] body {
   .ink-interactive,
   .ink-frame,
   .ink-card,
+  .ink-btn,
   .ink-ripple-dot {
     transition: none !important;
     animation: none !important;
+    transform: none !important;
   }
 }

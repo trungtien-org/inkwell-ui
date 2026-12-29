@@ -523,7 +523,7 @@ node packages/cli/dist/index.js skill install --all`}
             <CodeBlock
               language="tsx"
               filename="@trungtien-org/inkwell-ui (GitHub / local tarball — not yet published on npmjs.org)"
-              code={`// Currently distributed via GitHub or local npm pack tarball (v2.2.0)
+              code={`// Currently distributed via GitHub or local npm pack tarball (v2.3.0)
 import { InkwellProvider, SketchBox, WoodblockSeal, Button } from "@trungtien-org/inkwell-ui";
 // Use theme.css (no preflight) if your host app already imports Tailwind CSS v4:
 import "@trungtien-org/inkwell-ui/theme.css";`}

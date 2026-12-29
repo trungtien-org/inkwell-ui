@@ -37,6 +37,7 @@ export * from "./stat-bar";
 export * from "./storybook-callout";
 export * from "./template-brainstorm-workspace";
 export * from "./template-edtech-lesson";
+export * from "./template-sumi-dev";
 export * from "./template-travel-journal";
 export * from "./uptime-heatmap";
 export * from "./watercolor-gallery-studio";

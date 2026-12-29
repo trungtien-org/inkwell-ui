@@ -50,7 +50,7 @@ export function HoverCard({
       onFocus={() => schedule(true, 40)}
       onBlur={() => schedule(false, closeDelayMs)}
     >
-      <span tabIndex={0} className="inline-flex cursor-pointer outline-none">
+      <span tabIndex={0} className="inline-flex cursor-pointer focus-visible:outline-2 focus-visible:outline-dashed focus-visible:outline-[var(--ink-ring)]">
         {trigger}
       </span>
 

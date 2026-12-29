@@ -20,9 +20,11 @@ import {
   TabsTrigger,
   WoodblockSeal,
   useInkwell,
+  type InkwellMode,
   type InkwellTheme,
 } from "inkwell-ui";
-import { COPY, type Locale, type NavTab } from "../i18n";
+import { REGISTRY_BASE_URL } from "../components/ShowcaseCard";
+import { COPY, type Locale } from "../i18n";
 
 const MEDIUM_ORDER_NUM: Record<InkwellTheme, string> = {
   ink: "01",
@@ -32,11 +34,18 @@ const MEDIUM_ORDER_NUM: Record<InkwellTheme, string> = {
   chalk: "05",
 };
 
-function MediumArtVignette({ id, vi }: { id: InkwellTheme; vi: boolean }) {
+function MediumArtVignette({
+  id,
+  mode,
+  vi,
+}: {
+  id: InkwellTheme;
+  mode: InkwellMode;
+  vi: boolean;
+}) {
   if (id === "ink") {
     return (
-      <div className="relative flex h-[76px] items-center justify-between overflow-hidden border-[1.6px] border-[var(--ink-border)] bg-[var(--ink-bg)] px-3 py-2 [border-radius:255px_12px_225px_12px/12px_225px_12px_255px]">
-        {/* Diagonal manga cross-hatching swatch */}
+      <div className="relative flex h-[76px] items-center justify-between overflow-hidden border-2 border-[var(--ink-border)] bg-[var(--ink-bg)] px-3 py-2 [border-radius:255px_12px_225px_12px/12px_225px_12px_255px]">
         <svg viewBox="0 0 112 52" className="h-12 w-28 overflow-visible" aria-hidden="true">
           <path
             d="M4 40 C24 38, 42 12, 62 16 C76 19, 86 36, 106 24"
@@ -53,7 +62,6 @@ function MediumArtVignette({ id, vi }: { id: InkwellTheme; vi: boolean }) {
             strokeOpacity="0.55"
             strokeLinecap="round"
           />
-          {/* Cross-hatch shading strokes */}
           <g stroke="var(--ink-border)" strokeWidth="1.15" strokeOpacity="0.7">
             <line x1="12" y1="24" x2="24" y2="10" />
             <line x1="18" y1="26" x2="30" y2="12" />
@@ -61,11 +69,10 @@ function MediumArtVignette({ id, vi }: { id: InkwellTheme; vi: boolean }) {
             <line x1="14" y1="14" x2="28" y2="25" />
             <line x1="20" y1="12" x2="34" y2="23" />
           </g>
-          {/* Red editor's pen accent dot */}
           <circle cx="96" cy="14" r="5.5" fill="var(--ink-secondary)" />
           <circle cx="96" cy="14" r="8.5" fill="none" stroke="var(--ink-secondary)" strokeWidth="1" strokeDasharray="2 2" />
         </svg>
-        <span className="ink-font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
+        <span className="ink-font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
           0.5mm
         </span>
       </div>
@@ -75,18 +82,15 @@ function MediumArtVignette({ id, vi }: { id: InkwellTheme; vi: boolean }) {
   if (id === "draft") {
     return (
       <div className="relative flex h-[76px] flex-col justify-between border border-[var(--ink-border)] bg-[var(--ink-bg)] px-2.5 py-2 [background-image:linear-gradient(to_right,rgba(29,78,137,0.16)_1px,transparent_1px),linear-gradient(to_bottom,rgba(29,78,137,0.16)_1px,transparent_1px)] [background-size:12px_12px]">
-        <div className="flex items-center justify-between text-[9px] ink-font-mono font-semibold text-[var(--ink-accent)]">
+        <div className="flex items-center justify-between text-[11px] ink-font-mono font-semibold text-[var(--ink-accent)]">
           <span>SEC A-1</span>
           <span className="text-[var(--ink-secondary)]">240mm</span>
         </div>
         <svg viewBox="0 0 156 38" className="h-9 w-full overflow-visible" aria-hidden="true">
-          {/* Architectural drafting box with overshoot ticks */}
           <line x1="4" y1="10" x2="152" y2="10" stroke="var(--ink-border)" strokeWidth="1" strokeDasharray="3 2" />
           <line x1="20" y1="2" x2="20" y2="34" stroke="var(--ink-border)" strokeWidth="1.2" />
           <line x1="136" y1="2" x2="136" y2="34" stroke="var(--ink-border)" strokeWidth="1.2" />
-          {/* Compass arc */}
           <path d="M52 28 A26 26 0 0 1 104 28" fill="none" stroke="var(--ink-accent)" strokeWidth="1.3" strokeDasharray="3 2" />
-          {/* Dimension line with arrowheads */}
           <line x1="20" y1="28" x2="136" y2="28" stroke="var(--ink-secondary)" strokeWidth="1.4" />
           <polyline points="25,25 20,28 25,31" fill="none" stroke="var(--ink-secondary)" strokeWidth="1.3" />
           <polyline points="131,25 136,28 131,31" fill="none" stroke="var(--ink-secondary)" strokeWidth="1.3" />
@@ -99,31 +103,34 @@ function MediumArtVignette({ id, vi }: { id: InkwellTheme; vi: boolean }) {
   if (id === "watercolor") {
     return (
       <div
-        className="relative flex h-[76px] items-center justify-between overflow-hidden px-3 py-2 [border-radius:20px_10px_18px_12px/12px_18px_10px_20px]"
+        className="relative flex h-[76px] items-center justify-between overflow-hidden border border-[var(--ink-border)] px-3 py-2 [border-radius:20px_10px_18px_12px/12px_18px_10px_20px]"
         style={{
           background:
-            "radial-gradient(ellipse 65% 85% at 18% 35%, rgba(42, 145, 155, 0.36) 0%, transparent 70%), radial-gradient(ellipse 60% 80% at 62% 72%, rgba(235, 126, 112, 0.36) 0%, transparent 70%), radial-gradient(ellipse 55% 75% at 88% 28%, rgba(242, 194, 88, 0.42) 0%, transparent 70%), #fffaf2",
-          border: "1.2px solid rgba(54, 134, 140, 0.28)",
+            mode === "dark"
+              ? "radial-gradient(ellipse 65% 85% at 18% 35%, rgba(94, 199, 193, 0.34) 0%, transparent 70%), radial-gradient(ellipse 60% 80% at 62% 72%, rgba(240, 148, 124, 0.3) 0%, transparent 70%), var(--ink-bg)"
+              : "radial-gradient(ellipse 65% 85% at 18% 35%, rgba(42, 145, 155, 0.36) 0%, transparent 70%), radial-gradient(ellipse 60% 80% at 62% 72%, rgba(235, 126, 112, 0.36) 0%, transparent 70%), radial-gradient(ellipse 55% 75% at 88% 28%, rgba(242, 194, 88, 0.42) 0%, transparent 70%), var(--ink-surface)",
         }}
       >
         <svg viewBox="0 0 144 52" className="h-12 w-full overflow-visible" aria-hidden="true">
           <path
             d="M8 32 C28 14, 54 16, 76 28 C98 40, 118 22, 138 18"
             fill="none"
-            stroke="rgba(42, 133, 137, 0.58)"
+            stroke="var(--ink-accent)"
+            strokeOpacity="0.62"
             strokeWidth="11"
             strokeLinecap="round"
           />
           <path
             d="M16 38 C42 26, 72 38, 128 24"
             fill="none"
-            stroke="rgba(219, 112, 92, 0.48)"
+            stroke="var(--ink-secondary)"
+            strokeOpacity="0.52"
             strokeWidth="7"
             strokeLinecap="round"
           />
-          <circle cx="34" cy="14" r="5" fill="rgba(242, 194, 88, 0.65)" />
-          <circle cx="118" cy="38" r="4" fill="rgba(42, 133, 137, 0.45)" />
-          <circle cx="96" cy="13" r="3" fill="rgba(219, 112, 92, 0.55)" />
+          <circle cx="34" cy="14" r="5" fill="var(--ink-wash-c)" />
+          <circle cx="118" cy="38" r="4" fill="var(--ink-wash-a)" />
+          <circle cx="96" cy="13" r="3" fill="var(--ink-wash-b)" />
         </svg>
       </div>
     );
@@ -131,16 +138,27 @@ function MediumArtVignette({ id, vi }: { id: InkwellTheme; vi: boolean }) {
 
   if (id === "woodblock") {
     return (
-      <div className="relative flex h-[76px] items-center justify-between border-2 border-[var(--ink-border)] bg-[var(--ink-bg)] px-2.5 py-2 shadow-[inset_0_0_0_2px_var(--ink-surface),inset_0_0_0_3.5px_var(--ink-accent)]">
-        {/* Authentic Dong Ho folk mineral pigment bands */}
+      <div className="relative flex h-[76px] items-center justify-between border-2 border-[var(--ink-border)] bg-[var(--ink-bg)] px-2.5 py-2 shadow-[inset_0_0_0_2px_var(--ink-surface),inset_0_0_0_4px_var(--ink-accent)]">
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center gap-1">
-            <span className="h-3.5 w-6 border border-[#1b1612] bg-[#c03221]" title="Son Thiên Thai" />
-            <span className="h-3.5 w-6 border border-[#1b1612] bg-[#d99b26]" title="Vàng Hoa Hòe" />
-            <span className="h-3.5 w-6 border border-[#1b1612] bg-[#1f565a]" title="Xanh Lá Chàm" />
+            <span
+              className="h-3.5 w-6 border border-[var(--ink-border)]"
+              style={{ backgroundColor: "#c03221" }}
+              title="Son Thiên Thai"
+            />
+            <span
+              className="h-3.5 w-6 border border-[var(--ink-border)]"
+              style={{ backgroundColor: "#d99b26" }}
+              title="Vàng Hoa Hòe"
+            />
+            <span
+              className="h-3.5 w-6 border border-[var(--ink-border)]"
+              style={{ backgroundColor: "#1f565a" }}
+              title="Xanh Lá Chàm"
+            />
           </div>
-          <span className="ink-font-serif text-[10px] font-bold tracking-wide text-[var(--ink-fg)]">
-            {vi ? "GIẤY ĐIỆP · MỘC BẢN" : "GIẤY ĐIỆP · WOODCUT"}
+          <span className="ink-font-serif text-[11px] font-bold tracking-wide text-[var(--ink-fg)]">
+            {vi ? "GIẤY ĐIỆP" : "WOODCUT"}
           </span>
         </div>
         <WoodblockSeal text={"ĐÔNG\nHỒ"} size={44} className="shrink-0" />
@@ -148,38 +166,31 @@ function MediumArtVignette({ id, vi }: { id: InkwellTheme; vi: boolean }) {
     );
   }
 
-  // Chalk: Always moss chalkboard doodle with pastel chalk sticks
+  // Chalk: Limestone plaster in Light mode, classic moss blackboard in Dark mode!
   return (
     <div
-      className="relative flex h-[76px] items-center justify-between border-2 border-dashed border-[rgba(251,249,240,0.65)] px-3 py-2 [border-radius:14px_6px_12px_7px/7px_12px_6px_14px]"
-      style={{
-        background:
-          "radial-gradient(ellipse 70% 60% at 32% 40%, rgba(251,249,240,0.12) 0%, transparent 72%), #162921",
-      }}
+      className="relative flex h-[76px] items-center justify-between border-2 border-dashed border-[var(--ink-border)] bg-[var(--ink-bg)] px-3 py-2 [border-radius:14px_6px_12px_7px/7px_12px_6px_14px]"
     >
       <svg viewBox="0 0 132 48" className="h-11 w-full overflow-visible" aria-hidden="true">
-        {/* Butter-yellow chalk star */}
         <path
           d="M18 10 L21 19 L30 19 L23 24 L25 33 L18 28 L11 33 L13 24 L6 19 L15 19 Z"
           fill="none"
-          stroke="#ffe07d"
-          strokeWidth="1.9"
+          stroke="var(--ink-accent)"
+          strokeWidth="2"
           strokeLinejoin="round"
         />
-        {/* Sky-blue chalk wave */}
         <path
           d="M42 26 Q56 12, 70 26 T98 22 T124 24"
           fill="none"
-          stroke="#8ce0ff"
+          stroke="var(--ink-fg)"
           strokeWidth="2.2"
           strokeDasharray="5 3"
           strokeLinecap="round"
         />
-        {/* Coral-pink chalk underline */}
         <path
           d="M44 37 Q84 32, 122 38"
           fill="none"
-          stroke="#ffa8a8"
+          stroke="var(--ink-secondary)"
           strokeWidth="2.4"
           strokeLinecap="round"
         />
@@ -193,11 +204,11 @@ export function OverviewSection({
   onNavigate,
 }: {
   locale: Locale;
-  onNavigate: (tab: NavTab) => void;
+  onNavigate: (path: string) => void;
 }) {
   const t = COPY[locale];
   const vi = locale === "vi";
-  const { theme, mode, setTheme } = useInkwell();
+  const { theme, mode, setTheme, setMode } = useInkwell();
 
   return (
     <div className="space-y-14">
@@ -220,17 +231,26 @@ export function OverviewSection({
             {t.heroSubtitle}
           </p>
 
+          {/* Working Install Command right in Hero */}
+          <div className="max-w-2xl">
+            <CodeBlock
+              language="bash"
+              filename={vi ? "Cài chạy thật ngay với shadcn CLI" : "Install immediately via shadcn CLI"}
+              code={`npx shadcn@latest add ${REGISTRY_BASE_URL}/inkwell-provider.json`}
+            />
+          </div>
+
           <div className="flex flex-wrap items-center gap-2.5 pt-1">
-            <InkRippleButton size="md" variant="primary" onClick={() => onNavigate("components")}>
+            <InkRippleButton size="md" variant="primary" onClick={() => onNavigate("/components")}>
               {t.ctaComponents}
               <ArrowRightIcon size={15} />
             </InkRippleButton>
-            <Button size="md" variant="outline" onClick={() => onNavigate("studios")}>
+            <Button size="md" variant="outline" onClick={() => onNavigate("/studios")}>
               <PaletteIcon size={15} />
               {t.ctaStudios}
             </Button>
-            <Button size="md" variant="wash" onClick={() => onNavigate("templates")}>
-              {vi ? "3 Mẫu Ứng Dụng" : "3 App Templates"}
+            <Button size="md" variant="wash" onClick={() => onNavigate("/templates")}>
+              {vi ? "4 Mẫu Ứng Dụng (Sumi IDE)" : "4 App Templates (Sumi IDE)"}
             </Button>
           </div>
 
@@ -240,7 +260,7 @@ export function OverviewSection({
             </span>
             <span>·</span>
             <span>
-              <strong className="text-[var(--ink-fg)]">101</strong> {vi ? "Mục Registry (100% Live)" : "Registry Items (100% Live)"}
+              <strong className="text-[var(--ink-fg)]">102</strong> {vi ? "Mục Registry (100% Live)" : "Registry Items (100% Live)"}
             </span>
             <span>·</span>
             <span>
@@ -269,13 +289,13 @@ export function OverviewSection({
                 <>
                   Thử đổi giữa <HighlighterMark tone="butter">Khắc Gỗ Đông Hồ</HighlighterMark>,{" "}
                   <HighlighterMark tone="mint">Màu Nước</HighlighterMark> và{" "}
-                  <HighlighterMark tone="coral">Bảng Phấn</HighlighterMark> ngay trên thanh công cụ!
+                  <HighlighterMark tone="coral">Phấn Đá Vôi / Bảng Rêu</HighlighterMark> ngay trên thanh công cụ!
                 </>
               ) : (
                 <>
                   Switch between <HighlighterMark tone="butter">Đông Hồ Woodblock</HighlighterMark>,{" "}
                   <HighlighterMark tone="mint">Watercolor</HighlighterMark>, and{" "}
-                  <HighlighterMark tone="coral">Chalkboard</HighlighterMark> in the top toolbar!
+                  <HighlighterMark tone="coral">Limestone / Moss Chalk</HighlighterMark> in the top toolbar!
                 </>
               )}
             </MarginNote>
@@ -288,8 +308,8 @@ export function OverviewSection({
         </div>
       </section>
 
-      {/* 5 Art Mediums Side-by-Side Comparison Strip — Each Rendered in Its Native Artistic World */}
-      <section id="five-art-mediums" className="space-y-5">
+      {/* 5 Art Mediums Side-by-Side Comparison Strip */}
+      <section id="five-art-mediums" className="scroll-mt-32 space-y-5">
         <div className="space-y-1.5">
           <h2 className="ink-font-display text-2xl font-bold sm:text-3xl">{t.mediumsTitle}</h2>
           <p className="text-sm text-[var(--ink-muted)]">{t.mediumsDesc}</p>
@@ -299,33 +319,24 @@ export function OverviewSection({
           {INKWELL_THEMES.map((id) => {
             const meta = INKWELL_THEME_META[id];
             const isActive = theme === id;
-            // Chalk preview ALWAYS renders on its signature dark moss-green blackboard
-            const previewMode = id === "chalk" ? "dark" : mode;
             return (
               <InkwellProvider
                 key={id}
                 target="self"
                 theme={id}
-                mode={previewMode}
+                mode={mode}
                 className="ink-stage-bare p-2"
               >
-                <div
-                  role="button"
-                  tabIndex={0}
+                <button
+                  type="button"
                   data-medium-card={id}
+                  aria-pressed={isActive}
                   onClick={() => setTheme(id)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setTheme(id);
-                    }
-                  }}
-                  className={`ink-frame ink-interactive flex h-full flex-col justify-between gap-3.5 p-4 text-left ${
+                  className={`ink-frame ink-interactive flex h-full w-full flex-col justify-between gap-3.5 p-4 text-left ${
                     isActive ? "ring-2 ring-[var(--ink-ring)] ring-offset-2 ring-offset-[var(--ink-bg)]" : ""
                   }`}
                 >
-                  <div className="space-y-3">
-                    {/* Top Index + Swatches */}
+                  <div className="w-full space-y-3">
                     <div className="flex items-center justify-between gap-2">
                       <Badge variant={isActive ? "accent" : "default"} className="text-[11px] font-bold">
                         {MEDIUM_ORDER_NUM[id]} {id.toUpperCase()}
@@ -341,10 +352,8 @@ export function OverviewSection({
                       </div>
                     </div>
 
-                    {/* Signature Native Art Vignette per Medium */}
-                    <MediumArtVignette id={id} vi={vi} />
+                    <MediumArtVignette id={id} mode={mode} vi={vi} />
 
-                    {/* Medium Name & Craft Character */}
                     <div className="space-y-1">
                       <h3 className="ink-font-display text-base font-bold leading-snug text-[var(--ink-fg)]">
                         {vi ? meta.nameVi : meta.name}
@@ -355,18 +364,73 @@ export function OverviewSection({
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 border-t border-dashed border-[var(--ink-border-subtle)] pt-2.5">
-                    <span className="ink-font-hand truncate text-xs text-[var(--ink-muted)]">
+                  <div className="flex w-full flex-wrap items-center justify-between gap-1.5 border-t border-dashed border-[var(--ink-border-subtle)] pt-2.5">
+                    <span className="ink-font-hand text-xs leading-tight text-[var(--ink-muted)]">
                       {vi ? meta.mediumVi : meta.medium}
                     </span>
                     <span className="ink-font-display shrink-0 whitespace-nowrap text-xs font-bold text-[var(--ink-accent)]">
                       {isActive ? (vi ? "★ Đang dùng" : "★ Active") : vi ? "Áp dụng →" : "Apply →"}
                     </span>
                   </div>
-                </div>
+                </button>
               </InkwellProvider>
             );
           })}
+        </div>
+
+        {/* Dedicated Chalk Light vs Chalk Dark Side-by-Side Proof */}
+        <div className="grid grid-cols-1 gap-5 pt-2 md:grid-cols-2">
+          <InkwellProvider target="self" theme="chalk" mode="light" className="ink-frame p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="space-y-1">
+                <Badge variant="accent" className="text-[11px]">CHALK · LIGHT</Badge>
+                <h3 className="ink-font-display text-lg font-bold">
+                  {vi ? "Phấn Sáng — Tường Đá Vôi Ấm" : "Chalk Light — Sunlit Limestone Plaster"}
+                </h3>
+                <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
+                  {vi
+                    ? "Nền vôi sáng ấm (#F3EFE6) với nét phấn than & phấn xanh trầm đạt chuẩn tương phản WCAG AA."
+                    : "Warm sunlit limestone plaster (#F3EFE6) with crisp charcoal & mineral-teal chalk strokes (WCAG AA)."}
+                </p>
+              </div>
+              <Button
+                size="sm"
+                variant="primary"
+                onClick={() => {
+                  setTheme("chalk");
+                  setMode("light");
+                }}
+              >
+                {vi ? "Dùng Phấn Sáng" : "Use Chalk Light"}
+              </Button>
+            </div>
+          </InkwellProvider>
+
+          <InkwellProvider target="self" theme="chalk" mode="dark" className="ink-frame p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="space-y-1">
+                <Badge variant="accent" className="text-[11px]">CHALK · DARK</Badge>
+                <h3 className="ink-font-display text-lg font-bold">
+                  {vi ? "Phấn Tối — Bảng Xanh Rêu Cổ Điển" : "Chalk Dark — Classic Moss Blackboard"}
+                </h3>
+                <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
+                  {vi
+                    ? "Bảng xanh rêu sâu (#162921) phủ bụi phấn bông lau bảng cùng phấn trắng & phấn pastel."
+                    : "Deep moss-green classroom blackboard (#162921) with felt-eraser smudges & pastel chalk sticks."}
+                </p>
+              </div>
+              <Button
+                size="sm"
+                variant="primary"
+                onClick={() => {
+                  setTheme("chalk");
+                  setMode("dark");
+                }}
+              >
+                {vi ? "Dùng Phấn Tối" : "Use Chalk Dark"}
+              </Button>
+            </div>
+          </InkwellProvider>
         </div>
       </section>
 
@@ -406,56 +470,63 @@ export function OverviewSection({
         </div>
       </section>
 
-      {/* Quick Install Dual Distribution */}
+      {/* Quick Install — shadcn Registry FIRST (100% Working) */}
       <section className="space-y-4">
         <h2 className="ink-font-display text-2xl font-bold">{t.quickInstallTitle}</h2>
-        <Tabs defaultValue="npm">
+        <Tabs defaultValue="shadcn">
           <TabsList>
-            <TabsTrigger value="npm">npm Package</TabsTrigger>
-            <TabsTrigger value="cli">@inkwell-ui/cli</TabsTrigger>
-            <TabsTrigger value="shadcn">shadcn Registry</TabsTrigger>
+            <TabsTrigger value="shadcn">shadcn Registry ({vi ? "Chạy ngay" : "Works Now"})</TabsTrigger>
+            <TabsTrigger value="cli">Standalone CLI</TabsTrigger>
             <TabsTrigger value="mcp">stdio MCP Server</TabsTrigger>
+            <TabsTrigger value="package">@trungtien-org/inkwell-ui</TabsTrigger>
           </TabsList>
-          <TabsContent value="npm">
+          <TabsContent value="shadcn">
             <CodeBlock
               language="bash"
-              filename="Standalone npm + styles.css"
-              code={`npm install inkwell-ui
+              filename="shadcn-compatible /r/*.json (100% verified on Vite 6 + React 19 + Tailwind v4)"
+              code={`npx shadcn@latest add ${REGISTRY_BASE_URL}/inkwell-provider.json
+npx shadcn@latest add ${REGISTRY_BASE_URL}/sketch-box.json
+npx shadcn@latest add ${REGISTRY_BASE_URL}/woodblock-seal.json
 
-// App.tsx
-import { InkwellProvider, SketchBox, WoodblockSeal, Button } from "inkwell-ui";
-import "inkwell-ui/styles.css";`}
+# In src/index.css:
+# @import "tailwindcss";
+# @import "./styles/inkwell.css";`}
             />
           </TabsContent>
           <TabsContent value="cli">
             <CodeBlock
               language="bash"
-              filename="Inkwell CLI & AI Skills"
-              code={`npx @inkwell-ui/cli init
-npx @inkwell-ui/cli add inkwell-provider sketch-box watercolor-wash-card woodblock-seal
-npx @inkwell-ui/cli skill install --all`}
-            />
-          </TabsContent>
-          <TabsContent value="shadcn">
-            <CodeBlock
-              language="bash"
-              filename="shadcn-compatible /r/*.json"
-              code={`npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json
-npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/sketch-flowchart.json`}
+              filename="@trungtien-org/inkwell-ui-cli (GitHub / local tarball — not yet on npmjs.org)"
+              code={`# Distributed via GitHub / local tarball (bundles 102 registry items & 8 AI skills offline)
+node packages/cli/dist/index.js init
+node packages/cli/dist/index.js list
+node packages/cli/dist/index.js add inkwell-provider sketch-box woodblock-seal
+node packages/cli/dist/index.js diff woodblock-seal
+node packages/cli/dist/index.js skill install --all`}
             />
           </TabsContent>
           <TabsContent value="mcp">
             <CodeBlock
               language="json"
-              filename="mcp.json"
+              filename="mcp.json (local standalone build)"
               code={`{
   "mcpServers": {
     "inkwell-ui": {
-      "command": "npx",
-      "args": ["-y", "@inkwell-ui/cli", "mcp"]
+      "command": "node",
+      "args": ["/path/to/inkwell-ui/packages/cli/dist/index.js", "mcp"]
     }
   }
 }`}
+            />
+          </TabsContent>
+          <TabsContent value="package">
+            <CodeBlock
+              language="tsx"
+              filename="@trungtien-org/inkwell-ui (GitHub / local tarball — not yet published on npmjs.org)"
+              code={`// Currently distributed via GitHub or local npm pack tarball (v2.2.0)
+import { InkwellProvider, SketchBox, WoodblockSeal, Button } from "@trungtien-org/inkwell-ui";
+// Use theme.css (no preflight) if your host app already imports Tailwind CSS v4:
+import "@trungtien-org/inkwell-ui/theme.css";`}
             />
           </TabsContent>
         </Tabs>

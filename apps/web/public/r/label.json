@@ -9,13 +9,14 @@
     "tailwind-merge"
   ],
   "registryDependencies": [
-    "inkwell-provider"
+    "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
   ],
   "files": [
     {
-      "path": "inkwell-ui/components/label.tsx",
+      "path": "inkwell/label.tsx",
       "type": "registry:ui",
-      "content": "/**\n * @registry name=\"label\" type=\"ui\" title=\"Label\" description=\"Form label styled in clean Vietnamese-ready editorial typography.\" dependencies=\"clsx, tailwind-merge\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport interface LabelProps extends React.LabelHTMLAttributes<HTMLLabelElement> {\n  requiredMark?: boolean;\n}\n\nexport const Label = React.forwardRef<HTMLLabelElement, LabelProps>(\n  ({ className, requiredMark, children, ...props }, ref) => (\n    <label\n      ref={ref}\n      className={cn(\n        \"inline-flex items-center gap-1 text-sm font-medium text-[var(--ink-fg)] select-none\",\n        className,\n      )}\n      {...props}\n    >\n      {children}\n      {requiredMark ? <span className=\"text-[var(--ink-accent)]\">*</span> : null}\n    </label>\n  ),\n);\nLabel.displayName = \"Label\";\n"
+      "target": "src/components/ui/inkwell/label.tsx",
+      "content": "/**\n * @registry name=\"label\" type=\"ui\" title=\"Label\" description=\"Form label styled in clean Vietnamese-ready editorial typography.\" dependencies=\"clsx, tailwind-merge\"\n */\nimport * as React from \"react\";\nimport { cn } from \"@/lib/inkwell/cn\";\n\nexport interface LabelProps extends React.LabelHTMLAttributes<HTMLLabelElement> {\n  requiredMark?: boolean;\n}\n\nexport const Label = React.forwardRef<HTMLLabelElement, LabelProps>(\n  ({ className, requiredMark, children, ...props }, ref) => (\n    <label\n      ref={ref}\n      className={cn(\n        \"inline-flex items-center gap-1 text-sm font-medium text-[var(--ink-fg)] select-none\",\n        className,\n      )}\n      {...props}\n    >\n      {children}\n      {requiredMark ? <span className=\"text-[var(--ink-accent)]\">*</span> : null}\n    </label>\n  ),\n);\nLabel.displayName = \"Label\";\n"
     }
   ]
 }

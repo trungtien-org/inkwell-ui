@@ -45,6 +45,13 @@ export function Combobox({
         : [],
   );
   const containerRef = React.useRef<HTMLDivElement>(null);
+  const searchInputRef = React.useRef<HTMLInputElement>(null);
+
+  React.useEffect(() => {
+    if (!open) return;
+    const id = window.requestAnimationFrame(() => searchInputRef.current?.focus());
+    return () => window.cancelAnimationFrame(id);
+  }, [open]);
 
   const selectedList = React.useMemo<string[]>(() => {
     if (controlledValue === undefined) return internal;
@@ -101,6 +108,15 @@ export function Combobox({
     [options],
   );
 
+  const toggleOpen = () => setOpen((o) => !o);
+  const handleTriggerKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setOpen((o) => !o);
+    }
+    if (e.key === "Escape") setOpen(false);
+  };
+
   return (
     <div ref={containerRef} className={cn("relative w-full", className)}>
       <div
@@ -108,14 +124,8 @@ export function Combobox({
         aria-expanded={open}
         aria-haspopup="listbox"
         tabIndex={0}
-        onClick={() => setOpen((o) => !o)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            setOpen((o) => !o);
-          }
-          if (e.key === "Escape") setOpen(false);
-        }}
+        onKeyDown={handleTriggerKeyDown}
+        onClick={toggleOpen}
         className="ink-inset flex min-h-10 cursor-pointer flex-wrap items-center justify-between gap-1.5 px-3 py-1.5 text-sm"
       >
         <div className="flex flex-1 flex-wrap items-center gap-1.5">
@@ -174,11 +184,11 @@ export function Combobox({
           <div className="mb-2 flex items-center gap-2 border-b border-dashed border-[var(--ink-border-subtle)] px-2 pb-1.5">
             <SearchIcon size={14} className="text-[var(--ink-muted)]" />
             <input
-              autoFocus
+              ref={searchInputRef}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={searchPlaceholder}
-              className="w-full bg-transparent text-sm text-[var(--ink-fg)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+              className="w-full bg-transparent text-sm text-[var(--ink-fg)] placeholder:text-[var(--ink-muted)] focus-visible:outline-2 focus-visible:outline-dashed focus-visible:outline-[var(--ink-ring)]"
             />
           </div>
 

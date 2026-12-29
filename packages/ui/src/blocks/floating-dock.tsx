@@ -71,7 +71,7 @@ export function FloatingDock({
               aria-pressed={active}
               onClick={() => select(tool.id)}
               className={cn(
-                "relative flex h-10 w-10 cursor-pointer items-center justify-center border transition-all duration-150 hover:-translate-y-1.5 [border-radius:var(--ink-radius-sm)]",
+                "relative flex h-10 w-10 cursor-pointer items-center justify-center border transition-[transform,background-color,border-color] duration-150 hover:-translate-y-1.5 [border-radius:var(--ink-radius-sm)]",
                 active
                   ? "border-[var(--ink-border)] bg-[var(--ink-accent)] text-[var(--ink-accent-fg)] -translate-y-1 shadow-[2px_3px_0_var(--ink-shadow-color)]"
                   : "border-transparent bg-[var(--ink-surface-alt)] text-[var(--ink-fg)] hover:border-[var(--ink-border-subtle)]",

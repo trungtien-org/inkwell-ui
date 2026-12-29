@@ -12,6 +12,8 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
+      "@trungtien-org/inkwell-ui/icons": path.resolve(__dirname, "../../packages/ui/src/icons/index.ts"),
+      "@trungtien-org/inkwell-ui": path.resolve(__dirname, "../../packages/ui/src/index.ts"),
       "inkwell-ui/icons": path.resolve(__dirname, "../../packages/ui/src/icons/index.ts"),
       "inkwell-ui": path.resolve(__dirname, "../../packages/ui/src/index.ts"),
     },

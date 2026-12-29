@@ -90,7 +90,7 @@ export function Sketch404({ onGoHome, className, ...props }: Sketch404Props) {
                   onClick={() => isNeighbor && move(r - pos.r, c - pos.c)}
                   aria-label={`Cell ${r + 1},${c + 1}`}
                   className={cn(
-                    "flex h-10 w-10 items-center justify-center border text-sm font-bold transition-all [border-radius:var(--ink-radius-sm)]",
+                    "flex h-10 w-10 items-center justify-center border text-sm font-bold transition-[transform,background-color,border-color] [border-radius:var(--ink-radius-sm)]",
                     cell === 1
                       ? "ink-hatch border-[var(--ink-border)] bg-[var(--ink-surface-alt)]"
                       : isPlayer

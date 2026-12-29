@@ -3,6 +3,8 @@
   "compilerOptions": {
     "noEmit": true,
     "paths": {
+      "@trungtien-org/inkwell-ui": ["../../packages/ui/src/index.ts"],
+      "@trungtien-org/inkwell-ui/icons": ["../../packages/ui/src/icons/index.ts"],
       "inkwell-ui": ["../../packages/ui/src/index.ts"],
       "inkwell-ui/icons": ["../../packages/ui/src/icons/index.ts"]
     }

@@ -52,10 +52,10 @@ export function SelectContent({
 }: React.ComponentPropsWithoutRef<typeof BaseSelect.Popup> & { sideOffset?: number }) {
   return (
     <BaseSelect.Portal>
-      <BaseSelect.Positioner sideOffset={sideOffset} alignItemWithTrigger={false} className="z-50 outline-none">
+      <BaseSelect.Positioner sideOffset={sideOffset} alignItemWithTrigger={false} className="z-50 focus-visible:outline-2 focus-visible:outline-dashed focus-visible:outline-[var(--ink-ring)]">
         <BaseSelect.Popup
           className={cn(
-            "ink-frame min-w-[var(--anchor-width)] max-h-72 overflow-y-auto p-1.5 text-sm outline-none",
+            "ink-frame min-w-[var(--anchor-width)] max-h-72 overflow-y-auto p-1.5 text-sm focus-visible:outline-2 focus-visible:outline-dashed focus-visible:outline-[var(--ink-ring)]",
             className,
           )}
           {...props}
@@ -75,7 +75,7 @@ export function SelectItem({
   return (
     <BaseSelect.Item
       className={cn(
-        "relative flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm [border-radius:var(--ink-radius-sm)] outline-none",
+        "relative flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm [border-radius:var(--ink-radius-sm)] focus-visible:outline-2 focus-visible:outline-dashed focus-visible:outline-[var(--ink-ring)]",
         "data-[highlighted]:bg-[var(--ink-wash-a)] data-[selected]:font-semibold data-[selected]:text-[var(--ink-accent)]",
         className,
       )}

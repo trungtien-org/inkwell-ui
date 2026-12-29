@@ -45,6 +45,7 @@ import {
   StorybookCallout,
   TemplateBrainstormWorkspace,
   TemplateEdTechLesson,
+  TemplateSumiDevStudio,
   TemplateTravelJournal,
   UptimeHeatmap,
   WatercolorGalleryStudio,
@@ -123,15 +124,24 @@ export const BLOCKS_SHOWCASE_ITEMS: ShowcaseItemDef[] = [
     description: "KPI strip with AnimatedNumber counters, delta badges, and organic SVG ink sparklines.",
     descriptionVi: "Dải chỉ số KPI kèm số chạy mượt, nhãn biến động và biểu đồ đường nét tay.",
     span: "full",
-    code: `<StatBar metrics={[{ id: "1", label: "Registry Items", value: 101, delta: "+48", sparkline: [20, 42, 53, 88, 101] }]} />`,
-    render: () => (
+    code: `<StatBar metrics={[{ id: "1", label: "Registry Items", value: 102, delta: "+49", sparkline: [20, 42, 53, 88, 102] }]} />`,
+    render: (locale) => (
       <StatBar
-        metrics={[
-          { id: "m1", label: "Registry Items", value: 101, delta: "+48 new", positive: true, sparkline: [24, 38, 53, 79, 101] },
-          { id: "m2", label: "Art Mediums", value: 10, suffix: " modes", delta: "5×2", positive: true, sparkline: [2, 4, 6, 8, 10] },
-          { id: "m3", label: "Organic Icons", value: 65, delta: "+20", positive: true, sparkline: [20, 32, 45, 55, 65] },
-          { id: "m4", label: "Pixel Art", value: 0, suffix: "%", delta: "strict", positive: true, sparkline: [0, 0, 0, 0, 0] },
-        ]}
+        metrics={
+          locale === "vi"
+            ? [
+                { id: "m1", label: "Mục Registry", value: 102, delta: "+49 mới", positive: true, sparkline: [24, 38, 53, 79, 102] },
+                { id: "m2", label: "Chất Liệu", value: 10, suffix: " chế độ", delta: "5×2", positive: true, sparkline: [2, 4, 6, 8, 10] },
+                { id: "m3", label: "Icon Vẽ Tay", value: 65, delta: "+20", positive: true, sparkline: [20, 32, 45, 55, 65] },
+                { id: "m4", label: "Pixel Art", value: 0, suffix: "%", delta: "nghiêm ngặt", positive: true, sparkline: [0, 0, 0, 0, 0] },
+              ]
+            : [
+                { id: "m1", label: "Registry Items", value: 102, delta: "+49 new", positive: true, sparkline: [24, 38, 53, 79, 102] },
+                { id: "m2", label: "Art Mediums", value: 10, suffix: " modes", delta: "5×2", positive: true, sparkline: [2, 4, 6, 8, 10] },
+                { id: "m3", label: "Organic Icons", value: 65, delta: "+20", positive: true, sparkline: [20, 32, 45, 55, 65] },
+                { id: "m4", label: "Pixel Art", value: 0, suffix: "%", delta: "strict", positive: true, sparkline: [0, 0, 0, 0, 0] },
+              ]
+        }
       />
     ),
   },
@@ -146,29 +156,37 @@ export const BLOCKS_SHOWCASE_ITEMS: ShowcaseItemDef[] = [
     descriptionVi: "Bảng sắp xếp, tìm kiếm, chọn dòng và phân trang kẻ nét tay.",
     span: "full",
     code: `<DataTable title="Pigment Archive" data={rows} columns={columns} pageSize={4} />`,
-    render: () => (
-      <DataTable
-        title="Atelier Edition Ledger"
-        pageSize={4}
-        data={[
-          { id: "1", title: "Hồ Sen Mùa Thu", medium: "Đông Hồ", gsm: 300, status: "Sealed" },
-          { id: "2", title: "Trúc Mưa Mực Tàu", medium: "Fountain Ink", gsm: 260, status: "Inking" },
-          { id: "3", title: "Sương Sớm Phố Cổ", medium: "Watercolor", gsm: 320, status: "Sealed" },
-          { id: "4", title: "Mặt Cắt Kiến Trúc", medium: "Draft 2B", gsm: 180, status: "Review" },
-          { id: "5", title: "Đêm Sao Bảng Phấn", medium: "Chalk", gsm: 240, status: "Sealed" },
-        ]}
-        columns={[
-          { key: "title", header: "Artwork", sortable: true },
-          { key: "medium", header: "Medium", sortable: true },
-          { key: "gsm", header: "Paper (gsm)", sortable: true },
-          {
-            key: "status",
-            header: "Status",
-            render: (r) => <Badge variant={r.status === "Sealed" ? "seal" : "wash"}>{r.status}</Badge>,
-          },
-        ]}
-      />
-    ),
+    render: (locale) => {
+      const vi = locale === "vi";
+      return (
+        <DataTable
+          locale={locale}
+          title={vi ? "Sổ Lưu Trữ Ấn Bản Xưởng" : "Atelier Edition Ledger"}
+          pageSize={4}
+          data={[
+            { id: "1", title: "Hồ Sen Mùa Thu", medium: "Đông Hồ", gsm: 300, status: vi ? "Đã đóng ấn" : "Sealed" },
+            { id: "2", title: "Trúc Mưa Mực Tàu", medium: vi ? "Mực Sắt" : "Fountain Ink", gsm: 260, status: vi ? "Đang đi nét" : "Inking" },
+            { id: "3", title: "Sương Sớm Phố Cổ", medium: vi ? "Màu Nước" : "Watercolor", gsm: 320, status: vi ? "Đã đóng ấn" : "Sealed" },
+            { id: "4", title: "Mặt Cắt Kiến Trúc", medium: vi ? "Chì 2B" : "Draft 2B", gsm: 180, status: vi ? "Duyệt bản" : "Review" },
+            { id: "5", title: "Đêm Sao Bảng Phấn", medium: vi ? "Phấn Màu" : "Chalk", gsm: 240, status: vi ? "Đã đóng ấn" : "Sealed" },
+          ]}
+          columns={[
+            { key: "title", header: vi ? "Tác Phẩm" : "Artwork", sortable: true },
+            { key: "medium", header: vi ? "Chất Liệu" : "Medium", sortable: true },
+            { key: "gsm", header: vi ? "Định Lượng (gsm)" : "Paper (gsm)", sortable: true },
+            {
+              key: "status",
+              header: vi ? "Trạng Thái" : "Status",
+              render: (r) => (
+                <Badge variant={r.status === "Sealed" || r.status === "Đã đóng ấn" ? "seal" : "wash"}>
+                  {r.status}
+                </Badge>
+              ),
+            },
+          ]}
+        />
+      );
+    },
   },
   {
     slug: "kanban-board",
@@ -180,8 +198,8 @@ export const BLOCKS_SHOWCASE_ITEMS: ShowcaseItemDef[] = [
     description: "Interactive sticky-note & sketchbook column board with live card shifting and creation.",
     descriptionVi: "Bảng cột ghi chú dính chuyển cột thật và thêm thẻ trực tiếp.",
     span: "full",
-    code: `<KanbanBoard />`,
-    render: () => <KanbanBoard />,
+    code: `<KanbanBoard locale="vi" />`,
+    render: (locale) => <KanbanBoard locale={locale} />,
   },
   {
     slug: "uptime-heatmap",
@@ -192,8 +210,9 @@ export const BLOCKS_SHOWCASE_ITEMS: ShowcaseItemDef[] = [
     titleVi: "UptimeHeatmap (Lưới Chấm Màu Nước 90 Ngày)",
     description: "90-day watercolor & sumi-e pigment-density grid with interactive daily inspection.",
     descriptionVi: "Lưới 90 ngày chấm màu nước theo độ đậm sắc tố kèm chú thích khi rê chuột.",
-    code: `<UptimeHeatmap title="90-Day Studio Activity" />`,
-    render: () => <UptimeHeatmap />,
+    span: "full",
+    code: `<UptimeHeatmap locale="vi" />`,
+    render: (locale) => <UptimeHeatmap locale={locale} />,
   },
   {
     slug: "leaderboard",
@@ -204,8 +223,13 @@ export const BLOCKS_SHOWCASE_ITEMS: ShowcaseItemDef[] = [
     titleVi: "Leaderboard (Bảng Xếp Hạng Triện)",
     description: "Studio ranking board with vermilion top emblems, hachure score bars, and period toggle.",
     descriptionVi: "Bảng xếp hạng có huy hiệu màu son, thanh điểm gạch chéo và chuyển Tuần/Tổng.",
-    code: `<Leaderboard />`,
-    render: () => <Leaderboard />,
+    code: `<Leaderboard locale="vi" />`,
+    render: (locale) => (
+      <Leaderboard
+        locale={locale}
+        title={locale === "vi" ? "Bảng Xếp Hạng Nghệ Nhân Xưởng" : "Atelier Craft Leaderboard"}
+      />
+    ),
   },
 
   // === AI & DEVELOPER (6) ===
@@ -218,8 +242,8 @@ export const BLOCKS_SHOWCASE_ITEMS: ShowcaseItemDef[] = [
     titleVi: "AiAgentCard (Thẻ Trợ Lý AI Muse)",
     description: "Creative AI agent status card cycling through thinking, tool-calling, sketching, and ready.",
     descriptionVi: "Thẻ trợ lý sáng tạo hiển thị trạng thái suy nghĩ, gọi công cụ và vẽ nét.",
-    code: `<AiAgentCard name="Inkwell Muse" initialState="sketching" />`,
-    render: () => <AiAgentCard />,
+    code: `<AiAgentCard name="Inkwell Muse" initialState="sketching" locale="vi" />`,
+    render: (locale) => <AiAgentCard locale={locale} />,
   },
   {
     slug: "execution-trace",
@@ -816,5 +840,18 @@ export const BLOCKS_SHOWCASE_ITEMS: ShowcaseItemDef[] = [
     span: "full",
     code: `<TemplateBrainstormWorkspace locale="vi" />`,
     render: (locale) => <TemplateBrainstormWorkspace locale={locale} />,
+  },
+  {
+    slug: "template-sumi-dev",
+    kind: "block",
+    category: "App Templates",
+    categoryVi: "Mẫu Ứng Dụng",
+    title: "TemplateSumiDevStudio",
+    titleVi: "TemplateSumiDevStudio (Xưởng Mã Thủy Mặc Sumi)",
+    description: "Minimalist Sumi-e ink-wash IDE & code review studio with file tree, inline diff, AI margin note, and live verify strip.",
+    descriptionVi: "Mẫu công cụ lập trình / IDE thủy mặc lấy cảm hứng từ Sumi với cây thư mục, diff mực và bút phê AI.",
+    span: "full",
+    code: `<TemplateSumiDevStudio locale="vi" />`,
+    render: (locale) => <TemplateSumiDevStudio locale={locale} />,
   },
 ];

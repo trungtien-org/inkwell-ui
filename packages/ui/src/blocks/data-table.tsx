@@ -24,6 +24,13 @@ export interface DataTableColumn<T> {
   render?: (row: T) => React.ReactNode;
 }
 
+export interface DataTableLabels {
+  selected?: string;
+  rows?: string;
+  empty?: string;
+  page?: string;
+}
+
 export interface DataTableProps<T extends { id: string }> {
   title?: string;
   data: T[];
@@ -31,6 +38,8 @@ export interface DataTableProps<T extends { id: string }> {
   pageSize?: number;
   searchPlaceholder?: string;
   selectable?: boolean;
+  locale?: "en" | "vi";
+  labels?: DataTableLabels;
   className?: string;
 }
 
@@ -39,10 +48,18 @@ export function DataTable<T extends { id: string }>({
   data,
   columns,
   pageSize = 4,
-  searchPlaceholder = "Filter entries...",
+  searchPlaceholder,
   selectable = true,
+  locale = "en",
+  labels,
   className,
 }: DataTableProps<T>) {
+  const vi = locale === "vi";
+  const resolvedPlaceholder = searchPlaceholder ?? (vi ? "Lọc bản ghi..." : "Filter entries...");
+  const selectedLabel = labels?.selected ?? (vi ? "đã chọn" : "selected");
+  const rowsLabel = labels?.rows ?? (vi ? "dòng" : "rows");
+  const emptyLabel = labels?.empty ?? (vi ? "Không có bản ghi phù hợp trong sổ." : "No matching records in sketchbook ledger.");
+  const pageLabel = labels?.page ?? (vi ? "Trang" : "Page");
   const [query, setQuery] = React.useState("");
   const [sortKey, setSortKey] = React.useState<(keyof T & string) | null>(null);
   const [sortDir, setSortDir] = React.useState<"asc" | "desc">("asc");
@@ -100,9 +117,9 @@ export function DataTable<T extends { id: string }>({
         <div className="flex items-center gap-2">
           {title ? <h4 className="ink-font-display text-lg font-bold">{title}</h4> : null}
           {selected.size > 0 ? (
-            <Badge variant="seal">{selected.size} selected</Badge>
+            <Badge variant="seal">{selected.size} {selectedLabel}</Badge>
           ) : (
-            <Badge variant="wash">{filtered.length} rows</Badge>
+            <Badge variant="wash">{filtered.length} {rowsLabel}</Badge>
           )}
         </div>
         <SearchInput
@@ -115,7 +132,7 @@ export function DataTable<T extends { id: string }>({
             setQuery("");
             setPage(1);
           }}
-          placeholder={searchPlaceholder}
+          placeholder={resolvedPlaceholder}
           className="h-9 w-full sm:w-60"
         />
       </div>
@@ -149,7 +166,7 @@ export function DataTable<T extends { id: string }>({
                 colSpan={columns.length + (selectable ? 1 : 0)}
                 className="py-8 text-center text-xs text-[var(--ink-muted)]"
               >
-                No matching records in sketchbook ledger.
+                {emptyLabel}
               </TableCell>
             </TableRow>
           ) : (
@@ -181,7 +198,7 @@ export function DataTable<T extends { id: string }>({
       {totalPages > 1 ? (
         <div className="flex items-center justify-between text-xs text-[var(--ink-muted)]">
           <span className="ink-font-mono">
-            Page {safePage} / {totalPages}
+            {pageLabel} {safePage} / {totalPages}
           </span>
           <Pagination page={safePage} totalPages={totalPages} onPageChange={setPage} />
         </div>

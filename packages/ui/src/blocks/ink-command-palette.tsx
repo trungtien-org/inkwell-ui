@@ -32,6 +32,13 @@ export function InkCommandPalette({
   title = "Sketchbook Index",
 }: InkCommandPaletteProps) {
   const [query, setQuery] = React.useState("");
+  const inputRef = React.useRef<HTMLInputElement>(null);
+
+  React.useEffect(() => {
+    if (!open) return;
+    const id = window.requestAnimationFrame(() => inputRef.current?.focus());
+    return () => window.cancelAnimationFrame(id);
+  }, [open]);
 
   const filtered = React.useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -55,7 +62,7 @@ export function InkCommandPalette({
             className="pointer-events-none absolute top-3 left-3 text-[var(--ink-muted)]"
           />
           <Input
-            autoFocus
+            ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={placeholder}

@@ -92,11 +92,11 @@ export function PalettePicker({
                 {active ? (
                   <CheckIcon
                     size={15}
-                    className={swatch.hex.toUpperCase() === "#F6EED9" ? "text-[#1E1A16]" : "text-white"}
+                    className={swatch.hex.toUpperCase() === "#F6EED9" ? "text-[var(--ink-border-strong)]" : "text-[var(--ink-accent-fg)]"}
                   />
                 ) : null}
               </span>
-              <span className="w-full truncate text-center text-[10px] font-medium text-[var(--ink-fg)]">
+              <span className="w-full truncate text-center text-[11px] font-medium text-[var(--ink-fg)]">
                 {swatch.name}
               </span>
             </button>

@@ -133,7 +133,7 @@ export function PromptLibrary({
                   <StarIcon size={14} />
                 </button>
               </div>
-              <Badge variant="wash" className="py-0 text-[10px]">
+              <Badge variant="wash" className="py-0 text-[11px]">
                 {item.category}
               </Badge>
               <p className="text-xs leading-relaxed text-[var(--ink-muted)]">{item.prompt}</p>

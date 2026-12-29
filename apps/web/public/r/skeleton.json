@@ -9,13 +9,14 @@
     "tailwind-merge"
   ],
   "registryDependencies": [
-    "inkwell-provider"
+    "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
   ],
   "files": [
     {
-      "path": "inkwell-ui/components/skeleton.tsx",
+      "path": "inkwell/skeleton.tsx",
       "type": "registry:ui",
-      "content": "/**\n * @registry name=\"skeleton\" type=\"ui\" title=\"Skeleton\" description=\"Soft hatched sketchbook loading placeholder.\" dependencies=\"clsx, tailwind-merge\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport function Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {\n  return (\n    <div\n      aria-hidden=\"true\"\n      className={cn(\n        \"ink-hatch animate-pulse border border-dashed border-[var(--ink-border-subtle)] bg-[var(--ink-surface-alt)] [border-radius:var(--ink-radius-sm)]\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
+      "target": "src/components/ui/inkwell/skeleton.tsx",
+      "content": "/**\n * @registry name=\"skeleton\" type=\"ui\" title=\"Skeleton\" description=\"Soft hatched sketchbook loading placeholder.\" dependencies=\"clsx, tailwind-merge\"\n */\nimport * as React from \"react\";\nimport { cn } from \"@/lib/inkwell/cn\";\n\nexport function Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {\n  return (\n    <div\n      aria-hidden=\"true\"\n      className={cn(\n        \"ink-hatch animate-pulse border border-dashed border-[var(--ink-border-subtle)] bg-[var(--ink-surface-alt)] [border-radius:var(--ink-radius-sm)]\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
     }
   ]
 }

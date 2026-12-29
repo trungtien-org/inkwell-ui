@@ -16,9 +16,9 @@ export function DropdownMenuContent({
 }: React.ComponentPropsWithoutRef<typeof BaseMenu.Popup> & { sideOffset?: number }) {
   return (
     <BaseMenu.Portal>
-      <BaseMenu.Positioner sideOffset={sideOffset} className="z-50 outline-none">
+      <BaseMenu.Positioner sideOffset={sideOffset} className="z-50 focus-visible:outline-2 focus-visible:outline-dashed focus-visible:outline-[var(--ink-ring)]">
         <BaseMenu.Popup
-          className={cn("ink-frame min-w-[180px] p-1.5 text-sm outline-none", className)}
+          className={cn("ink-frame min-w-[180px] p-1.5 text-sm focus-visible:outline-2 focus-visible:outline-dashed focus-visible:outline-[var(--ink-ring)]", className)}
           {...props}
         >
           {children}
@@ -35,7 +35,7 @@ export function DropdownMenuItem({
   return (
     <BaseMenu.Item
       className={cn(
-        "flex cursor-pointer select-none items-center gap-2 px-3 py-2 text-sm [border-radius:var(--ink-radius-sm)] outline-none",
+        "flex cursor-pointer select-none items-center gap-2 px-3 py-2 text-sm [border-radius:var(--ink-radius-sm)] focus-visible:outline-2 focus-visible:outline-dashed focus-visible:outline-[var(--ink-ring)]",
         "data-[highlighted]:bg-[var(--ink-wash-a)] data-[disabled]:opacity-45",
         className,
       )}

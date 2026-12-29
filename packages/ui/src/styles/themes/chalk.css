@@ -1,90 +1,94 @@
 /* ==========================================================================
- * Theme 5: Atelier Chalkboard (`chalk`)
- * Unmistakable classroom & cafe chalkboard in BOTH Light (classic weathered
- * sage-slate board) and Dark (deep midnight moss blackboard), with felt-eraser
- * chalk dust smudges, powdery 2px dashed chalk borders & vivid pastel chalk!
+ * Theme 5: Atelier Chalk (`chalk`)
+ * Two unmistakably distinct worlds:
+ * - Light: Warm sunlit limestone plaster & chalk-studio wall with charcoal
+ *   chalk outlines, mineral teal & terracotta chalk sticks (WCAG AA >= 4.5:1)
+ * - Dark: Classic moss-green classroom blackboard with felt-eraser chalk dust,
+ *   powdery 2px dashed chalk borders & vivid pastel butter/coral/sky chalk!
  * ========================================================================== */
 
 [data-inkwell-theme="chalk"],
 [data-inkwell-theme="chalk"][data-inkwell-mode="light"] {
-  /* Classic weathered classroom moss-slate board — NEVER a plain white box! */
-  --ink-bg: #263d34;
-  --ink-surface: #2f493f;
-  --ink-surface-alt: #21362e;
-  --ink-paper-tint: rgba(247, 245, 234, 0.09);
+  /* Warm limestone plaster & dusty chalk studio (genuinely LIGHT, distinct from Dark!) */
+  --ink-bg: #f3efe6;
+  --ink-surface: #faf7f0;
+  --ink-surface-alt: #e8e2d4;
+  --ink-paper-tint: rgba(31, 47, 41, 0.07);
 
-  --ink-fg: #f7f5ea;
-  --ink-muted: #c8dcd2;
-  --ink-border: rgba(247, 245, 234, 0.78);
-  --ink-border-subtle: rgba(247, 245, 234, 0.34);
-  --ink-ring: #ffe07d;
+  --ink-fg: #1d2824;
+  --ink-muted: #4b5a54;
+  --ink-border: rgba(29, 40, 36, 0.78);
+  --ink-border-strong: #1d2824;
+  --ink-border-subtle: rgba(29, 40, 36, 0.34);
+  --ink-ring: #1c5c58;
 
-  /* Vivid pastel chalk sticks: butter yellow, peach-pink, sky-blue, mint */
-  --ink-accent: #ffe07d;
-  --ink-accent-fg: #1b2c25;
-  --ink-secondary: #ffa8a8;
-  --ink-secondary-fg: #261618;
-  --ink-wash-a: rgba(255, 224, 125, 0.2);
-  --ink-wash-b: rgba(255, 168, 168, 0.2);
-  --ink-wash-c: rgba(140, 224, 255, 0.18);
-  --ink-seal: #ffa8a8;
-  --ink-seal-fg: #261618;
+  /* Mineral chalk sticks on warm plaster: deep slate-teal & chalk terracotta */
+  --ink-accent: #1c5c58;
+  --ink-accent-fg: #faf7f0;
+  --ink-secondary: #b84a39;
+  --ink-secondary-fg: #fff8f5;
+  --ink-wash-a: rgba(28, 92, 88, 0.14);
+  --ink-wash-b: rgba(184, 74, 57, 0.14);
+  --ink-wash-c: rgba(196, 146, 42, 0.18);
+  --ink-seal: #b84a39;
+  --ink-seal-fg: #fff8f5;
 
-  --ink-danger: #ff9494;
-  --ink-danger-fg: #261214;
-  --ink-success: #9ce6b8;
-  --ink-success-fg: #13281d;
-  --ink-warning: #ffe07d;
-  --ink-warning-fg: #261e0c;
-  --ink-info: #8ce0ff;
-  --ink-info-fg: #112630;
+  --ink-danger: #b42318;
+  --ink-danger-fg: #fff7f7;
+  --ink-success: #1f6b47;
+  --ink-success-fg: #f4fbf6;
+  --ink-warning: #9a5b08;
+  --ink-warning-fg: #fffaf0;
+  --ink-info: #1d5b82;
+  --ink-info-fg: #f3f9ff;
 
   --ink-radius-sm: 14px 6px 12px 7px / 7px 12px 6px 14px;
   --ink-radius-md: 20px 9px 18px 10px / 10px 18px 9px 20px;
   --ink-radius-lg: 28px 12px 24px 14px / 14px 24px 12px 28px;
   --ink-radius-pill: 255px 18px 225px 18px / 18px 225px 18px 255px;
 
-  --ink-stroke-width: 2.2px;
+  --ink-stroke-width: 2px;
   --ink-frame-border-style: dashed;
-  --ink-frame-outline: none;
+  --ink-frame-outline: 0px solid transparent;
   --ink-frame-outline-offset: 0px;
+  --ink-shadow-offset: 4px;
   --ink-shadow-offset-x: 0px;
-  --ink-shadow-offset-y: 5px;
-  --ink-shadow-color: rgba(10, 20, 16, 0.42);
-  --ink-hatch-color: rgba(247, 245, 234, 0.2);
+  --ink-shadow-offset-y: 4px;
+  --ink-shadow-color: rgba(29, 40, 36, 0.18);
+  --ink-hatch-color: rgba(29, 40, 36, 0.22);
   --ink-font-display: "Shantell Sans", "Patrick Hand", "Be Vietnam Pro", cursive, sans-serif;
 
-  /* Felt-eraser chalk dust smudges across weathered moss slate */
+  /* Sunlit limestone plaster texture with powdery chalk dust smudges */
   --ink-paper-size: auto;
   --ink-paper-pattern:
-    radial-gradient(ellipse 46% 36% at 18% 20%, rgba(247, 245, 234, 0.11) 0%, transparent 66%),
-    radial-gradient(ellipse 52% 40% at 78% 68%, rgba(247, 245, 234, 0.085) 0%, transparent 68%),
-    radial-gradient(ellipse 42% 30% at 54% 12%, rgba(255, 224, 125, 0.065) 0%, transparent 68%),
+    radial-gradient(ellipse 46% 36% at 18% 20%, rgba(28, 92, 88, 0.08) 0%, transparent 66%),
+    radial-gradient(ellipse 52% 40% at 80% 70%, rgba(184, 74, 57, 0.07) 0%, transparent 68%),
+    radial-gradient(ellipse 42% 30% at 54% 12%, rgba(255, 255, 255, 0.55) 0%, transparent 68%),
     repeating-linear-gradient(
       -24deg,
-      rgba(247, 245, 234, 0.024) 0px,
-      rgba(247, 245, 234, 0.024) 3px,
+      rgba(29, 40, 36, 0.025) 0px,
+      rgba(29, 40, 36, 0.025) 3px,
       transparent 3px,
-      transparent 15px
+      transparent 16px
     );
 
   --ink-surface-size: auto;
   --ink-surface-pattern:
-    radial-gradient(ellipse 66% 52% at 22% 18%, rgba(247, 245, 234, 0.09) 0%, transparent 68%),
-    radial-gradient(ellipse 60% 48% at 82% 84%, rgba(140, 224, 255, 0.06) 0%, transparent 68%);
+    radial-gradient(ellipse 66% 52% at 22% 18%, rgba(28, 92, 88, 0.06) 0%, transparent 68%),
+    radial-gradient(ellipse 60% 48% at 82% 84%, rgba(184, 74, 57, 0.05) 0%, transparent 68%);
 
-  /* Isolated Dashed Chalk Frame + Powdery Halo Glow */
-  --ink-frame-border: 2.2px dashed var(--ink-border);
+  /* Isolated Dashed Charcoal-Chalk Frame on Warm Plaster */
+  --ink-frame-border: 2px dashed var(--ink-border);
   --ink-frame-shadow:
-    0 0 0 3px rgba(247, 245, 234, 0.07),
-    0 8px 22px -6px var(--ink-shadow-color),
-    inset 0 0 22px rgba(247, 245, 234, 0.07);
+    0 0 0 3px rgba(29, 40, 36, 0.05),
+    0 8px 20px -6px var(--ink-shadow-color),
+    inset 0 0 18px rgba(29, 40, 36, 0.04);
   --ink-frame-hover-transform: translateY(-2px) rotate(-0.35deg);
   --ink-frame-hover-border: var(--ink-accent);
   --ink-frame-hover-shadow:
-    0 0 0 4px rgba(255, 224, 125, 0.15),
-    0 12px 26px -6px var(--ink-shadow-color),
-    inset 0 0 24px rgba(255, 224, 125, 0.09);
+    0 0 0 4px rgba(28, 92, 88, 0.12),
+    0 12px 24px -6px var(--ink-shadow-color),
+    inset 0 0 20px rgba(28, 92, 88, 0.06);
 
   --ink-frame-before-content: none;
   --ink-frame-before-bg: none;
@@ -95,39 +99,40 @@
   --ink-frame-after-border-left: none;
   --ink-frame-after-border-right: none;
 
-  --ink-surface-shadow: inset 0 0 14px rgba(247, 245, 234, 0.06);
+  --ink-surface-shadow: inset 0 0 12px rgba(29, 40, 36, 0.04);
   --ink-btn-font: var(--ink-font-display);
   --ink-btn-weight: 600;
   --ink-btn-tracking: 0em;
   --ink-btn-radius: var(--ink-radius-sm);
   --ink-btn-shadow:
-    0 0 0 2px rgba(247, 245, 234, 0.08),
-    0 4px 12px rgba(8, 16, 12, 0.3);
-  --ink-btn-hover-transform: translateY(-1.5px);
+    0 0 0 2px rgba(29, 40, 36, 0.06),
+    0 4px 10px rgba(29, 40, 36, 0.14);
+  --ink-btn-hover-transform: translateY(-2px);
   --ink-btn-hover-shadow:
-    0 0 0 3px rgba(255, 224, 125, 0.18),
-    0 6px 16px rgba(8, 16, 12, 0.38);
+    0 0 0 3px rgba(28, 92, 88, 0.16),
+    0 6px 14px rgba(29, 40, 36, 0.2);
   --ink-badge-font: var(--ink-font-hand);
   --ink-badge-radius: var(--ink-radius-pill);
   --ink-badge-shadow: none;
   --ink-input-bg-image: none;
   --ink-input-bg-size: auto;
-  --ink-input-shadow: inset 0 0 12px rgba(0, 0, 0, 0.2);
-  --ink-display-shadow: 0 0 7px rgba(247, 245, 234, 0.22);
+  --ink-input-shadow: inset 0 0 10px rgba(29, 40, 36, 0.08);
+  --ink-display-shadow: none;
 
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 [data-inkwell-theme="chalk"][data-inkwell-mode="dark"] {
-  /* Deep midnight moss-green blackboard */
+  /* Deep classic moss-green classroom blackboard */
   --ink-bg: #162921;
   --ink-surface: #1d352b;
   --ink-surface-alt: #14251e;
   --ink-paper-tint: rgba(247, 245, 234, 0.08);
 
   --ink-fg: #fbf9f0;
-  --ink-muted: #bed4c8;
+  --ink-muted: #c3d9cd;
   --ink-border: rgba(251, 249, 240, 0.82);
+  --ink-border-strong: #fbf9f0;
   --ink-border-subtle: rgba(251, 249, 240, 0.34);
   --ink-ring: #ffe07d;
 
@@ -153,6 +158,24 @@
   --ink-shadow-color: rgba(6, 14, 10, 0.55);
   --ink-hatch-color: rgba(251, 249, 240, 0.2);
 
+  --ink-frame-shadow:
+    0 0 0 3px rgba(247, 245, 234, 0.07),
+    0 8px 22px -6px var(--ink-shadow-color),
+    inset 0 0 22px rgba(247, 245, 234, 0.07);
+  --ink-frame-hover-shadow:
+    0 0 0 4px rgba(255, 224, 125, 0.16),
+    0 12px 26px -6px var(--ink-shadow-color),
+    inset 0 0 24px rgba(255, 224, 125, 0.09);
+  --ink-surface-shadow: inset 0 0 14px rgba(247, 245, 234, 0.06);
+  --ink-btn-shadow:
+    0 0 0 2px rgba(247, 245, 234, 0.08),
+    0 4px 12px rgba(8, 16, 12, 0.3);
+  --ink-btn-hover-shadow:
+    0 0 0 3px rgba(255, 224, 125, 0.18),
+    0 6px 16px rgba(8, 16, 12, 0.38);
+  --ink-input-shadow: inset 0 0 12px rgba(0, 0, 0, 0.2);
+  --ink-display-shadow: 0 0 7px rgba(247, 245, 234, 0.22);
+
   --ink-paper-pattern:
     radial-gradient(ellipse 48% 36% at 22% 24%, rgba(251, 249, 240, 0.09) 0%, transparent 68%),
     radial-gradient(ellipse 46% 36% at 80% 72%, rgba(251, 249, 240, 0.07) 0%, transparent 68%),
@@ -168,4 +191,6 @@
   --ink-surface-pattern:
     radial-gradient(ellipse 68% 52% at 20% 20%, rgba(251, 249, 240, 0.085) 0%, transparent 68%),
     radial-gradient(ellipse 60% 48% at 84% 82%, rgba(140, 224, 255, 0.055) 0%, transparent 68%);
+
+  color-scheme: dark;
 }

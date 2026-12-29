@@ -101,11 +101,24 @@ export function InkwellProvider({
     React.useState<InkwellRoughness>(defaultRoughness);
   const [internalAnimated, setInternalAnimated] = React.useState<boolean>(defaultAnimatedStrokes);
   const [internalSound, setInternalSound] = React.useState<boolean>(defaultSound);
+  const [prefersReducedMotion, setPrefersReducedMotion] = React.useState<boolean>(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  });
+
+  React.useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
+    setPrefersReducedMotion(mq.matches);
+    mq.addEventListener?.("change", onChange);
+    return () => mq.removeEventListener?.("change", onChange);
+  }, []);
 
   const theme = controlledTheme ?? internalTheme;
   const mode = controlledMode ?? internalMode;
   const roughness = controlledRoughness ?? internalRoughness;
-  const animatedStrokes = controlledAnimated ?? internalAnimated;
+  const animatedStrokes = (controlledAnimated ?? internalAnimated) && !prefersReducedMotion;
   const sound = controlledSound ?? internalSound;
 
   const setTheme = React.useCallback(

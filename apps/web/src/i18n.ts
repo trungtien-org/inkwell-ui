@@ -1,28 +1,41 @@
 export type Locale = "en" | "vi";
 
-export type NavTab = "overview" | "components" | "blocks" | "studios" | "templates" | "docs";
+export type NavRouteKey =
+  | "home"
+  | "components"
+  | "blocks"
+  | "studios"
+  | "templates"
+  | "icons"
+  | "skills"
+  | "docs"
+  | "releases";
 
 export const COPY = {
   en: {
-    brandSubtitle: "Hand-Drawn Craft UI",
+    brandSubtitle: "Hand-Drawn Craft UI · v2.2",
+    skipToContent: "Skip to main content",
     nav: {
-      overview: "Overview",
+      home: "Overview",
       components: "Components",
       blocks: "Blocks",
       studios: "Studios",
       templates: "Templates",
-      docs: "Docs & AI",
+      icons: "Icons",
+      skills: "Skills",
+      docs: "Docs",
+      releases: "Releases",
     },
-    heroBadge: "React 19 · Tailwind v4 · Zero Pixel Art",
+    heroBadge: "v2.2.0 · React 19 · Tailwind v4 · Zero Pixel Art",
     heroTitlePrefix: "Interfaces sketched with",
     heroTitleUnderline: "living ink & pigment",
     heroSubtitle:
-      "One unified accessible React 19 component API that transforms across 5 organic art mediums — Fountain Ink, Architect Draft, Cold-Press Watercolor, Vietnamese Đông Hồ Woodblock, and Atelier Chalkboard — in Light & Dark modes.",
-    ctaComponents: "Explore 101 Live Items",
+      "One unified accessible React 19 component API that transforms across 5 organic art mediums — Fountain Ink, Architect Draft, Cold-Press Watercolor, Vietnamese Đông Hồ Woodblock, and Atelier Chalk (Limestone Light & Moss Dark) — installable immediately via shadcn registry.",
+    ctaComponents: "Explore 102 Registry Items",
     ctaStudios: "Open Art Studios",
     mediumsTitle: "Five Tactile Art Mediums, One Unified API",
     mediumsDesc:
-      "Every tile below runs in an isolated <InkwellProvider target=\"self\"> stage. Click any medium to transform the entire site.",
+      "Every tile below runs in an isolated <InkwellProvider target=\"self\"> stage. Toggle Light/Dark above to compare all 10 worlds — including Limestone Chalk Light vs Moss Blackboard Dark.",
     craftTitle: "Built on Procedural Craft & Vietnamese Heritage",
     craftCards: [
       {
@@ -45,30 +58,34 @@ export const COPY = {
     vietTypeDemoTitle: "Vietnamese Diacritics & Editorial Proof",
     vietTypeQuote:
       "Nghệ thuật vẽ tay hữu cơ trên giấy điệp — Đậm nhạt nét mực tàu, phác thảo chì kiến trúc, màu nước loang dịu và mộc bản Đông Hồ.",
-    quickInstallTitle: "Dual Distribution & AI-Native Ready",
-    footerNote: "Crafted with organic SVG paths, mineral pigments & React 19. Strictly non-pixel.",
+    quickInstallTitle: "Install Immediately via shadcn Registry",
+    footerNote: "Crafted with organic SVG paths, mineral pigments & React 19. Strictly non-pixel · v2.2.0.",
     roughnessLabels: { subtle: "Subtle", hand: "Hand", expressive: "Expressive" },
   },
   vi: {
-    brandSubtitle: "Thư Viện UI Vẽ Tay",
+    brandSubtitle: "Thư Viện UI Vẽ Tay · v2.2",
+    skipToContent: "Chuyển tới nội dung chính",
     nav: {
-      overview: "Tổng Quan",
+      home: "Tổng Quan",
       components: "Component",
-      blocks: "Khối Minh Họa",
-      studios: "Xưởng Sáng Tạo",
-      templates: "Mẫu Ứng Dụng",
-      docs: "Tài Liệu & AI",
+      blocks: "Khối",
+      studios: "Xưởng Vẽ",
+      templates: "Mẫu",
+      icons: "Icon",
+      skills: "AI Skills",
+      docs: "Tài Liệu",
+      releases: "Phát Hành",
     },
-    heroBadge: "React 19 · Tailwind v4 · Không Pixel Art",
+    heroBadge: "v2.2.0 · React 19 · Tailwind v4 · Không Pixel Art",
     heroTitlePrefix: "Giao diện vẽ bằng",
     heroTitleUnderline: "mực sống & sắc màu thủ công",
     heroSubtitle:
-      "Một bộ API React 19 thống nhất chuyển hóa tức thì qua 5 chất liệu hội họa hữu cơ — Mực Sắt, Phác Thảo Kiến Trúc, Màu Nước Giấy Lạnh, Tranh Khắc Gỗ Đông Hồ và Bảng Phấn — ở cả chế độ Sáng & Tối.",
-    ctaComponents: "Khám phá 101 Mục Live",
-    ctaStudios: "Mở Xưởng Sáng Tạo",
+      "Một bộ API React 19 thống nhất chuyển hóa tức thì qua 5 chất liệu hội họa hữu cơ — Mực Sắt, Phác Thảo Kiến Trúc, Màu Nước Giấy Lạnh, Tranh Khắc Gỗ Đông Hồ và Phấn & Đá Vôi (Sáng & Tối tách biệt) — cài trực tiếp ngay qua shadcn registry.",
+    ctaComponents: "Khám Phá 102 Mục Registry",
+    ctaStudios: "Mở Xưởng Vẽ",
     mediumsTitle: "Năm Chất Liệu Hội Họa, Một Bộ API Thống Nhất",
     mediumsDesc:
-      "Mỗi ô bên dưới chạy độc lập với <InkwellProvider target=\"self\">. Bấm vào bất kỳ chất liệu nào để chuyển toàn trang.",
+      "Mỗi ô bên dưới chạy độc lập với <InkwellProvider target=\"self\">. Đổi Sáng/Tối ở thanh trên để đối chiếu cả 10 thế giới — đặc biệt Tường Vôi Phấn Than (Sáng) vs Bảng Xanh Rêu (Tối).",
     craftTitle: "Chắt Lọc Thủ Công Hội Họa & Bản Sắc Đông Hồ Việt Nam",
     craftCards: [
       {
@@ -91,8 +108,8 @@ export const COPY = {
     vietTypeDemoTitle: "Kiểm Chứng Hiển Thị Dấu Tiếng Việt",
     vietTypeQuote:
       "Nghệ thuật vẽ tay hữu cơ trên giấy điệp — Đậm nhạt nét mực tàu, phác thảo chì kiến trúc, màu nước loang dịu và mộc bản Đông Hồ.",
-    quickInstallTitle: "Phân Phối Kép & Hỗ Trợ AI Agent Toàn Diện",
-    footerNote: "Chế tác bằng đường vẽ SVG hữu cơ, sắc tố khoáng tự nhiên & React 19. Tuyệt đối không dùng pixel art.",
+    quickInstallTitle: "Cài Chạy Thật Ngay Qua shadcn Registry",
+    footerNote: "Chế tác bằng đường vẽ SVG hữu cơ, sắc tố khoáng tự nhiên & React 19. Tuyệt đối không dùng pixel art · v2.2.0.",
     roughnessLabels: { subtle: "Mảnh", hand: "Vẽ tay", expressive: "Phóng khoáng" },
   },
 } as const;

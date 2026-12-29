@@ -5,7 +5,13 @@ import { BLOCKS_SHOWCASE_ITEMS } from "../data/blocks-showcase";
 import { UI_SHOWCASE_ITEMS } from "../data/ui-showcase";
 import type { Locale } from "../i18n";
 
-export function ComponentsSection({ locale }: { locale: Locale }) {
+export function ComponentsSection({
+  locale,
+  onOpenDetail,
+}: {
+  locale: Locale;
+  onOpenDetail: (slug: string) => void;
+}) {
   const vi = locale === "vi";
   const [query, setQuery] = React.useState("");
   const [category, setCategory] = React.useState<string>("All");
@@ -44,11 +50,9 @@ export function ComponentsSection({ locale }: { locale: Locale }) {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="ink-font-display text-3xl font-bold">
-                {vi
-                  ? `${UI_SHOWCASE_ITEMS.length} Base UI Components (100% Live)`
-                  : `${UI_SHOWCASE_ITEMS.length} Base UI Components (100% Live)`}
-              </h2>
+              <h1 className="ink-font-display text-3xl font-bold">
+                {UI_SHOWCASE_ITEMS.length} Base UI Components (100% Live)
+              </h1>
               <Badge variant="seal">
                 {UI_SHOWCASE_ITEMS.length} / {UI_SHOWCASE_ITEMS.length} {vi ? "UI đang chạy" : "UI live"}
               </Badge>
@@ -58,8 +62,8 @@ export function ComponentsSection({ locale }: { locale: Locale }) {
             </div>
             <p className="text-sm text-[var(--ink-muted)]">
               {vi
-                ? "Có gì khoe hết: toàn bộ 54 mục registry:ui đều chạy tương tác trực tiếp kèm nút xem JSX & chép lệnh CLI."
-                : "100% live interactive showcase: every single registry:ui item runs live with instant JSX preview and CLI copy."}
+                ? "Bấm 'Chi tiết' trên bất kỳ thẻ nào để mở trang /docs/:slug với bảng Props TypeScript, chuyển 5 chất liệu trực tiếp và lệnh shadcn add."
+                : "Click 'Docs' on any card to open /docs/:slug with auto-extracted TypeScript Props, 5-medium switcher, and working shadcn add commands."}
             </p>
           </div>
 
@@ -78,6 +82,7 @@ export function ComponentsSection({ locale }: { locale: Locale }) {
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
+            aria-pressed={category === "All"}
             onClick={() => setCategory("All")}
             className={`cursor-pointer border px-3 py-1 text-xs font-medium [border-radius:var(--ink-radius-pill)] ${
               category === "All"
@@ -91,6 +96,7 @@ export function ComponentsSection({ locale }: { locale: Locale }) {
             <button
               key={key}
               type="button"
+              aria-pressed={category === key}
               onClick={() => setCategory(key)}
               className={`cursor-pointer border px-3 py-1 text-xs font-medium [border-radius:var(--ink-radius-pill)] ${
                 category === key
@@ -111,7 +117,12 @@ export function ComponentsSection({ locale }: { locale: Locale }) {
         ) : (
           <div className="grid grid-flow-dense grid-cols-1 gap-7 lg:grid-cols-2">
             {filtered.map((item) => (
-              <ShowcaseCard key={item.slug} item={item} locale={locale} />
+              <ShowcaseCard
+                key={item.slug}
+                item={item}
+                locale={locale}
+                onOpenDetail={onOpenDetail}
+              />
             ))}
           </div>
         )}

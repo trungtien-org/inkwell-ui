@@ -92,7 +92,7 @@ export function Carousel({
                 aria-current={i === index}
                 onClick={() => go(i)}
                 className={cn(
-                  "h-2.5 cursor-pointer rounded-full border border-[var(--ink-border)] transition-all",
+                  "h-2.5 cursor-pointer rounded-full border border-[var(--ink-border)] transition-[width,background-color,opacity]",
                   i === index
                     ? "w-7 bg-[var(--ink-accent)]"
                     : "w-2.5 bg-[var(--ink-surface-alt)] hover:bg-[var(--ink-muted)]",

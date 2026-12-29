@@ -86,7 +86,7 @@ export function NotificationCenter({
           </span>
           <h4 className="ink-font-display text-base font-bold">Notifications</h4>
           {unreadCount > 0 ? (
-            <Badge variant="seal" className="py-0 text-[10px]">
+            <Badge variant="seal" className="py-0 text-[11px]">
               {unreadCount} new
             </Badge>
           ) : null}
@@ -139,7 +139,7 @@ export function NotificationCenter({
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-semibold text-[var(--ink-fg)]">{item.title}</span>
-                  <span className="ink-font-mono text-[10px] text-[var(--ink-muted)]">
+                  <span className="ink-font-mono text-[11px] text-[var(--ink-muted)]">
                     {item.time}
                   </span>
                 </div>

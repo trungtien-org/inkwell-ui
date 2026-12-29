@@ -81,18 +81,21 @@ export function FileDropzone({
     onFilesChange?.(updated);
   };
 
+  const openPicker = () => inputRef.current?.click();
+  const handleDropzoneKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      inputRef.current?.click();
+    }
+  };
+
   return (
     <div className={cn("space-y-3", className)}>
       <div
         role="button"
         tabIndex={0}
-        onClick={() => inputRef.current?.click()}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            inputRef.current?.click();
-          }
-        }}
+        onKeyDown={handleDropzoneKeyDown}
+        onClick={openPicker}
         onDragOver={(e) => {
           e.preventDefault();
           setDragging(true);
@@ -104,7 +107,7 @@ export function FileDropzone({
           acceptFiles(e.dataTransfer.files);
         }}
         className={cn(
-          "relative flex cursor-pointer flex-col items-center justify-center gap-2 border-2 border-dashed p-6 text-center transition-all [border-radius:var(--ink-radius-md)]",
+          "relative flex cursor-pointer flex-col items-center justify-center gap-2 border-2 border-dashed p-6 text-center transition-[transform,border-color,background-color] [border-radius:var(--ink-radius-md)]",
           dragging
             ? "ink-wash border-[var(--ink-accent)] bg-[var(--ink-wash-a)] scale-[1.01]"
             : "border-[var(--ink-border-subtle)] bg-[var(--ink-surface)] hover:border-[var(--ink-border)] hover:bg-[var(--ink-surface-alt)]",
@@ -141,7 +144,7 @@ export function FileDropzone({
               <span className="flex min-w-0 items-center gap-2">
                 <PaperclipIcon size={14} className="shrink-0 text-[var(--ink-accent)]" />
                 <span className="truncate font-medium">{file.name}</span>
-                <Badge variant="wash" className="py-0 text-[10px]">
+                <Badge variant="wash" className="py-0 text-[11px]">
                   {formatBytes(file.size)}
                 </Badge>
               </span>

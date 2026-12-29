@@ -28,14 +28,11 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
-      - name: Test
-        run: npm test
-
-      - name: Build workspaces
+      - name: Build workspaces & bundle CLI assets
         run: npm run build
 
-      - name: Rebuild registry
-        run: npm run build:registry
+      - name: Run unit, CLI/MCP out-of-repo, registry integrity & showcase coverage tests
+        run: npm test
 
-      - name: Check generated registry is up to date
-        run: git diff --exit-code apps/web/public/
+      - name: Verify generated public assets are up to date
+        run: git diff --exit-code apps/web/public/ apps/web/src/data/props-manifest.json

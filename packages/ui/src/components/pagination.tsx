@@ -44,7 +44,7 @@ export function Pagination({ page, totalPages, onPageChange, className }: Pagina
             aria-current={active ? "page" : undefined}
             onClick={() => go(p)}
             className={cn(
-              "ink-font-hand inline-flex h-8 min-w-[32px] cursor-pointer items-center justify-center px-2 text-sm font-medium transition-all",
+              "ink-font-hand inline-flex h-8 min-w-[32px] cursor-pointer items-center justify-center px-2 text-sm font-medium transition-[color,background-color,border-color]",
               active
                 ? "border-[length:var(--ink-stroke-width)] border-[var(--ink-border)] bg-[var(--ink-accent)] text-[var(--ink-accent-fg)] [border-radius:52%_48%_46%_54%/48%_52%_48%_52%] shadow-[2px_2px_0_var(--ink-shadow-color)]"
                 : "text-[var(--ink-muted)] hover:bg-[var(--ink-paper-tint)] hover:text-[var(--ink-fg)] [border-radius:var(--ink-radius-sm)]",

@@ -15,6 +15,7 @@
   --ink-muted: #685a51;
   /* Soft watercolor pigment edge — never harsh black! */
   --ink-border: rgba(54, 134, 140, 0.42);
+  --ink-border-strong: #2a8589;
   --ink-border-subtle: rgba(54, 134, 140, 0.24);
   --ink-ring: #2a8589;
 
@@ -34,10 +35,11 @@
   --ink-radius-lg: 36px 22px 34px 24px / 24px 34px 22px 36px;
   --ink-radius-pill: 999px;
 
-  --ink-stroke-width: 1.5px;
+  --ink-stroke-width: 1px;
   --ink-frame-border-style: solid;
-  --ink-frame-outline: none;
+  --ink-frame-outline: 0px solid transparent;
   --ink-frame-outline-offset: 0px;
+  --ink-shadow-offset: 8px;
   --ink-shadow-offset-x: 0px;
   --ink-shadow-offset-y: 8px;
   --ink-shadow-color: rgba(46, 132, 140, 0.16);
@@ -58,8 +60,8 @@
     radial-gradient(ellipse 68% 58% at 95% 18%, rgba(235, 132, 118, 0.18) 0%, transparent 62%),
     radial-gradient(ellipse 76% 54% at 48% 104%, rgba(242, 194, 92, 0.22) 0%, transparent 64%);
 
-  /* Isolated Soft Pigment-Edge Frame (ZERO Hard Black Border, ZERO Pseudo-Element Marks) */
-  --ink-frame-border: 1.5px solid var(--ink-border);
+  /* Isolated Soft Pigment-Edge Frame */
+  --ink-frame-border: 1px solid var(--ink-border);
   --ink-frame-shadow:
     0 12px 28px -10px var(--ink-shadow-color),
     0 4px 14px -4px var(--ink-wash-b),
@@ -91,7 +93,7 @@
   --ink-btn-shadow:
     0 6px 16px -6px var(--ink-shadow-color),
     0 2px 8px -2px var(--ink-wash-a);
-  --ink-btn-hover-transform: translateY(-1.5px);
+  --ink-btn-hover-transform: translateY(-2px);
   --ink-btn-hover-shadow:
     0 10px 22px -6px rgba(42, 133, 137, 0.34),
     0 4px 12px -2px var(--ink-wash-b);
@@ -113,6 +115,7 @@
   --ink-fg: #f5efe4;
   --ink-muted: #b8c2d0;
   --ink-border: rgba(112, 198, 196, 0.36);
+  --ink-border-strong: #68ccc6;
   --ink-border-subtle: rgba(112, 198, 196, 0.22);
   --ink-ring: #68ccc6;
 
@@ -131,7 +134,7 @@
   --ink-frame-shadow:
     0 14px 30px -10px rgba(4, 10, 18, 0.65),
     0 4px 16px -4px rgba(94, 199, 193, 0.14),
-    inset 0 0 0 1.5px rgba(112, 198, 196, 0.18),
+    inset 0 0 0 2px rgba(112, 198, 196, 0.18),
     inset 0 0 24px rgba(94, 199, 193, 0.12);
   --ink-frame-hover-shadow:
     0 18px 36px -10px rgba(4, 10, 18, 0.72),

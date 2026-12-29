@@ -1,143 +1,120 @@
-# Inkwell UI
+# Inkwell UI (`v2.2.0`)
 
-**Hand-Drawn Ink, Architectural Draft, Cold-Press Watercolor, Vietnamese Đông Hồ Woodblock & Chalkboard UI Library for React 19 & Tailwind CSS v4.**
+**Hand-drawn ink, architectural draft, cold-press watercolor, East Asian & Vietnamese Đông Hồ woodblock, and atelier chalk UI library for React 19 & Tailwind CSS v4.**
 
-> Strictly **non-pixel**. Crafted with deterministic sketchy SVG paths, SVG pigment edge-bloom filters, procedural living canvases, zero-asset paper foley audio, and native Vietnamese diacritic typography.
-
-- **Live Bilingual (EN / VI) Showcase & Studios:** https://trungtien-org.github.io/inkwell-ui/
-- **shadcn Registry Index:** https://trungtien-org.github.io/inkwell-ui/r/registry.json
+- **Live Showcase & Docs:** https://trungtien-org.github.io/inkwell-ui/
+- **Registry Index JSON:** https://trungtien-org.github.io/inkwell-ui/r/registry.json
 - **LLMs Context Guide:** https://trungtien-org.github.io/inkwell-ui/llms.txt
-- **Research & Design Manifesto:** [`docs/research-and-manifesto.md`](docs/research-and-manifesto.md)
+- **Changelog:** [CHANGELOG.md](./CHANGELOG.md)
+
+Strictly **non-pixel**: zero pixel art, zero stepped corners, zero CRT scanlines. Built on deterministic Mulberry32 sketchy Bézier paths, SVG watercolor/woodblock filters, zero-asset Web Audio foley, and verified Vietnamese diacritic typography.
 
 ---
 
-## Visual Showcase
+## 5 Art Mediums × Light/Dark Modes
 
-### Fountain Ink (Light) & Đông Hồ Woodblock (Vietnamese · Light & Dark)
+| Medium | Light Mode | Dark Mode | Craft Signature |
+|---|---|---|---|
+| `ink` | Ivory Bristol Paper (`#FDFBF5`) | Carbon Ink Night (`#111114`) | Organic wobbly dip-pen contours & manga cross-hatch drop shadow |
+| `draft` | Vellum Technical Grid (`#EEF4FA`) | Cyanotype Blueprint (`#0E1A2B`) | 20px drafting grid, crisp 2px T-square corners & 4-corner `+` overshoots |
+| `watercolor` | Cold-Press Cotton (`#FAF5EC`) | Twilight Wash (`#141A24`) | Multi-layer translucent pigment blooms & soft edge wash |
+| `woodblock` | Đông Hồ Giấy Điệp (`#EFE0BD`) | Sơn Mài Lacquerware (`#16100C`) | Brushed scallop-shell parchment, carved double border & vermilion seal |
+| `chalk` | Sunlit Limestone Plaster (`#F3EFE6`) | Moss-Green Blackboard (`#162921`) | Charcoal & mineral-teal chalk on warm plaster (Light) vs white/pastel chalk dust (Dark) |
 
-![Inkwell UI — Fountain Ink Light](docs/screenshots/overview-ink-light.png)
-
-![Inkwell UI — Đông Hồ Woodblock Vietnamese Light](docs/screenshots/overview-woodblock-vi.png)
-
-![Inkwell UI — Đông Hồ Woodblock Vietnamese Dark](docs/screenshots/overview-woodblock-dark.png)
-
-### Watercolor Wash, Atelier Chalkboard, Illustrated Blocks & Interactive Studios
-
-![Inkwell UI — Watercolor Wash Light](docs/screenshots/overview-watercolor-light.png)
-
-![Inkwell UI — Atelier Chalkboard Dark](docs/screenshots/overview-chalk-dark.png)
-
-![Inkwell UI — Signature Illustrated Blocks](docs/screenshots/blocks-watercolor.png)
-
-![Inkwell UI — Interactive Studios (Sketch, Watercolor Canvas & Seal Crafter)](docs/screenshots/studios-woodblock.png)
-
-![Inkwell UI — Bilingual EdTech Lesson & Quiz Template](docs/screenshots/templates-edtech.png)
+![Inkwell UI Overview](./docs/screenshots/ink-light-en.png)
 
 ---
 
-## 5 Tactile Art Mediums × Light / Dark
+## Quick Start (Works Immediately via shadcn Registry)
 
-Switch the entire interface (or an isolated preview stage via `<InkwellProvider target="self">`) using `data-inkwell-theme` and `data-inkwell-mode`:
+Every registry item rewrites all internal imports to `@/lib/inkwell/*` and `@/components/ui/inkwell/*` (zero `../` relative imports) with full HTTPS URL `registryDependencies`:
 
-| Medium | `data-inkwell-theme` | Craft & Inspiration |
-|---|---|---|
-| **Fountain Ink** | `ink` | Iron-gall dip-pen double strokes, warm cotton paper, diagonal cross-hatching |
-| **Architect Draft** | `draft` | 2B graphite on drafting vellum / cyanotype blueprint with `+` corner overshoots |
-| **Watercolor Wash** | `watercolor` | Cold-press paper, translucent botanical washes & SVG `feTurbulence` pigment edge bloom |
-| **Đông Hồ Woodblock** | `woodblock` | Vietnamese *giấy điệp* parchment, bamboo-ash outlines, Thiên Thai vermilion, pagoda-tree ochre & indigo |
-| **Atelier Chalk** | `chalk` | Moss-green classroom slate (Dark) & warm limestone plaster (Light) with dusty pastel chalk |
-
----
-
-## Quick Start (Dual Distribution)
-
-### 1. Standalone npm package
 ```bash
-npm install inkwell-ui
+npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json
+npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/sketch-box.json
+npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/woodblock-seal.json
 ```
 
+Import the generated theme stylesheet in `src/index.css`:
+
+```css
+@import "tailwindcss";
+@import "./styles/inkwell.css";
+```
+
+Wrap your app in `<InkwellProvider>`:
+
 ```tsx
-import {
-  InkwellProvider,
-  SketchBox,
-  WatercolorWashCard,
-  WoodblockSeal,
-  Button,
-} from "inkwell-ui";
-import "inkwell-ui/styles.css";
+import { InkwellProvider } from "@/lib/inkwell/inkwell-provider";
+import { SketchBox } from "@/components/ui/inkwell/sketch-box";
+import { WoodblockSeal } from "@/components/ui/inkwell/woodblock-seal";
 
 export function App() {
   return (
-    <InkwellProvider defaultTheme="woodblock" defaultMode="light" defaultRoughness="hand">
-      <SketchBox seed="hero-card" fillStyle="hachure">
-        <WatercolorWashCard palette="dongho" title="Sổ Ký Họa">
-          <WoodblockSeal text={"ĐÔNG\nHỒ"} />
-          <Button variant="primary">Begin Sketching</Button>
-        </WatercolorWashCard>
+    <InkwellProvider defaultTheme="woodblock" defaultMode="light">
+      <SketchBox seed="welcome" fillStyle="hachure">
+        <WoodblockSeal text={"ĐÔNG\nHỒ"} />
       </SketchBox>
     </InkwellProvider>
   );
 }
 ```
 
-### 2. CLI & shadcn-Compatible Registry JSON
+### Package & CLI Distribution Note
+
+> `@trungtien-org/inkwell-ui` (`v2.2.0`) and `@trungtien-org/inkwell-ui-cli` (`v2.2.0`) are currently distributed via **GitHub / local tarball (`npm pack`)** and are **not yet published to `npmjs.org`**. For immediate external installation, use the live `npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/<slug>.json` commands above.
+
+When using `@trungtien-org/inkwell-ui` from a local tarball or workspace:
+- `@trungtien-org/inkwell-ui/theme.css` — tokens & 5 art mediums **without Tailwind preflight** (recommended when your app already loads Tailwind CSS v4).
+- `@trungtien-org/inkwell-ui/styles.css` — standalone bundle with Tailwind utilities.
+
+When using `@trungtien-org/inkwell-ui-cli` standalone (bundles all 102 registry JSON items, `llms.txt`, and 8 AI skills inside `dist/assets/` with remote GitHub Pages fallback):
+
 ```bash
-npx @inkwell-ui/cli init
-npx @inkwell-ui/cli add inkwell-provider sketch-box watercolor-wash-card woodblock-seal
-npx @inkwell-ui/cli skill install --all
+node packages/cli/dist/index.js init
+node packages/cli/dist/index.js list
+node packages/cli/dist/index.js add inkwell-provider sketch-box woodblock-seal
+node packages/cli/dist/index.js diff woodblock-seal
+node packages/cli/dist/index.js skill list
+node packages/cli/dist/index.js skill install --all
+node packages/cli/dist/index.js mcp
 ```
-
-Or directly via `shadcn`:
-```bash
-npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json
-npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/sketch-flowchart.json
-```
-
-### 3. Built-in stdio MCP Server for AI Agents
-```json
-{
-  "mcpServers": {
-    "inkwell-ui": {
-      "command": "npx",
-      "args": ["-y", "@inkwell-ui/cli", "mcp"]
-    }
-  }
-}
-```
-
-Exposed MCP tools: `list_components`, `search_components`, `get_component`, `list_themes_and_tokens`, `generate_sketch_spec`, `get_illustration_guide`, `list_skills`, `get_skill`.
 
 ---
 
-## What's Inside (101 Registry Items · 100% Live Interactive Showcase)
+## Fonts (Vietnamese & Bilingual Typography)
 
-- **Deterministic Sketch Engine (`packages/ui/src/lib/sketch-engine.ts`):** Mulberry32 seeded Bézier bowing, double-stroke overlaps, architectural corner overshoots, scanline hachure shading, wavy/brush underlines, and curved flowchart arrows — zero jitter on React re-renders.
-- **52 Accessible Base UI Components (`@base-ui/react` + organic primitives):** `Button`, `InkRippleButton`, `ActionButton`, `HoldButton`, `AnimatedNumber`, `Countdown`, `AnnouncementBar`, `Card`, `Badge`, `Input`, `Textarea`, `Label`, `FormField`, `PasswordInput`, `SearchInput`, `NumberInput`, `InputGroup`, `OtpInput`, `SecretField`, `TagInput`, `FileDropzone`, `Calendar`, `DatePicker`, `Carousel`, `Combobox`, `ContextMenu`, `Menubar`, `HoverCard`, `Drawer`, `Resizable`, `ScrollArea`, `Table`, `Layout & Marker Primitives`, `Checkbox`, `Switch`, `RadioGroup`, `Select`, `Slider`, `Tabs`, `Dialog`, `AlertDialog`, `Popover`, `Tooltip`, `DropdownMenu`, `Accordion`, `Collapsible`, `Progress`, `Avatar`, `Alert`, `Separator`, `Kbd`, `Skeleton`, `Spinner`, `Toast`, `ToggleGroup`, `Breadcrumb`, `Pagination`, `Sheet`, `CodeBlock`.
-- **65 Custom Hand-Drawn SVG Icons (`inkwell-ui/icons`):** Calligraphic round-cap icons including `FountainPenIcon`, `BrushIcon`, `SealStampIcon`, `LotusIcon`, `BambooIcon`, `ScrollIcon`, `CompassIcon`, `SketchbookIcon`, weather, media, and full UI controls.
-- **46 Illustrated Blocks, App Suites, Studios & Full-App Templates:**
-  - **Signature Craft:** `SketchBox` / `HandDrawnFrame`, `WatercolorWashCard`, `WoodblockSeal`, `DoodleUnderline`, `HighlighterMark`, `MarginNote`, `ComicPanelGrid` & `SpeechBubble`, `SketchFlowchart`, `LivingBotanicalCanvas` (auto-pauses off-screen & respects `prefers-reduced-motion`), `FlashcardDeck`, `IllustratedTimeline`, `SketchChart` (Bar / Line / Area), `StorybookCallout`, `InkCommandPalette`.
-  - **Data & Ops:** `DataTable`, `KanbanBoard`, `UptimeHeatmap`, `StatBar`, `Leaderboard`.
-  - **AI & Developer:** `AiAgentCard`, `ExecutionTrace`, `FullChat`, `PromptLibrary`, `SketchTerminal`, `NotificationCenter`.
-  - **Workspace & Productivity:** `AppShell`, `ControlCenter`, `FocusTimer`, `ProjectChecklist`, `ExportPanel`, `PalettePicker`, `SketchAudioPlayer`, `Questionnaire`.
-  - **SaaS, Marketing & Delight:** `PricingTable`, `AuthCard`, `MarketingShowcase`, `Sketch404`, `WeatherSketchCard`, `FolderDeck`, `FloatingDock`, `WindowFrame`, `ScenicFooter`.
-  - **3 Interactive Studios:** `SketchCanvasStudio`, `WatercolorGalleryStudio`, `SealCrafterStudio`.
-  - **3 Full-App Interactive Templates:** `TemplateEdTechLesson`, `TemplateTravelJournal`, `TemplateBrainstormWorkspace`.
-- **8 Modular AI Skills (`skills/`):** `inkwell-ui`, `ink-5-mediums`, `ink-sketch-engine`, `ink-watercolor-craft`, `ink-dong-ho-woodblock`, `ink-bilingual-vietnamese`, `ink-illustrated-blocks`, `ink-mcp-registry`.
+Inkwell UI never forces external network requests. Add these Google Fonts to your `index.html` for full Vietnamese diacritic fidelity across all 5 art mediums:
+
+```html
+<link
+  href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Patrick+Hand&family=Shantell+Sans:wght@400;500;600;700&display=swap"
+  rel="stylesheet"
+/>
+```
 
 ---
 
-## Development
+## What's Inside (`v2.2.0`)
+
+- **102 shadcn-compatible Registry Items** (`1` style + `54` UI primitives/foundation items + `47` illustrated blocks, studios & templates — **101/101 live interactive**).
+- **65 Custom Organic SVG Icons** (`INK_ICONS`) with rounded calligraphic strokes and dedicated `/icons` browser.
+- **3 Interactive Art Studios**: `SketchCanvasStudio`, `WatercolorGalleryStudio`, `SealCrafterStudio`.
+- **4 Full-App Interactive Templates**: `TemplateSumiDevStudio` (Sumi-inspired ink IDE), `TemplateEdTechLesson`, `TemplateTravelJournal`, `TemplateBrainstormWorkspace`.
+- **Full SPA Docs Site**: `/`, `/components`, `/blocks`, `/docs`, `/docs/:slug` (auto-extracted TS Props + 5-Medium preview), `/studios`, `/templates`, `/icons`, `/skills`, `/releases`, and `Sketch404`.
+- **Built-in stdio MCP Server & 8 Modular AI Skills**: `inkwell-ui`, `ink-5-mediums`, `ink-sketch-engine`, `ink-watercolor-craft`, `ink-dong-ho-woodblock`, `ink-bilingual-vietnamese`, `ink-illustrated-blocks`, `ink-mcp-registry`.
+
+---
+
+## Development & Verification
 
 ```bash
-npm install
-npm run dev            # Run bilingual showcase locally
-npm run typecheck      # Strict TypeScript check across all workspaces
-npm test               # Vitest UI tests + Node CLI/MCP tests + 100% live showcase coverage check
-npm run build          # Build packages/ui, packages/cli, registry, and apps/web
-npm run build:registry # Regenerate apps/web/public/r/*.json, llms.txt & verify 100% coverage
-npm run verify:coverage # Verify 100% of registry:ui & registry:block items are live in apps/web
+npm ci
+npm run typecheck
+npm run build
+npm test
 ```
 
 ## License
 
-MIT © [trungtien-org](https://github.com/trungtien-org)
+[MIT](./LICENSE) © trungtien-org

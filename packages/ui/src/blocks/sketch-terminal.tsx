@@ -19,9 +19,9 @@ export interface SketchTerminalProps extends React.HTMLAttributes<HTMLDivElement
 }
 
 const DEFAULT_LINES: TerminalLine[] = [
-  { id: "1", kind: "accent", text: "Inkwell Atelier Shell v2.0 — type 'help', 'theme', 'ls', or 'seal'" },
-  { id: "2", kind: "cmd", text: "npx @inkwell-ui/cli list --summary" },
-  { id: "3", kind: "out", text: "✓ 5 art mediums · 65 organic icons · 101 registry items · 0 pixel art" },
+  { id: "1", kind: "accent", text: "Inkwell Atelier Shell v2.2 — type 'help', 'theme', 'ls', or 'seal'" },
+  { id: "2", kind: "cmd", text: "npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/woodblock-seal.json" },
+  { id: "3", kind: "out", text: "✓ 5 art mediums · 65 organic icons · 102 registry items · 0 pixel art" },
 ];
 
 export function SketchTerminal({
@@ -110,7 +110,7 @@ export function SketchTerminal({
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="type help and press Enter..."
-            className="w-full bg-transparent text-xs text-[var(--ink-fg)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+            className="w-full bg-transparent text-xs text-[var(--ink-fg)] placeholder:text-[var(--ink-muted)] focus-visible:outline-2 focus-visible:outline-dashed focus-visible:outline-[var(--ink-ring)]"
           />
         </form>
       </div>

@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const SKILLS_VERSION = "2.2.0";
 
 export interface SkillMeta {
   id: string;
@@ -21,6 +22,9 @@ export interface SkillCatalog {
 
 export function locateSkillsDir(cwd = process.cwd()): string | null {
   const candidates = [
+    path.resolve(__dirname, "assets/skills"),
+    path.resolve(__dirname, "../assets/skills"),
+    path.resolve(__dirname, "../../dist/assets/skills"),
     path.resolve(cwd, "skills"),
     path.resolve(__dirname, "../../../skills"),
     path.resolve(__dirname, "../../../../skills"),
@@ -38,7 +42,7 @@ export function loadSkillCatalog(cwd = process.cwd()): SkillCatalog {
   if (!dir) {
     return {
       name: "inkwell-ui-skills",
-      version: "0.1.0",
+      version: SKILLS_VERSION,
       homepage: "https://trungtien-org.github.io/inkwell-ui/",
       skills: [],
     };
@@ -61,7 +65,7 @@ export function handleSkillCommand(args: string[], cwd: string): number {
   const catalog = loadSkillCatalog(cwd);
 
   if (sub === "list") {
-    console.log(`Inkwell UI AI Skills (${catalog.skills.length}):\n`);
+    console.log(`Inkwell UI AI Skills v${catalog.version} (${catalog.skills.length}):\n`);
     for (const s of catalog.skills) {
       console.log(`  ${s.id.padEnd(26)} ${s.title}`);
       console.log(`  ${"".padEnd(26)} ${s.description}`);

@@ -83,7 +83,7 @@ export function ExecutionTrace({
               <span
                 aria-hidden="true"
                 className={cn(
-                  "absolute -left-[19px] top-2.5 flex h-4 w-4 items-center justify-center rounded-full border border-[var(--ink-border)] text-[9px]",
+                  "absolute -left-[19px] top-2.5 flex h-4 w-4 items-center justify-center rounded-full border border-[var(--ink-border)] text-[11px]",
                   step.status === "done"
                     ? "bg-[var(--ink-success)] text-[var(--ink-success-fg)]"
                     : step.status === "error"
@@ -104,7 +104,7 @@ export function ExecutionTrace({
                     {isOpen ? <ChevronDownIcon size={13} /> : <ChevronRightIcon size={13} />}
                     <Badge
                       variant={step.kind === "tool" ? "accent" : step.kind === "output" ? "secondary" : "wash"}
-                      className="py-0 text-[10px]"
+                      className="py-0 text-[11px]"
                     >
                       {step.kind}
                     </Badge>

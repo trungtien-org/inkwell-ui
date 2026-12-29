@@ -1,35 +1,56 @@
+import fs from "node:fs";
+import path from "node:path";
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   ActionButton,
   AiAgentCard,
   AnimatedNumber,
   AnnouncementBar,
+  Avatar,
+  Badge,
   Button,
   Calendar,
   Card,
   CardTitle,
+  Checkbox,
+  CodeBlock,
+  Combobox,
   DataTable,
   DoodleUnderline,
+  FileDropzone,
   FlashcardDeck,
   FocusTimer,
+  FolderDeck,
   HighlighterMark,
   HoldButton,
   INK_ICON_NAMES,
   InkIcon,
+  InkMarker,
   InkwellProvider,
+  Input,
   KanbanBoard,
+  Kbd,
+  Label,
+  Leaderboard,
   OtpInput,
   PalettePicker,
+  PaperDivider,
   PricingTable,
+  Progress,
   ProjectChecklist,
   Sketch404,
+  SketchAudioPlayer,
   SketchBox,
   SketchChart,
   SketchFlowchart,
   SketchTerminal,
+  Spinner,
   StatBar,
+  Switch,
+  TagInput,
   TemplateEdTechLesson,
+  TemplateSumiDevStudio,
   UptimeHeatmap,
   WatercolorWashCard,
   WeatherSketchCard,
@@ -70,15 +91,22 @@ describe("Deterministic Sketch Engine", () => {
   });
 });
 
-describe("InkwellProvider & Theme Switching", () => {
+describe("InkwellProvider, Reduced Motion & Theme Separation", () => {
   function ThemeProbe() {
-    const { theme, mode, roughness, setTheme, toggleMode, setRoughness } = useInkwell();
+    const { theme, mode, roughness, animatedStrokes, setTheme, toggleMode, setRoughness } =
+      useInkwell();
     return (
       <div>
-        <span data-testid="state">{`${theme}:${mode}:${roughness}`}</span>
-        <button onClick={() => setTheme("woodblock")}>Woodblock</button>
-        <button onClick={() => toggleMode()}>ToggleMode</button>
-        <button onClick={() => setRoughness("expressive")}>Expressive</button>
+        <span data-testid="state">{`${theme}:${mode}:${roughness}:${animatedStrokes}`}</span>
+        <button type="button" onClick={() => setTheme("woodblock")}>
+          Woodblock
+        </button>
+        <button type="button" onClick={() => toggleMode()}>
+          ToggleMode
+        </button>
+        <button type="button" onClick={() => setRoughness("expressive")}>
+          Expressive
+        </button>
       </div>
     );
   }
@@ -96,10 +124,50 @@ describe("InkwellProvider & Theme Switching", () => {
     fireEvent.click(screen.getByText("ToggleMode"));
     fireEvent.click(screen.getByText("Expressive"));
 
-    expect(screen.getByTestId("state").textContent).toBe("woodblock:dark:expressive");
+    expect(screen.getByTestId("state").textContent).toBe("woodblock:dark:expressive:true");
     expect(document.documentElement.getAttribute("data-inkwell-theme")).toBe("woodblock");
     expect(document.documentElement.getAttribute("data-inkwell-mode")).toBe("dark");
     expect(document.documentElement.getAttribute("data-inkwell-roughness")).toBe("expressive");
+  });
+
+  it("reflects prefers-reduced-motion: reduce on data-inkwell-animated='false'", () => {
+    const originalMatchMedia = window.matchMedia;
+    window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+      matches: query === "(prefers-reduced-motion: reduce)",
+      media: query,
+      onchange: null,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    }));
+
+    try {
+      render(
+        <InkwellProvider defaultTheme="ink" defaultMode="light" defaultAnimatedStrokes>
+          <ThemeProbe />
+        </InkwellProvider>,
+      );
+      expect(document.documentElement.getAttribute("data-inkwell-animated")).toBe("false");
+      expect(screen.getByTestId("state").textContent).toContain(":false");
+    } finally {
+      window.matchMedia = originalMatchMedia;
+    }
+  });
+
+  it("keeps Chalk Light (warm limestone plaster) cleanly distinct from Chalk Dark (moss blackboard)", () => {
+    const chalkCss = fs.readFileSync(
+      path.resolve(__dirname, "../styles/themes/chalk.css"),
+      "utf8",
+    );
+    const lightBlock = chalkCss.split('[data-inkwell-theme="chalk"][data-inkwell-mode="dark"]')[0];
+    const darkBlock = chalkCss.split('[data-inkwell-theme="chalk"][data-inkwell-mode="dark"]')[1];
+
+    expect(lightBlock).toContain("--ink-bg: #f3efe6;");
+    expect(lightBlock).toContain("color-scheme: light;");
+    expect(darkBlock).toContain("--ink-bg: #162921;");
+    expect(darkBlock).toContain("color-scheme: dark;");
   });
 
   it("supports scoped target='self' preview stages without mutating root", () => {
@@ -113,55 +181,84 @@ describe("InkwellProvider & Theme Switching", () => {
   });
 });
 
-describe("Components, Icons & Signature Blocks", () => {
+describe("Components, Icons, Bilingual Blocks & Sumi Dev Studio", () => {
   it("exports 65+ hand-drawn organic SVG icons", () => {
     expect(INK_ICON_NAMES.length).toBeGreaterThanOrEqual(65);
     const { container } = render(<InkIcon name="LotusIcon" title="Lotus" />);
     expect(container.querySelector("svg")).not.toBeNull();
   });
 
-  it("renders v2 Base UI components and App/Data/AI/SaaS blocks interactively", () => {
+  it("renders TemplateSumiDevStudio interactively in EN and VI", () => {
     render(
-      <InkwellProvider defaultTheme="woodblock" defaultMode="light">
-        <ActionButton>Save</ActionButton>
-        <HoldButton>Hold</HoldButton>
-        <AnimatedNumber value={101} />
-        <AnnouncementBar message="v2.0 live" />
-        <Calendar locale="vi" />
-        <OtpInput value="123" />
-        <SketchChart variant="area" data={[{ label: "A", value: 40 }, { label: "B", value: 85 }]} />
-        <StatBar metrics={[{ id: "s1", label: "Items", value: 101 }]} />
-        <DataTable
-          data={[{ id: "1", name: "Giấy Điệp", medium: "Đông Hồ" }]}
-          columns={[{ key: "name", header: "Name", sortable: true }, { key: "medium", header: "Medium" }]}
-        />
-        <KanbanBoard />
-        <UptimeHeatmap />
-        <AiAgentCard />
-        <SketchTerminal />
-        <FocusTimer />
-        <ProjectChecklist />
-        <PalettePicker />
-        <PricingTable />
-        <Sketch404 />
-        <WeatherSketchCard />
+      <InkwellProvider defaultTheme="ink" defaultMode="light">
+        <TemplateSumiDevStudio locale="vi" />
       </InkwellProvider>,
     );
 
-    expect(screen.getByText("v2.0 live")).toBeInTheDocument();
-    expect(screen.getByText("Giấy Điệp")).toBeInTheDocument();
-    expect(screen.getByText("Inkwell Muse")).toBeInTheDocument();
-    expect(screen.getByText("Atelier Pro")).toBeInTheDocument();
-    expect(screen.getByText("404")).toBeInTheDocument();
+    expect(screen.getByText("Xưởng Mã Thủy Mặc (Sumi Dev Studio)")).toBeInTheDocument();
+    expect(screen.getByText("src/lib/inkwell/sketch-engine.ts")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByText("chalk.css"));
+    expect(screen.getByText("src/styles/themes/chalk.css")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByText("So sánh Diff"));
+    expect(screen.getByText(/\+ --ink-bg: #f3efe6;/)).toBeInTheDocument();
   });
 
-  it("renders core components and illustrated blocks cleanly", () => {
+  it("renders localized Vietnamese labels across KanbanBoard, DataTable, UptimeHeatmap, Leaderboard, and AiAgentCard", () => {
+    render(
+      <InkwellProvider defaultTheme="woodblock" defaultMode="light">
+        <KanbanBoard locale="vi" />
+        <DataTable
+          locale="vi"
+          title="Sổ Lưu Trữ Ấn Bản Xưởng"
+          data={[{ id: "1", name: "Giấy Điệp" }]}
+          columns={[{ key: "name", header: "Tác Phẩm" }]}
+        />
+        <UptimeHeatmap locale="vi" />
+        <Leaderboard locale="vi" title="Bảng Xếp Hạng Nghệ Nhân" />
+        <AiAgentCard locale="vi" />
+      </InkwellProvider>,
+    );
+
+    expect(screen.getByText("Thêm thẻ")).toBeInTheDocument();
+    expect(screen.getByText("Phác Thảo")).toBeInTheDocument();
+    expect(screen.getByText("Sổ Lưu Trữ Ấn Bản Xưởng")).toBeInTheDocument();
+    expect(screen.getByText("Nhật Ký Sắc Tố & Hoạt Động 90 Ngày")).toBeInTheDocument();
+    expect(screen.getByText("Tuần này")).toBeInTheDocument();
+    expect(screen.getByText("Bước tiếp →")).toBeInTheDocument();
+  });
+
+  it("smoke renders core UI primitives and illustrated blocks without error", () => {
     render(
       <InkwellProvider defaultTheme="watercolor" defaultMode="light">
+        <ActionButton>Save</ActionButton>
+        <HoldButton>Hold</HoldButton>
+        <AnimatedNumber value={102} />
+        <AnnouncementBar message="v2.2 live" />
+        <Avatar fallback="IW" />
+        <Badge variant="seal">Seal</Badge>
+        <Calendar locale="vi" />
         <Card>
           <CardTitle>Sổ Ký Họa Tiếng Việt</CardTitle>
           <Button variant="primary">Chấm Mực</Button>
         </Card>
+        <Checkbox aria-label="Agree" />
+        <CodeBlock code="const ink = true;" filename="demo.ts" />
+        <Combobox options={[{ value: "ink", label: "Fountain Ink" }]} />
+        <FileDropzone />
+        <FolderDeck />
+        <Input placeholder="Type..." />
+        <Kbd>⌘K</Kbd>
+        <Label>Paper</Label>
+        <OtpInput value="123" />
+        <PaperDivider label="Đông Hồ" />
+        <InkMarker>Mark</InkMarker>
+        <Progress value={60} />
+        <Spinner />
+        <Switch aria-label="Toggle" />
+        <TagInput />
+        <SketchAudioPlayer />
         <SketchBox seed="test-box" fillStyle="hachure">
           <DoodleUnderline variant="double">Nét vẽ hữu cơ</DoodleUnderline>{" "}
           <HighlighterMark tone="butter">Giấy điệp</HighlighterMark>
@@ -169,8 +266,16 @@ describe("Components, Icons & Signature Blocks", () => {
         <WatercolorWashCard palette="dongho" title="Tranh Đông Hồ">
           <WoodblockSeal text={"ĐÔNG\nHỒ"} />
         </WatercolorWashCard>
-        <SketchChart data={[{ label: "Ink", value: 92 }, { label: "Wash", value: 78 }]} />
+        <SketchChart variant="area" data={[{ label: "Ink", value: 92 }, { label: "Wash", value: 78 }]} />
         <SketchFlowchart />
+        <StatBar metrics={[{ id: "s1", label: "Items", value: 102 }]} />
+        <SketchTerminal />
+        <FocusTimer />
+        <ProjectChecklist />
+        <PalettePicker />
+        <PricingTable />
+        <Sketch404 />
+        <WeatherSketchCard />
         <FlashcardDeck
           cards={[
             { id: "c1", front: "Question 1", back: "Answer 1" },
@@ -181,11 +286,11 @@ describe("Components, Icons & Signature Blocks", () => {
       </InkwellProvider>,
     );
 
+    expect(screen.getByText("v2.2 live")).toBeInTheDocument();
     expect(screen.getByText("Sổ Ký Họa Tiếng Việt")).toBeInTheDocument();
     expect(screen.getByText("Tranh Đông Hồ")).toBeInTheDocument();
-    expect(screen.getByText("Question 1")).toBeInTheDocument();
+    expect(screen.getByText("404")).toBeInTheDocument();
 
-    // Flip flashcard and verify back side renders
     fireEvent.click(screen.getByText("Question 1"));
     expect(screen.getByText("Answer 1")).toBeInTheDocument();
   });

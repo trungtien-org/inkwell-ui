@@ -473,23 +473,23 @@ function drawStarryChalkScene(
   dark: boolean,
   particles: PetalParticle[],
 ) {
-  ctx.fillStyle = dark ? "#1b2721" : "#273830";
+  ctx.fillStyle = dark ? "#162921" : "#f3efe6";
   ctx.fillRect(0, 0, w, h);
 
   // Soft chalk smudge clouds
   const cloud = ctx.createRadialGradient(w * 0.35, h * 0.45, 10, w * 0.35, h * 0.45, w * 0.5);
-  cloud.addColorStop(0, "rgba(243, 240, 230, 0.08)");
+  cloud.addColorStop(0, dark ? "rgba(243, 240, 230, 0.08)" : "rgba(28, 92, 88, 0.09)");
   cloud.addColorStop(1, "transparent");
   ctx.fillStyle = cloud;
   ctx.fillRect(0, 0, w, h);
 
-  // Chalk crescent moon
+  // Chalk crescent moon (dark) or sunlit chalk compass disc (light)
   ctx.save();
   ctx.translate(w * 0.78, h * 0.28);
   ctx.beginPath();
   ctx.arc(0, 0, 22, 0.3, Math.PI * 1.85);
   ctx.quadraticCurveTo(-5, 0, 18, 8);
-  ctx.strokeStyle = "#f2cf7e";
+  ctx.strokeStyle = dark ? "#ffe07d" : "#b84a39";
   ctx.lineWidth = 2.4;
   ctx.stroke();
   ctx.restore();
@@ -504,7 +504,7 @@ function drawStarryChalkScene(
   ];
   ctx.save();
   ctx.setLineDash([5, 5]);
-  ctx.strokeStyle = "rgba(243, 240, 230, 0.38)";
+  ctx.strokeStyle = dark ? "rgba(243, 240, 230, 0.38)" : "rgba(29, 40, 36, 0.38)";
   ctx.lineWidth = 1.3;
   ctx.beginPath();
   stars.forEach((st, idx) => {
@@ -517,7 +517,13 @@ function drawStarryChalkScene(
   // Twinkling chalk stars
   stars.forEach((st, idx) => {
     const r = 4 + Math.sin(t * 2.2 + idx) * 1.4;
-    ctx.strokeStyle = idx % 2 === 0 ? "#f2cf7e" : "#f3f0e6";
+    ctx.strokeStyle = dark
+      ? idx % 2 === 0
+        ? "#ffe07d"
+        : "#fbf9f0"
+      : idx % 2 === 0
+        ? "#1c5c58"
+        : "#b84a39";
     ctx.lineWidth = 1.6;
     ctx.beginPath();
     ctx.moveTo(st.x - r * 1.7, st.y);
@@ -527,12 +533,12 @@ function drawStarryChalkScene(
     ctx.stroke();
   });
 
-  // Chalk hill silhouette + fireflies
+  // Chalk hill silhouette + chalk dust motes
   ctx.beginPath();
   ctx.moveTo(0, h * 0.84);
   ctx.quadraticCurveTo(w * 0.35, h * 0.68, w * 0.68, h * 0.82);
   ctx.quadraticCurveTo(w * 0.86, h * 0.88, w, h * 0.78);
-  ctx.strokeStyle = "rgba(243, 240, 230, 0.55)";
+  ctx.strokeStyle = dark ? "rgba(243, 240, 230, 0.55)" : "rgba(29, 40, 36, 0.62)";
   ctx.lineWidth = 2;
   ctx.stroke();
 
@@ -542,7 +548,9 @@ function drawStarryChalkScene(
     const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * 2 + p.phase));
     ctx.beginPath();
     ctx.arc(px, py, p.size * 0.4, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(242, 207, 126, ${alpha.toFixed(2)})`;
+    ctx.fillStyle = dark
+      ? `rgba(255, 224, 125, ${alpha.toFixed(2)})`
+      : `rgba(28, 92, 88, ${(alpha * 0.65).toFixed(2)})`;
     ctx.fill();
   }
 }

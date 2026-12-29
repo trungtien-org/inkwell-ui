@@ -19,7 +19,7 @@ export function AlertDialogContent({
       <BaseAlertDialog.Backdrop className="fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px]" />
       <BaseAlertDialog.Viewport className="fixed inset-0 z-50 flex items-center justify-center p-4">
         <BaseAlertDialog.Popup
-          className={cn("ink-frame relative w-full max-w-md p-6 outline-none", className)}
+          className={cn("ink-frame relative w-full max-w-md p-6 focus-visible:outline-2 focus-visible:outline-dashed focus-visible:outline-[var(--ink-ring)]", className)}
           {...props}
         >
           {children}

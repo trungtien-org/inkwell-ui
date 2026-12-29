@@ -104,15 +104,16 @@ function buildSingleLine(
   const ex = x2 + ux * overshoot + jitter(rand, maxOffset * 0.75);
   const ey = y2 + uy * overshoot + jitter(rand, maxOffset * 0.75);
 
-  // Control points near 42% and 74% mimic authentic human wrist arc
+  // Control points near 36% and 72% with slight natural wrist asymmetry & start/end micro-taper
   const diverge = (rand() * 2 - 1) * bowAmp;
-  const t1 = 0.38 + rand() * 0.12;
-  const t2 = 0.68 + rand() * 0.14;
+  const wristSkew = (rand() * 2 - 1) * bowAmp * 0.28;
+  const t1 = 0.34 + rand() * 0.14;
+  const t2 = 0.66 + rand() * 0.16;
 
-  const c1x = sx + (ex - sx) * t1 + px * diverge + jitter(rand, maxOffset * 0.6);
-  const c1y = sy + (ey - sy) * t1 + py * diverge + jitter(rand, maxOffset * 0.6);
-  const c2x = sx + (ex - sx) * t2 + px * (diverge * 0.75) + jitter(rand, maxOffset * 0.6);
-  const c2y = sy + (ey - sy) * t2 + py * (diverge * 0.75) + jitter(rand, maxOffset * 0.6);
+  const c1x = sx + (ex - sx) * t1 + px * (diverge + wristSkew) + jitter(rand, maxOffset * 0.62);
+  const c1y = sy + (ey - sy) * t1 + py * (diverge + wristSkew) + jitter(rand, maxOffset * 0.62);
+  const c2x = sx + (ex - sx) * t2 + px * (diverge * 0.72 - wristSkew * 0.5) + jitter(rand, maxOffset * 0.62);
+  const c2y = sy + (ey - sy) * t2 + py * (diverge * 0.72 - wristSkew * 0.5) + jitter(rand, maxOffset * 0.62);
 
   return `M ${fmt(sx)} ${fmt(sy)} C ${fmt(c1x)} ${fmt(c1y)}, ${fmt(c2x)} ${fmt(c2y)}, ${fmt(ex)} ${fmt(ey)}`;
 }
@@ -353,12 +354,12 @@ export function sketchHachureRect(
 }
 
 /**
- * Generates an organic hand-drawn underline wave or double brush stroke.
+ * Generates an organic hand-drawn underline wave, double chalk stroke, highlighter swipe, or brush arc.
  */
 export function sketchUnderline(
   width: number,
   height = 12,
-  style: "wavy" | "double" | "arc" | "brush" = "arc",
+  style: "wavy" | "double" | "arc" | "brush" | "chalk-double" | "highlighter" = "arc",
   options: SketchOptions = {},
 ): string {
   const { seed = "underline", roughness = 1.0 } = options;
@@ -386,6 +387,21 @@ export function sketchUnderline(
     return `${l1} ${l2}`;
   }
 
+  if (style === "chalk-double") {
+    // Twin offset chalk strokes (long top stroke + slightly shorter lower reinforcement)
+    const l1 = buildSingleLine(2, midY - 2.1, width - 2, midY - 2.6, rand, roughness * 1.2, 0.9, 0);
+    const l2 = buildSingleLine(width * 0.08, midY + 2.4, width * 0.9, midY + 1.9, rand, roughness * 1.1, 0.75, 0);
+    return `${l1} ${l2}`;
+  }
+
+  if (style === "highlighter") {
+    // Soft angled organic marker sweep under text
+    const sy = midY + 1.2 + jitter(rand, roughness * 0.4);
+    const cy = midY - 1.1 + jitter(rand, roughness * 0.7);
+    const ey = midY - 0.6 + jitter(rand, roughness * 0.4);
+    return `M 3 ${fmt(sy)} Q ${fmt(width * 0.48)} ${fmt(cy)} ${fmt(width - 3)} ${fmt(ey)}`;
+  }
+
   if (style === "brush") {
     const cy = midY - 1.5 + jitter(rand, roughness * 0.8);
     return `M 2 ${fmt(midY + 1.5)} Q ${fmt(width * 0.45)} ${fmt(cy - 2.2)} ${fmt(width - 2)} ${fmt(midY - 0.5)}`;
@@ -394,6 +410,59 @@ export function sketchUnderline(
   // Default "arc"
   const arch = -(height * 0.24) + jitter(rand, roughness * 0.5);
   return `M 2 ${fmt(midY + 1)} Q ${fmt(width * 0.52)} ${fmt(midY + arch)} ${fmt(width - 2)} ${fmt(midY + 0.5)}`;
+}
+
+/**
+ * Generates an expressive hand-circled emphasis loop (1.12 turns with organic spiral entry/tail)
+ * ideal for circling active tabs, callout metrics, or editorial annotations.
+ */
+export function sketchCircleLoop(
+  cx: number,
+  cy: number,
+  rx: number,
+  ry: number,
+  options: SketchOptions = {},
+): { primary: string; secondary: string } {
+  const {
+    seed = "circle-loop",
+    roughness = 1.15,
+    doubleStroke = true,
+  } = options;
+  const rand = createPrng(seed);
+
+  const buildSpiral = (rScale: number, turns: number, steps = 18): string => {
+    const rr = roughness * rScale;
+    const pts: Point2D[] = [];
+    const startAngle = -Math.PI * 0.68 + jitter(rand, 0.22);
+
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const angle = startAngle + t * Math.PI * 2 * turns;
+      // Gentle outward spiral at tail mimics natural pen lift
+      const tailLift = t > 0.85 ? (t - 0.85) * 0.36 : 0;
+      const jx = 1 + tailLift + jitter(rand, Math.min(0.08, (rr * 1.4) / Math.max(rx, 14)));
+      const jy = 1 + tailLift * 0.7 + jitter(rand, Math.min(0.09, (rr * 1.4) / Math.max(ry, 10)));
+      pts.push({
+        x: cx + Math.cos(angle) * rx * jx + jitter(rand, rr * 0.55),
+        y: cy + Math.sin(angle) * ry * jy + jitter(rand, rr * 0.45),
+      });
+    }
+
+    if (pts.length < 3) return "";
+    const parts: string[] = [`M ${fmt(pts[0].x)} ${fmt(pts[0].y)}`];
+    for (let i = 1; i < pts.length - 1; i++) {
+      const mx = (pts[i].x + pts[i + 1].x) / 2;
+      const my = (pts[i].y + pts[i + 1].y) / 2;
+      parts.push(`Q ${fmt(pts[i].x)} ${fmt(pts[i].y)} ${fmt(mx)} ${fmt(my)}`);
+    }
+    const last = pts[pts.length - 1];
+    parts.push(`L ${fmt(last.x)} ${fmt(last.y)}`);
+    return parts.join(" ");
+  };
+
+  const primary = buildSpiral(1, 1.12, 18);
+  const secondary = doubleStroke ? buildSpiral(1.18, 1.04, 15) : "";
+  return { primary, secondary };
 }
 
 /**

@@ -19,7 +19,7 @@ describe("@trungtien-org/inkwell-ui-cli & standalone MCP server", () => {
         encoding: "utf8",
       });
       assert.equal(listRes.status, 0, listRes.stderr);
-      assert.match(listRes.stdout, /Inkwell UI Registry v2\.2\.0/);
+      assert.match(listRes.stdout, /Inkwell UI Registry v2\.3\.0/);
       assert.match(listRes.stdout, /template-sumi-dev/);
       assert.match(listRes.stdout, /woodblock-seal/);
 
@@ -28,7 +28,7 @@ describe("@trungtien-org/inkwell-ui-cli & standalone MCP server", () => {
         encoding: "utf8",
       });
       assert.equal(skillRes.status, 0, skillRes.stderr);
-      assert.match(skillRes.stdout, /Inkwell UI AI Skills v2\.2\.0 \(8\)/);
+      assert.match(skillRes.stdout, /Inkwell UI AI Skills v2\.3\.0 \(8\)/);
       assert.match(skillRes.stdout, /ink-dong-ho-woodblock/);
     } finally {
       fs.rmSync(outsideDir, { recursive: true, force: true });
@@ -120,7 +120,7 @@ describe("@trungtien-org/inkwell-ui-cli & standalone MCP server", () => {
       const lines = res.stdout.trim().split("\n").map((l) => JSON.parse(l));
       assert.equal(lines.length, 6);
       assert.equal(lines[0].result.serverInfo.name, "inkwell-ui-mcp");
-      assert.equal(lines[0].result.serverInfo.version, "2.2.0");
+      assert.equal(lines[0].result.serverInfo.version, "2.3.0");
       assert.ok(lines[1].result.tools.length >= 8);
       assert.match(lines[2].result.content[0].text, /limestone/i);
       assert.match(lines[3].result.content[0].text, /template-sumi-dev/);

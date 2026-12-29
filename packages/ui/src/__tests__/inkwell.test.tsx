@@ -17,6 +17,7 @@ import {
   CodeBlock,
   Combobox,
   DataTable,
+  DoodleCircle,
   DoodleUnderline,
   FileDropzone,
   FlashcardDeck,
@@ -58,6 +59,7 @@ import {
   createPrng,
   hashSeed,
   sketchArrow,
+  sketchCircleLoop,
   sketchEllipse,
   sketchHachureRect,
   sketchLine,
@@ -85,6 +87,12 @@ describe("Deterministic Sketch Engine", () => {
     expect(sketchEllipse(50, 50, 40, 25, { seed: "e1" }).primary).toContain("Q ");
     expect(sketchHachureRect(0, 0, 120, 80, { seed: "h1", crossHatch: true })).toContain("M ");
     expect(sketchUnderline(160, 14, "wavy", { seed: "u1" })).toContain("Q ");
+    expect(sketchUnderline(160, 14, "chalk-double", { seed: "u2" })).toContain("C ");
+    expect(sketchUnderline(160, 14, "highlighter", { seed: "u3" })).toContain("Q ");
+    const loop = sketchCircleLoop(80, 24, 72, 18, { seed: "loop-1" });
+    expect(loop.primary).toContain("Q ");
+    expect(loop.secondary.length).toBeGreaterThan(10);
+    expect(loop).toEqual(sketchCircleLoop(80, 24, 72, 18, { seed: "loop-1" }));
     const arrow = sketchArrow(10, 10, 140, 80, { seed: "a1" });
     expect(arrow.shaft).toContain("Q ");
     expect(arrow.head).toContain("L ");
@@ -235,7 +243,7 @@ describe("Components, Icons, Bilingual Blocks & Sumi Dev Studio", () => {
         <ActionButton>Save</ActionButton>
         <HoldButton>Hold</HoldButton>
         <AnimatedNumber value={102} />
-        <AnnouncementBar message="v2.2 live" />
+        <AnnouncementBar message="v2.3 live" />
         <Avatar fallback="IW" />
         <Badge variant="seal">Seal</Badge>
         <Calendar locale="vi" />
@@ -260,7 +268,8 @@ describe("Components, Icons, Bilingual Blocks & Sumi Dev Studio", () => {
         <TagInput />
         <SketchAudioPlayer />
         <SketchBox seed="test-box" fillStyle="hachure">
-          <DoodleUnderline variant="double">Nét vẽ hữu cơ</DoodleUnderline>{" "}
+          <DoodleUnderline variant="chalk-double">Nét vẽ hữu cơ</DoodleUnderline>{" "}
+          <DoodleCircle seed="c1">102/102</DoodleCircle>{" "}
           <HighlighterMark tone="butter">Giấy điệp</HighlighterMark>
         </SketchBox>
         <WatercolorWashCard palette="dongho" title="Tranh Đông Hồ">
@@ -286,7 +295,7 @@ describe("Components, Icons, Bilingual Blocks & Sumi Dev Studio", () => {
       </InkwellProvider>,
     );
 
-    expect(screen.getByText("v2.2 live")).toBeInTheDocument();
+    expect(screen.getByText("v2.3 live")).toBeInTheDocument();
     expect(screen.getByText("Sổ Ký Họa Tiếng Việt")).toBeInTheDocument();
     expect(screen.getByText("Tranh Đông Hồ")).toBeInTheDocument();
     expect(screen.getByText("404")).toBeInTheDocument();

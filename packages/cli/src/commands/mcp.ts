@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { loadSkillCatalog, readSkillContent } from "./skill";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const MCP_VERSION = "2.2.0";
+const MCP_VERSION = "2.3.0";
 const DEFAULT_REGISTRY_URL = "https://trungtien-org.github.io/inkwell-ui/r";
 
 interface RegistryItemSummary {

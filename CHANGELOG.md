@@ -3,6 +3,19 @@
 All notable changes to **Inkwell UI** are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [2.3.0] - 2026-12-29
+
+### Added
+- **Direct Competitor Study (`docs/competitor-study.md`):** Firsthand visual & architectural analysis of `doodle-kit` (`Cahier`, `Ardoise`, `Croquis`), `Looseleaf`, `t3code-sumi-classic`, `Sketchbook UI Kit`, and `Rough.js` with zero copied third-party code or assets.
+- **`sketchCircleLoop()` & `DoodleCircle`:** Deterministic 1.12-turn hand-circled emphasis loop with natural pen tail overlap exported from `sketch-engine.ts` and `doodle-annotations.tsx`.
+- **New `DoodleUnderline` variants:** `chalk-double` (twin offset chalkboard strokes) and `highlighter` (soft angled organic brush sweep).
+- **`.ink-sumi-rule` utility:** Vermilion-to-subtle-ink hairline section divider inspired by East Asian Sumi print craft.
+
+### Changed
+- **Organic Sketch Engine & Tactile Motion:** Refined wrist asymmetry in `buildSingleLine()`, added subtle hover/focus stroke settle on `SketchBox`, `DoodleUnderline`, and `DoodleCircle` — strictly disabled under `prefers-reduced-motion: reduce` and `data-inkwell-animated="false"`.
+- **Sumi-e Calm Tonal Depth (`ink.css` & `TemplateSumiDevStudio`):** Warmed `ink` Light (`#FBF8F1` kozo ivory / `#161310` sumi charcoal) and Dark (`#131110` warm sumi night) tokens to eliminate cool grey casts, and upgraded `TemplateSumiDevStudio` with a handscroll file sidebar, vermilion active-file indicator, mineral-pigment status badges, prompt slip, `DoodleCircle` verification badge, and tactile vermilion `Seal & Verify` action.
+- **Flagship Documentation Rewrite (`README.md`, `packages/ui/README.md`, `packages/cli/README.md`):** Fresh `v2.3.0` visually verified showcase screenshots (`docs/screenshots/`), complete 102-item catalog linked directly to `/docs/:slug`, AI-Native CLI/MCP/Skills guide, Sketch Engine benchmarks, and Sister Libraries directory across `trungtien-org`.
+
 ## [2.2.0] - 2026-12-29
 
 ### Added

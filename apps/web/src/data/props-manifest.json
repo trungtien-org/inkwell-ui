@@ -1477,7 +1477,7 @@
       "interfaceName": "DoodleUnderlineProps",
       "name": "variant",
       "required": false,
-      "type": "\"arc\" | \"wavy\" | \"double\" | \"brush\"",
+      "type": "\"arc\" | \"wavy\" | \"double\" | \"brush\" | \"chalk-double\" | \"highlighter\"",
       "description": ""
     },
     {
@@ -1492,6 +1492,27 @@
       "name": "seed",
       "required": false,
       "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "DoodleCircleProps",
+      "name": "color",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "DoodleCircleProps",
+      "name": "seed",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "DoodleCircleProps",
+      "name": "doubleStroke",
+      "required": false,
+      "type": "boolean",
       "description": ""
     },
     {

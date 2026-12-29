@@ -1,6 +1,6 @@
 {
   "name": "@trungtien-org/inkwell-ui-cli",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Standalone CLI, shadcn-compatible registry installer, AI skills manager & stdio MCP server for Inkwell UI",
   "license": "MIT",
   "author": "trungtien-org",

@@ -98,7 +98,7 @@ export function SkillsPage({ locale }: { locale: Locale }) {
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="seal">
             <SparkleIcon size={12} />
-            8 AI Skills · v2.2.0
+            8 AI Skills · v2.3.0
           </Badge>
           <Badge variant="wash">Knowns UI Audited · 0 Issues</Badge>
         </div>

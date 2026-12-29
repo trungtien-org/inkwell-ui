@@ -19,7 +19,7 @@ export interface SketchTerminalProps extends React.HTMLAttributes<HTMLDivElement
 }
 
 const DEFAULT_LINES: TerminalLine[] = [
-  { id: "1", kind: "accent", text: "Inkwell Atelier Shell v2.2 — type 'help', 'theme', 'ls', or 'seal'" },
+  { id: "1", kind: "accent", text: "Inkwell Atelier Shell v2.3 — type 'help', 'theme', 'ls', or 'seal'" },
   { id: "2", kind: "cmd", text: "npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/woodblock-seal.json" },
   { id: "3", kind: "out", text: "✓ 5 art mediums · 65 organic icons · 102 registry items · 0 pixel art" },
 ];

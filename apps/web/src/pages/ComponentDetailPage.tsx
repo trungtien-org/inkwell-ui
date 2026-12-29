@@ -120,7 +120,7 @@ export function ComponentDetailPage({
                 {vi ? item.categoryVi : item.category}
               </Badge>
               <Badge variant="default" className="ink-font-mono text-[11px]">
-                v2.2.0
+                v2.3.0
               </Badge>
             </div>
             <h1 className="ink-font-display text-3xl font-bold text-[var(--ink-fg)] sm:text-4xl">

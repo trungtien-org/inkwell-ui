@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Inkwell UI Registry, Props Manifest, Sitemap & llms.txt Generator (v2.2.0)
+ * Inkwell UI Registry, Props Manifest, Sitemap & llms.txt Generator (v2.3.0)
  *
  * Scans packages/ui/src/components/*.tsx and packages/ui/src/blocks/*.tsx for @registry
  * JSDoc pragmas, combines them with core base items (inkwell-styles, inkwell-provider,
@@ -21,7 +21,7 @@ const PUBLIC_DIR = path.join(ROOT, "apps", "web", "public");
 const REGISTRY_DIR = path.join(PUBLIC_DIR, "r");
 const PROPS_MANIFEST_PATH = path.join(ROOT, "apps", "web", "src", "data", "props-manifest.json");
 
-const VERSION = "2.2.0";
+const VERSION = "2.3.0";
 const ITEM_SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
 const REGISTRY_SCHEMA = "https://ui.shadcn.com/schema/registry.json";
 

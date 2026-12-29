@@ -1,13 +1,13 @@
 /**
- * @registry name="doodle-annotations" type="block" title="DoodleUnderline, HighlighterMark & MarginNote" description="Hand-drawn wavy/double/brush underlines, translucent watercolor highlighter sweeps, and editorial margin annotations." dependencies="clsx, tailwind-merge"
+ * @registry name="doodle-annotations" type="block" title="DoodleUnderline, DoodleCircle, HighlighterMark & MarginNote" description="Hand-drawn wavy/double/chalk-double/highlighter/brush underlines, organic hand-circled emphasis loops, translucent watercolor highlighter sweeps, and editorial margin annotations." dependencies="clsx, tailwind-merge"
  */
 import * as React from "react";
 import { cn } from "../lib/cn";
-import { sketchUnderline } from "../lib/sketch-engine";
+import { sketchCircleLoop, sketchUnderline } from "../lib/sketch-engine";
 import { useInkwell } from "../provider/InkwellProvider";
 
 export interface DoodleUnderlineProps extends React.HTMLAttributes<HTMLSpanElement> {
-  variant?: "arc" | "wavy" | "double" | "brush";
+  variant?: "arc" | "wavy" | "double" | "brush" | "chalk-double" | "highlighter";
   color?: string;
   seed?: string;
 }
@@ -25,25 +25,94 @@ export function DoodleUnderline({
     () => sketchUnderline(160, 14, variant, { seed, roughness: roughnessValue }),
     [variant, seed, roughnessValue],
   );
+  const isHighlighter = variant === "highlighter";
 
   return (
-    <span className={cn("relative inline-block max-w-full pb-1.5", className)} {...props}>
+    <span className={cn("group/doodle relative inline-block max-w-full pb-1.5", className)} {...props}>
       <span className="relative z-10">{children}</span>
       <svg
         aria-hidden="true"
         viewBox="0 0 160 14"
         preserveAspectRatio="none"
-        className="pointer-events-none absolute -bottom-0.5 left-0 h-3 w-full overflow-visible"
+        className={cn(
+          "pointer-events-none absolute left-0 w-full overflow-visible transition-[transform,opacity] duration-200",
+          isHighlighter ? "bottom-0 h-3.5 opacity-45 group-hover/doodle:opacity-65" : "-bottom-0.5 h-3 group-hover/doodle:scale-x-[1.02]",
+        )}
       >
         <path
           d={path}
           fill="none"
-          stroke={color ?? "var(--ink-accent)"}
-          strokeWidth={variant === "brush" ? 3.4 : 2.2}
+          stroke={color ?? (isHighlighter ? "var(--ink-secondary)" : "var(--ink-accent)")}
+          strokeWidth={isHighlighter ? 8.5 : variant === "brush" ? 3.4 : variant === "chalk-double" ? 2.4 : 2.2}
           strokeLinecap="round"
           strokeLinejoin="round"
           className={animatedStrokes ? "ink-animate-draw" : undefined}
         />
+      </svg>
+    </span>
+  );
+}
+
+export interface DoodleCircleProps extends React.HTMLAttributes<HTMLSpanElement> {
+  color?: string;
+  seed?: string;
+  doubleStroke?: boolean;
+}
+
+export function DoodleCircle({
+  color,
+  seed = "doodle-circle",
+  doubleStroke = true,
+  className,
+  children,
+  ...props
+}: DoodleCircleProps) {
+  const { roughnessValue, animatedStrokes } = useInkwell();
+  const { primary, secondary } = React.useMemo(
+    () =>
+      sketchCircleLoop(80, 24, 73, 19, {
+        seed,
+        roughness: roughnessValue,
+        doubleStroke,
+      }),
+    [seed, roughnessValue, doubleStroke],
+  );
+
+  return (
+    <span
+      className={cn(
+        "group/circle relative inline-flex items-center justify-center px-3 py-1",
+        className,
+      )}
+      {...props}
+    >
+      <span className="relative z-10">{children}</span>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 160 48"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute -inset-x-1 -inset-y-0.5 h-[calc(100%+4px)] w-[calc(100%+8px)] overflow-visible transition-transform duration-200 group-hover/circle:-rotate-[1.2deg]"
+      >
+        <path
+          d={primary}
+          fill="none"
+          stroke={color ?? "var(--ink-seal)"}
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={animatedStrokes ? "ink-animate-draw" : undefined}
+        />
+        {secondary ? (
+          <path
+            d={secondary}
+            fill="none"
+            stroke={color ?? "var(--ink-seal)"}
+            strokeOpacity="0.45"
+            strokeWidth="1.25"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        ) : null}
       </svg>
     </span>
   );

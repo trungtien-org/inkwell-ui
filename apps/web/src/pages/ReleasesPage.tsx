@@ -13,9 +13,30 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: "v2.2.0",
+    version: "v2.3.0",
     date: "2026-12-29",
     tag: "Latest",
+    titleEn: "Direct Competitor Study, Organic Sketch Engine Polish, Sumi Ink Depth & Flagship README",
+    titleVi: "Nghiên Cứu Đối Thủ Trực Tiếp, Tinh Chỉnh Nét Vẽ Hữu Cơ, Chiều Sâu Thủy Mặc Sumi & README Chuẩn Chỉnh",
+    highlightsEn: [
+      "Published firsthand competitor study (docs/competitor-study.md) inspecting doodle-kit, Looseleaf, t3code-sumi-classic, Sketchbook UI Kit, and Rough.js with zero copied code or assets.",
+      "Upgraded deterministic sketch-engine.ts with natural wrist asymmetry, sketchCircleLoop() + new DoodleCircle emphasis loop, and chalk-double / highlighter underline variants in DoodleUnderline.",
+      "Added subtle hover/focus stroke settle on SketchBox and doodle annotations (100% disabled under prefers-reduced-motion: reduce and data-inkwell-animated='false').",
+      "Refined Ink theme to warm kozo ivory & sumi charcoal (zero cool blue cast) and elevated TemplateSumiDevStudio with a handscroll file sidebar, vermilion selection marks, vermilion-to-ink hairline rules (.ink-sumi-rule), prompt slip, and DoodleCircle verification badge.",
+      "Rewrote root README.md and package READMEs with fresh v2.3.0 visually verified screenshots, full 102-item live-linked catalog, AI-Native CLI/MCP/Skills guide, Sketch Engine benchmarks, and Sister Libraries directory.",
+    ],
+    highlightsVi: [
+      "Xuất bản tài liệu soi trực tiếp đối thủ (docs/competitor-study.md) khảo sát doodle-kit, Looseleaf, t3code-sumi-classic, Sketchbook UI Kit và Rough.js — tuyệt đối không sao chép mã hay tài nguyên bản quyền.",
+      "Nâng cấp động cơ sketch-engine.ts với độ bất đối xứng cổ tay tự nhiên, bổ sung sketchCircleLoop() + component mới DoodleCircle và hai biến thể gạch chân chalk-double / highlighter cho DoodleUnderline.",
+      "Bổ sung chuyển động nhấn nét mượt nhẹ khi hover/focus trên SketchBox và các ghi chú vẽ tay (tắt hoàn toàn khi prefers-reduced-motion: reduce hoặc data-inkwell-animated='false').",
+      "Tinh chỉnh chủ đề Ink theo sắc giấy điệp/kozo ấm và mực thủy mặc trầm (loại bỏ ánh xám lạnh), đồng thời nâng tầm TemplateSumiDevStudio với cuộn hồ sơ dọc, vạch chọn chu sa, thước phân mục .ink-sumi-rule, thẻ ý niệm và vòng khoanh kiểm định DoodleCircle.",
+      "Viết lại toàn diện README.md và packages/*/README.md kèm ảnh chụp thực tế bản v2.3.0, danh mục đủ 102 mục nối thẳng /docs/:slug, hướng dẫn CLI/MCP/8 AI Skills, bảng benchmark và danh mục 7 thư viện trong trungtien-org.",
+    ],
+  },
+  {
+    version: "v2.2.0",
+    date: "2026-12-29",
+    tag: "Distribution",
     titleEn: "Production Distribution Overhaul, SPA Docs Router, Chalk Light & Sumi Dev Studio",
     titleVi: "Đại Tu Phân Phối Chuẩn Production, SPA Router, Phấn Sáng & Sumi Dev Studio",
     highlightsEn: [
@@ -98,11 +119,11 @@ export function ReleasesPage({ locale }: { locale: Locale }) {
           </h1>
           <p className="text-sm text-[var(--ink-muted)]">
             {vi
-              ? "Theo dõi từng mốc nâng cấp từ phiên bản khởi tạo đến chuẩn production v2.2.0."
-              : "Every milestone from initial foundation to the v2.2.0 production overhaul."}
+              ? "Theo dõi từng mốc nâng cấp từ phiên bản khởi tạo đến bản tinh chỉnh chuẩn production v2.3.0."
+              : "Every milestone from initial foundation to the v2.3.0 organic craft & documentation release."}
           </p>
         </div>
-        <WoodblockSeal text={"V2.2\nSEAL"} size={56} />
+        <WoodblockSeal text={"V2.3\nSEAL"} size={56} />
       </header>
 
       <div className="space-y-6">
@@ -113,7 +134,7 @@ export function ReleasesPage({ locale }: { locale: Locale }) {
                 <h2 className="ink-font-display text-2xl font-bold text-[var(--ink-fg)]">
                   {rel.version}
                 </h2>
-                <Badge variant={rel.version === "v2.2.0" ? "seal" : "wash"}>{rel.tag}</Badge>
+                <Badge variant={rel.version === "v2.3.0" ? "seal" : "wash"}>{rel.tag}</Badge>
               </div>
               <time className="ink-font-mono text-xs text-[var(--ink-muted)]">{rel.date}</time>
             </div>

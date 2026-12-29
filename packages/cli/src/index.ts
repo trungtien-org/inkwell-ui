@@ -5,7 +5,7 @@ import { runMcpServer } from "./commands/mcp";
 import { handleSkillCommand } from "./commands/skill";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const CLI_VERSION = "2.2.0";
+const CLI_VERSION = "2.3.0";
 const DEFAULT_REGISTRY_URL = "https://trungtien-org.github.io/inkwell-ui/r";
 const COMPONENTS_CONFIG_FILE = "components.json";
 

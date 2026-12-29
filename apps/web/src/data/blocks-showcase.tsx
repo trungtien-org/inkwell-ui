@@ -9,6 +9,7 @@ import {
   ComicPanelGrid,
   ControlCenter,
   DataTable,
+  DoodleCircle,
   DoodleUnderline,
   ExecutionTrace,
   ExportPanel,
@@ -606,18 +607,22 @@ export const BLOCKS_SHOWCASE_ITEMS: ShowcaseItemDef[] = [
     kind: "block",
     category: "Signature Craft",
     categoryVi: "Thủ Công Đặc Trưng",
-    title: "DoodleUnderline, HighlighterMark & MarginNote",
-    titleVi: "Gạch Chân Vẽ Tay, Bút Dạ & Ghi Chú Lề",
-    description: "Wavy/arc/brush underlines, translucent highlighter sweeps, and handwritten margin notes.",
-    descriptionVi: "Đường gạch chân lượn sóng/cọ vẽ, nét bút dạ quang và ghi chú bên lề sổ.",
-    code: `<DoodleUnderline variant="wavy">living ink</DoodleUnderline>\n<HighlighterMark tone="butter">giấy điệp</HighlighterMark>`,
+    title: "DoodleUnderline, DoodleCircle, HighlighterMark & MarginNote",
+    titleVi: "Gạch Chân Vẽ Tay, Khoanh Tròn, Bút Dạ & Ghi Chú Lề",
+    description: "Wavy/chalk-double/highlighter/brush underlines, organic hand-circled emphasis loops, translucent highlighter sweeps, and handwritten margin notes.",
+    descriptionVi: "Đường gạch chân sóng/phấn đôi/bút dạ, vòng khoanh tay hữu cơ, nét bút dạ quang và ghi chú lề sổ.",
+    code: `<DoodleUnderline variant="chalk-double">living ink</DoodleUnderline>\n<DoodleCircle seed="peak">102/102</DoodleCircle>\n<HighlighterMark tone="butter">giấy điệp</HighlighterMark>`,
     render: (locale) => (
       <div className="space-y-3 text-sm">
         <p className="leading-relaxed">
           {locale === "vi" ? "Kết hợp " : "Combine "}
           <DoodleUnderline variant="wavy">{locale === "vi" ? "gạch lượn sóng" : "wavy underline"}</DoodleUnderline>,{" "}
-          <HighlighterMark tone="butter">{locale === "vi" ? "bút dạ bơ" : "butter wash"}</HighlighterMark>, and{" "}
-          <HighlighterMark tone="mint">{locale === "vi" ? "xanh bạc hà" : "mint wash"}</HighlighterMark>.
+          <DoodleUnderline variant="chalk-double">{locale === "vi" ? "phấn đôi" : "chalk-double"}</DoodleUnderline>,{" "}
+          <DoodleCircle seed="demo-circle" className="ink-font-mono text-xs font-bold">
+            102/102
+          </DoodleCircle>{" "}
+          {locale === "vi" ? "và " : "and "}
+          <HighlighterMark tone="butter">{locale === "vi" ? "bút dạ bơ" : "butter wash"}</HighlighterMark>.
         </p>
         <MarginNote author="Inkwell Atelier">
           {locale === "vi" ? "100% đường SVG nhẹ, hỗ trợ dấu tiếng Việt rõ nét." : "100% vector SVG — crisp Vietnamese diacritics everywhere."}

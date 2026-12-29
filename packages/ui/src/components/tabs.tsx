@@ -46,7 +46,7 @@ export function TabsTrigger({
   return (
     <BaseTabs.Tab
       className={cn(
-        "ink-font-display inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap px-3.5 py-1.5 text-sm font-medium select-none transition-all",
+        "ink-font-display inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap px-3.5 py-1.5 text-sm font-medium select-none transition-[transform,color,background-color,border-color]",
         "border-[length:var(--ink-stroke-width)] border-transparent [border-radius:var(--ink-radius-sm)] text-[var(--ink-muted)]",
         "hover:text-[var(--ink-fg)] hover:bg-[var(--ink-surface)]/75",
         "data-[active]:bg-[var(--ink-accent)] data-[active]:text-[var(--ink-accent-fg)] data-[active]:border-[var(--ink-border)] data-[active]:shadow-[2px_2px_0_var(--ink-shadow-color)]",

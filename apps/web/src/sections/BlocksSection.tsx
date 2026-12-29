@@ -5,7 +5,13 @@ import { BLOCKS_SHOWCASE_ITEMS } from "../data/blocks-showcase";
 import { UI_SHOWCASE_ITEMS } from "../data/ui-showcase";
 import type { Locale } from "../i18n";
 
-export function BlocksSection({ locale }: { locale: Locale }) {
+export function BlocksSection({
+  locale,
+  onOpenDetail,
+}: {
+  locale: Locale;
+  onOpenDetail: (slug: string) => void;
+}) {
   const vi = locale === "vi";
   const [query, setQuery] = React.useState("");
   const [category, setCategory] = React.useState<string>("All");
@@ -44,11 +50,11 @@ export function BlocksSection({ locale }: { locale: Locale }) {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="ink-font-display text-3xl font-bold">
+              <h1 className="ink-font-display text-3xl font-bold">
                 {vi
                   ? `${BLOCKS_SHOWCASE_ITEMS.length} Khối Minh Họa, App, AI & Studios`
                   : `${BLOCKS_SHOWCASE_ITEMS.length} Illustrated App, Data, AI & Studio Blocks`}
-              </h2>
+              </h1>
               <Badge variant="seal">
                 {BLOCKS_SHOWCASE_ITEMS.length} / {BLOCKS_SHOWCASE_ITEMS.length}{" "}
                 {vi ? "blocks đang chạy" : "blocks live"}
@@ -59,8 +65,8 @@ export function BlocksSection({ locale }: { locale: Locale }) {
             </div>
             <p className="text-sm text-[var(--ink-muted)]">
               {vi
-                ? "100% các khối Data, Ops, AI Agent, Productivity, SaaS, Studios & Templates chạy tương tác trực tiếp trên 5 chất liệu vẽ tay."
-                : "Every Data, Ops, AI, Productivity, SaaS, Studio & Template block running live across all 5 hand-drawn art mediums."}
+                ? "100% các khối Data, Ops, AI Agent, Productivity, SaaS, Studios & Templates (gồm cả Sumi Dev Studio) chạy tương tác trực tiếp trên 5 chất liệu vẽ tay."
+                : "Every Data, Ops, AI, Productivity, SaaS, Studio & Template block (including Sumi Dev Studio) running live across all 5 hand-drawn art mediums."}
             </p>
           </div>
 
@@ -79,6 +85,7 @@ export function BlocksSection({ locale }: { locale: Locale }) {
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
+            aria-pressed={category === "All"}
             onClick={() => setCategory("All")}
             className={`cursor-pointer border px-3 py-1 text-xs font-medium [border-radius:var(--ink-radius-pill)] ${
               category === "All"
@@ -92,6 +99,7 @@ export function BlocksSection({ locale }: { locale: Locale }) {
             <button
               key={key}
               type="button"
+              aria-pressed={category === key}
               onClick={() => setCategory(key)}
               className={`cursor-pointer border px-3 py-1 text-xs font-medium [border-radius:var(--ink-radius-pill)] ${
                 category === key
@@ -112,7 +120,12 @@ export function BlocksSection({ locale }: { locale: Locale }) {
         ) : (
           <div className="grid grid-flow-dense grid-cols-1 gap-7 lg:grid-cols-2">
             {filtered.map((item) => (
-              <ShowcaseCard key={item.slug} item={item} locale={locale} />
+              <ShowcaseCard
+                key={item.slug}
+                item={item}
+                locale={locale}
+                onOpenDetail={onOpenDetail}
+              />
             ))}
           </div>
         )}

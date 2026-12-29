@@ -23,7 +23,7 @@ export function DialogContent({
       <BaseDialog.Viewport className="fixed inset-0 z-50 flex items-center justify-center p-4">
         <BaseDialog.Popup
           className={cn(
-            "ink-frame relative w-full max-w-lg max-h-[85vh] overflow-y-auto p-6 outline-none",
+            "ink-frame relative w-full max-w-lg max-h-[85vh] overflow-y-auto p-6 focus-visible:outline-2 focus-visible:outline-dashed focus-visible:outline-[var(--ink-ring)]",
             className,
           )}
           {...props}

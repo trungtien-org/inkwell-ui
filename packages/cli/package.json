@@ -1,7 +1,7 @@
 {
-  "name": "@inkwell-ui/cli",
-  "version": "0.1.0",
-  "description": "CLI, registry installer, AI skills manager & stdio MCP server for Inkwell UI",
+  "name": "@trungtien-org/inkwell-ui-cli",
+  "version": "2.2.0",
+  "description": "Standalone CLI, shadcn-compatible registry installer, AI skills manager & stdio MCP server for Inkwell UI",
   "license": "MIT",
   "author": "trungtien-org",
   "homepage": "https://trungtien-org.github.io/inkwell-ui/",
@@ -38,7 +38,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsup",
+    "build": "tsup && node ../../scripts/bundle-cli-assets.mjs",
     "typecheck": "tsc --noEmit",
     "test": "npm run build && node --test src/__tests__/cli-mcp.test.mjs"
   },

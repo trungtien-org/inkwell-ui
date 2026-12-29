@@ -90,7 +90,7 @@ export function OtpInput({
                 }
               }}
               className={cn(
-                "ink-inset ink-font-display h-11 w-10 text-center text-lg font-bold transition-all focus:border-[var(--ink-accent)] focus:bg-[var(--ink-surface)] focus:outline-none sm:h-12 sm:w-11",
+                "ink-inset ink-font-display h-11 w-10 text-center text-lg font-bold transition-colors focus:border-[var(--ink-accent)] focus:bg-[var(--ink-surface)] focus-visible:outline-2 focus-visible:outline-dashed focus-visible:outline-[var(--ink-ring)] sm:h-12 sm:w-11",
                 ch && "border-[var(--ink-border)] bg-[var(--ink-wash-c)]",
               )}
             />

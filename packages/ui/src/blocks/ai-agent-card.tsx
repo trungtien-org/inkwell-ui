@@ -17,19 +17,28 @@ export interface AiAgentCardProps extends React.HTMLAttributes<HTMLDivElement> {
   initialState?: AiAgentState;
   tools?: string[];
   thought?: string;
+  locale?: "en" | "vi";
 }
 
 const STATE_SEQUENCE: AiAgentState[] = ["thinking", "tool-calling", "sketching", "ready"];
 
 export function AiAgentCard({
   name = "Inkwell Muse",
-  role = "Hand-Drawn Craft Co-Pilot",
+  role,
   initialState = "sketching",
   tools = ["sketchRect", "watercolorWash", "dongHoPalette", "vietnameseKern"],
-  thought = "Composing double-stroke frame with warm giấy điệp undertones and balanced vermilion seal...",
+  thought,
+  locale = "en",
   className,
   ...props
 }: AiAgentCardProps) {
+  const vi = locale === "vi";
+  const resolvedRole = role ?? (vi ? "Trợ Lý Thủ Công Vẽ Tay" : "Hand-Drawn Craft Co-Pilot");
+  const resolvedThought =
+    thought ??
+    (vi
+      ? "Đang dựng khung nét đôi trên nền giấy điệp ấm cùng dấu triện đỏ son cân đối..."
+      : "Composing double-stroke frame with warm giấy điệp undertones and balanced vermilion seal...");
   const { playSound } = useInkwell();
   const [state, setState] = React.useState<AiAgentState>(initialState);
   const [activeToolIdx, setActiveToolIdx] = React.useState(0);
@@ -43,11 +52,11 @@ export function AiAgentCard({
   };
 
   const stateBadge: Record<AiAgentState, { label: string; variant: "wash" | "warning" | "accent" | "success" | "default" }> = {
-    idle: { label: "Idle", variant: "default" },
-    thinking: { label: "Pondering...", variant: "wash" },
-    "tool-calling": { label: "Invoking Tool", variant: "warning" },
-    sketching: { label: "Inking Strokes", variant: "accent" },
-    ready: { label: "Masterpiece Ready", variant: "success" },
+    idle: { label: vi ? "Đang chờ" : "Idle", variant: "default" },
+    thinking: { label: vi ? "Đang suy luận..." : "Pondering...", variant: "wash" },
+    "tool-calling": { label: vi ? "Đang gọi công cụ" : "Invoking Tool", variant: "warning" },
+    sketching: { label: vi ? "Đang đi nét mực" : "Inking Strokes", variant: "accent" },
+    ready: { label: vi ? "Đã hoàn thiện" : "Masterpiece Ready", variant: "success" },
   };
 
   const meta = stateBadge[state];
@@ -67,7 +76,7 @@ export function AiAgentCard({
           </span>
           <div>
             <div className="ink-font-display text-base font-bold leading-tight">{name}</div>
-            <div className="ink-font-hand text-xs text-[var(--ink-muted)]">{role}</div>
+            <div className="ink-font-hand text-xs text-[var(--ink-muted)]">{resolvedRole}</div>
           </div>
         </div>
 
@@ -80,7 +89,7 @@ export function AiAgentCard({
       </div>
 
       <p className="ink-surface ink-font-serif p-3 text-xs italic leading-relaxed text-[var(--ink-fg)]">
-        “{thought}”
+        “{resolvedThought}”
       </p>
 
       <div className="flex flex-wrap items-center gap-1.5">
@@ -105,7 +114,7 @@ export function AiAgentCard({
           mcp://inkwell-ui · 8 tools
         </span>
         <Button size="sm" variant="outline" onClick={cycleState}>
-          Next Step →
+          {vi ? "Bước tiếp →" : "Next Step →"}
         </Button>
       </div>
     </div>

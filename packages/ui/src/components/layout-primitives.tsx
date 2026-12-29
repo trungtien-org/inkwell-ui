@@ -117,7 +117,7 @@ export function InkMarker({
         <span
           aria-hidden="true"
           style={{ borderColor: color }}
-          className="pointer-events-none absolute inset-0 border-[1.7px] [border-radius:var(--ink-radius-sm)]"
+          className="pointer-events-none absolute inset-0 border-2 [border-radius:var(--ink-radius-sm)]"
         />
       ) : (
         <svg

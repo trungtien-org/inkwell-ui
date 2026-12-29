@@ -15,6 +15,7 @@
   --ink-fg: #182b42;
   --ink-muted: #46617d;
   --ink-border: #1d4e89;
+  --ink-border-strong: #153c6b;
   --ink-border-subtle: rgba(29, 78, 137, 0.34);
   --ink-ring: #1d4e89;
 
@@ -34,10 +35,11 @@
   --ink-radius-lg: 3px;
   --ink-radius-pill: 3px;
 
-  --ink-stroke-width: 1.5px;
+  --ink-stroke-width: 2px;
   --ink-frame-border-style: solid;
-  --ink-frame-outline: none;
+  --ink-frame-outline: 0px solid transparent;
   --ink-frame-outline-offset: 0px;
+  --ink-shadow-offset: 2px;
   --ink-shadow-offset-x: 0px;
   --ink-shadow-offset-y: 0px;
   --ink-shadow-color: rgba(29, 78, 137, 0.24);
@@ -58,7 +60,7 @@
   --ink-surface-size: 20px 20px, 20px 20px;
 
   /* Isolated 4-Corner Overshoot Guidelines (+) & Double Graphite Hairline */
-  --ink-frame-border: 1.5px solid var(--ink-border);
+  --ink-frame-border: 2px solid var(--ink-border);
   --ink-frame-shadow:
     inset 0 0 0 3px var(--ink-surface),
     inset 0 0 0 4px rgba(29, 78, 137, 0.3);
@@ -71,24 +73,24 @@
 
   /* Horizontal overshoot guidelines extending 9px past left & right edges */
   --ink-frame-before-content: "";
-  --ink-frame-before-top: -1.5px;
+  --ink-frame-before-top: -2px;
   --ink-frame-before-right: -9px;
-  --ink-frame-before-bottom: -1.5px;
+  --ink-frame-before-bottom: -2px;
   --ink-frame-before-left: -9px;
   --ink-frame-before-bg: none;
   --ink-frame-before-clip: none;
   --ink-frame-before-radius: 0;
-  --ink-frame-before-border-top: 1.35px solid rgba(29, 78, 137, 0.78);
-  --ink-frame-before-border-bottom: 1.35px solid rgba(29, 78, 137, 0.78);
+  --ink-frame-before-border-top: 1px solid rgba(29, 78, 137, 0.78);
+  --ink-frame-before-border-bottom: 1px solid rgba(29, 78, 137, 0.78);
 
   /* Vertical overshoot guidelines extending 9px past top & bottom edges */
   --ink-frame-after-content: "";
   --ink-frame-after-top: -9px;
-  --ink-frame-after-right: -1.5px;
+  --ink-frame-after-right: -2px;
   --ink-frame-after-bottom: -9px;
-  --ink-frame-after-left: -1.5px;
-  --ink-frame-after-border-left: 1.35px solid rgba(29, 78, 137, 0.78);
-  --ink-frame-after-border-right: 1.35px solid rgba(29, 78, 137, 0.78);
+  --ink-frame-after-left: -2px;
+  --ink-frame-after-border-left: 1px solid rgba(29, 78, 137, 0.78);
+  --ink-frame-after-border-right: 1px solid rgba(29, 78, 137, 0.78);
 
   --ink-surface-shadow: none;
   --ink-btn-font: var(--ink-font-mono);
@@ -118,6 +120,7 @@
   --ink-fg: #e8f4ff;
   --ink-muted: #98b9d8;
   --ink-border: #78c4fa;
+  --ink-border-strong: #a8daff;
   --ink-border-subtle: rgba(120, 196, 250, 0.34);
   --ink-ring: #78c4fa;
 
@@ -141,10 +144,10 @@
     inset 0 0 0 3px var(--ink-surface),
     inset 0 0 0 4px var(--ink-accent),
     4px 4px 0 rgba(120, 196, 250, 0.24);
-  --ink-frame-before-border-top: 1.35px solid rgba(120, 196, 250, 0.8);
-  --ink-frame-before-border-bottom: 1.35px solid rgba(120, 196, 250, 0.8);
-  --ink-frame-after-border-left: 1.35px solid rgba(120, 196, 250, 0.8);
-  --ink-frame-after-border-right: 1.35px solid rgba(120, 196, 250, 0.8);
+  --ink-frame-before-border-top: 1px solid rgba(120, 196, 250, 0.8);
+  --ink-frame-before-border-bottom: 1px solid rgba(120, 196, 250, 0.8);
+  --ink-frame-after-border-left: 1px solid rgba(120, 196, 250, 0.8);
+  --ink-frame-after-border-right: 1px solid rgba(120, 196, 250, 0.8);
   --ink-btn-shadow: 2px 2px 0 rgba(120, 196, 250, 0.32);
   --ink-btn-hover-shadow: 3px 3px 0 rgba(120, 196, 250, 0.45);
 

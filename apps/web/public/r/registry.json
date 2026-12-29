@@ -1,50 +1,21 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "inkwell-ui",
+  "version": "2.2.0",
   "homepage": "https://trungtien-org.github.io/inkwell-ui",
   "items": [
     {
       "name": "inkwell-styles",
       "type": "registry:style",
       "title": "Inkwell Styles & 5 Art Mediums",
-      "description": "Core --ink-* CSS tokens, organic primitives (.ink-paper, .ink-surface, .ink-frame, .ink-wash, .ink-hatch, .ink-ruled-paper), and all 5 hand-drawn art mediums (ink, draft, watercolor, woodblock, chalk) in Light & Dark modes.",
+      "description": "Self-contained --ink-* CSS tokens, organic primitives (.ink-paper, .ink-surface, .ink-frame, .ink-wash, .ink-hatch, .ink-ruled-paper), and all 5 hand-drawn art mediums (ink, draft, watercolor, woodblock, chalk) in Light & Dark modes.",
       "dependencies": [],
       "registryDependencies": [],
       "files": [
         {
-          "path": "inkwell-ui/styles/tokens.css",
+          "path": "styles/inkwell.css",
           "type": "registry:file",
-          "target": "src/styles/tokens.css"
-        },
-        {
-          "path": "inkwell-ui/styles/themes/ink.css",
-          "type": "registry:file",
-          "target": "src/styles/themes/ink.css"
-        },
-        {
-          "path": "inkwell-ui/styles/themes/draft.css",
-          "type": "registry:file",
-          "target": "src/styles/themes/draft.css"
-        },
-        {
-          "path": "inkwell-ui/styles/themes/watercolor.css",
-          "type": "registry:file",
-          "target": "src/styles/themes/watercolor.css"
-        },
-        {
-          "path": "inkwell-ui/styles/themes/woodblock.css",
-          "type": "registry:file",
-          "target": "src/styles/themes/woodblock.css"
-        },
-        {
-          "path": "inkwell-ui/styles/themes/chalk.css",
-          "type": "registry:file",
-          "target": "src/styles/themes/chalk.css"
-        },
-        {
-          "path": "inkwell-ui/styles/index.css",
-          "type": "registry:file",
-          "target": "src/styles/index.css"
+          "target": "src/styles/inkwell.css"
         }
       ]
     },
@@ -52,42 +23,49 @@
       "name": "inkwell-provider",
       "type": "registry:ui",
       "title": "InkwellProvider, Sketch Engine & Foley Synth",
-      "description": "Context provider for switching 5 art mediums, light/dark modes, roughness (subtle/hand/expressive), animated strokes, deterministic sketchy geometry engine, SVG watercolor/woodblock filters, and zero-asset Web Audio foley.",
+      "description": "Context provider for switching 5 art mediums, light/dark modes, roughness (subtle/hand/expressive), reduced-motion aware animated strokes, deterministic sketchy geometry engine, SVG watercolor/woodblock filters, and zero-asset Web Audio foley.",
       "dependencies": [
         "clsx",
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-styles"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-styles.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/lib/types.ts",
-          "type": "registry:lib"
+          "path": "inkwell/types.ts",
+          "type": "registry:lib",
+          "target": "src/lib/inkwell/types.ts"
         },
         {
-          "path": "inkwell-ui/lib/cn.ts",
-          "type": "registry:lib"
+          "path": "inkwell/cn.ts",
+          "type": "registry:lib",
+          "target": "src/lib/inkwell/cn.ts"
         },
         {
-          "path": "inkwell-ui/lib/sketch-engine.ts",
-          "type": "registry:lib"
+          "path": "inkwell/sketch-engine.ts",
+          "type": "registry:lib",
+          "target": "src/lib/inkwell/sketch-engine.ts"
         },
         {
-          "path": "inkwell-ui/lib/sound.ts",
-          "type": "registry:lib"
+          "path": "inkwell/sound.ts",
+          "type": "registry:lib",
+          "target": "src/lib/inkwell/sound.ts"
         },
         {
-          "path": "inkwell-ui/lib/svg-filters.tsx",
-          "type": "registry:lib"
+          "path": "inkwell/svg-filters.tsx",
+          "type": "registry:lib",
+          "target": "src/lib/inkwell/svg-filters.tsx"
         },
         {
-          "path": "inkwell-ui/lib/use-viewport-animation.ts",
-          "type": "registry:lib"
+          "path": "inkwell/use-viewport-animation.ts",
+          "type": "registry:lib",
+          "target": "src/lib/inkwell/use-viewport-animation.ts"
         },
         {
-          "path": "inkwell-ui/provider/InkwellProvider.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/inkwell-provider.tsx",
+          "type": "registry:lib",
+          "target": "src/lib/inkwell/inkwell-provider.tsx"
         }
       ]
     },
@@ -103,12 +81,14 @@
       "registryDependencies": [],
       "files": [
         {
-          "path": "inkwell-ui/icons/InkIcon.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/ink-icon.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/ink-icon.tsx"
         },
         {
-          "path": "inkwell-ui/icons/index.ts",
-          "type": "registry:ui"
+          "path": "inkwell/icons.ts",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/icons.ts"
         }
       ]
     },
@@ -123,13 +103,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/accordion.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/accordion.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/accordion.tsx"
         }
       ]
     },
@@ -143,15 +124,16 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "ink-icons",
-        "inkwell-provider",
-        "button",
-        "spinner"
+        "https://trungtien-org.github.io/inkwell-ui/r/button.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/spinner.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/action-button.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/action-button.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/action-button.tsx"
         }
       ]
     },
@@ -166,12 +148,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/alert-dialog.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/alert-dialog.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/alert-dialog.tsx"
         }
       ]
     },
@@ -186,13 +169,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/alert.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/alert.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/alert.tsx"
         }
       ]
     },
@@ -206,12 +190,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/animated-number.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/animated-number.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/animated-number.tsx"
         }
       ]
     },
@@ -225,14 +210,15 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "ink-icons",
-        "inkwell-provider",
-        "badge"
+        "https://trungtien-org.github.io/inkwell-ui/r/badge.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/announcement-bar.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/announcement-bar.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/announcement-bar.tsx"
         }
       ]
     },
@@ -246,12 +232,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/avatar.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/avatar.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/avatar.tsx"
         }
       ]
     },
@@ -266,12 +253,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/badge.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/badge.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/badge.tsx"
         }
       ]
     },
@@ -285,13 +273,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/breadcrumb.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/breadcrumb.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/breadcrumb.tsx"
         }
       ]
     },
@@ -306,12 +295,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/button.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/button.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/button.tsx"
         }
       ]
     },
@@ -325,13 +315,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/calendar.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/calendar.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/calendar.tsx"
         }
       ]
     },
@@ -345,12 +336,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/card.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/card.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/card.tsx"
         }
       ]
     },
@@ -364,13 +356,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/carousel.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/carousel.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/carousel.tsx"
         }
       ]
     },
@@ -385,12 +378,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/checkbox.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/checkbox.tsx"
         }
       ]
     },
@@ -404,13 +398,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/code-block.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/code-block.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/code-block.tsx"
         }
       ]
     },
@@ -425,12 +420,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/collapsible.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/collapsible.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/collapsible.tsx"
         }
       ]
     },
@@ -444,13 +440,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/combobox.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/combobox.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/combobox.tsx"
         }
       ]
     },
@@ -464,13 +461,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/context-menu.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/context-menu.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/context-menu.tsx"
         }
       ]
     },
@@ -485,16 +483,17 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "ink-icons",
-        "inkwell-provider",
-        "button",
-        "calendar",
-        "popover"
+        "https://trungtien-org.github.io/inkwell-ui/r/button.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/calendar.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/popover.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/date-picker.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/date-picker.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/date-picker.tsx"
         }
       ]
     },
@@ -509,13 +508,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/dialog.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/dialog.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/dialog.tsx"
         }
       ]
     },
@@ -529,13 +529,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/drawer.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/drawer.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/drawer.tsx"
         }
       ]
     },
@@ -550,12 +551,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/dropdown-menu.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/dropdown-menu.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/dropdown-menu.tsx"
         }
       ]
     },
@@ -569,14 +571,15 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "ink-icons",
-        "inkwell-provider",
-        "badge"
+        "https://trungtien-org.github.io/inkwell-ui/r/badge.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/file-dropzone.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/file-dropzone.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/file-dropzone.tsx"
         }
       ]
     },
@@ -590,15 +593,16 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "ink-icons",
-        "inkwell-provider",
-        "input",
-        "label"
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/input.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/label.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/form-field.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/form-field.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/form-field.tsx"
         }
       ]
     },
@@ -612,12 +616,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/hover-card.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/hover-card.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/hover-card.tsx"
         }
       ]
     },
@@ -631,12 +636,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/input-group.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/input-group.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/input-group.tsx"
         }
       ]
     },
@@ -650,12 +656,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/input.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/input.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/input.tsx"
         }
       ]
     },
@@ -669,12 +676,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/kbd.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/kbd.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/kbd.tsx"
         }
       ]
     },
@@ -688,12 +696,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/label.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/label.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/label.tsx"
         }
       ]
     },
@@ -707,12 +716,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/layout-primitives.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/layout-primitives.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/layout-primitives.tsx"
         }
       ]
     },
@@ -726,12 +736,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/otp-input.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/otp-input.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/otp-input.tsx"
         }
       ]
     },
@@ -745,13 +756,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/pagination.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/pagination.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/pagination.tsx"
         }
       ]
     },
@@ -766,12 +778,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/popover.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/popover.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/popover.tsx"
         }
       ]
     },
@@ -786,12 +799,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/progress.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/progress.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/progress.tsx"
         }
       ]
     },
@@ -806,12 +820,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/radio-group.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/radio-group.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/radio-group.tsx"
         }
       ]
     },
@@ -825,13 +840,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/resizable.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/resizable.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/resizable.tsx"
         }
       ]
     },
@@ -845,12 +861,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/scroll-area.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/scroll-area.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/scroll-area.tsx"
         }
       ]
     },
@@ -864,13 +881,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/secret-field.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/secret-field.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/secret-field.tsx"
         }
       ]
     },
@@ -885,13 +903,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/select.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/select.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/select.tsx"
         }
       ]
     },
@@ -905,12 +924,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/separator.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/separator.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/separator.tsx"
         }
       ]
     },
@@ -925,13 +945,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/sheet.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/sheet.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/sheet.tsx"
         }
       ]
     },
@@ -945,12 +966,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/skeleton.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/skeleton.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/skeleton.tsx"
         }
       ]
     },
@@ -965,12 +987,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/slider.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/slider.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/slider.tsx"
         }
       ]
     },
@@ -984,12 +1007,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/spinner.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/spinner.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/spinner.tsx"
         }
       ]
     },
@@ -1004,12 +1028,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/switch.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/switch.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/switch.tsx"
         }
       ]
     },
@@ -1023,12 +1048,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/table.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/table.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/table.tsx"
         }
       ]
     },
@@ -1043,12 +1069,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/tabs.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/tabs.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/tabs.tsx"
         }
       ]
     },
@@ -1062,13 +1089,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/tag-input.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/tag-input.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/tag-input.tsx"
         }
       ]
     },
@@ -1082,12 +1110,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/textarea.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/textarea.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/textarea.tsx"
         }
       ]
     },
@@ -1101,13 +1130,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/toast.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/toast.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/toast.tsx"
         }
       ]
     },
@@ -1122,12 +1152,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/toggle-group.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/toggle-group.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/toggle-group.tsx"
         }
       ]
     },
@@ -1142,12 +1173,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/components/tooltip.tsx",
-          "type": "registry:ui"
+          "path": "inkwell/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/tooltip.tsx"
         }
       ]
     },
@@ -1161,16 +1193,17 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "badge",
-        "button",
-        "spinner",
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/badge.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/button.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/spinner.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/ai-agent-card.tsx",
-          "type": "registry:block"
+          "path": "inkwell/ai-agent-card.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/ai-agent-card.tsx"
         }
       ]
     },
@@ -1184,15 +1217,16 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "badge",
-        "button",
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/badge.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/button.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/app-shell.tsx",
-          "type": "registry:block"
+          "path": "inkwell/app-shell.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/app-shell.tsx"
         }
       ]
     },
@@ -1206,18 +1240,19 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "button",
-        "form-field",
-        "input",
-        "separator",
-        "ink-icons",
-        "inkwell-provider",
-        "woodblock-seal"
+        "https://trungtien-org.github.io/inkwell-ui/r/button.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/form-field.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/input.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/separator.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/woodblock-seal.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/auth-card.tsx",
-          "type": "registry:block"
+          "path": "inkwell/auth-card.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/auth-card.tsx"
         }
       ]
     },
@@ -1231,12 +1266,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/comic-panel-grid.tsx",
-          "type": "registry:block"
+          "path": "inkwell/comic-panel-grid.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/comic-panel-grid.tsx"
         }
       ]
     },
@@ -1250,14 +1286,15 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "switch",
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/switch.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/control-center.tsx",
-          "type": "registry:block"
+          "path": "inkwell/control-center.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/control-center.tsx"
         }
       ]
     },
@@ -1271,18 +1308,19 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "badge",
-        "checkbox",
-        "form-field",
-        "pagination",
-        "table",
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/badge.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/checkbox.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/form-field.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/pagination.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/table.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/data-table.tsx",
-          "type": "registry:block"
+          "path": "inkwell/data-table.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/data-table.tsx"
         }
       ]
     },
@@ -1296,12 +1334,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/doodle-annotations.tsx",
-          "type": "registry:block"
+          "path": "inkwell/doodle-annotations.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/doodle-annotations.tsx"
         }
       ]
     },
@@ -1315,14 +1354,15 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "badge",
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/badge.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/execution-trace.tsx",
-          "type": "registry:block"
+          "path": "inkwell/execution-trace.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/execution-trace.tsx"
         }
       ]
     },
@@ -1336,16 +1376,17 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "badge",
-        "button",
-        "switch",
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/badge.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/button.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/switch.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/export-panel.tsx",
-          "type": "registry:block"
+          "path": "inkwell/export-panel.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/export-panel.tsx"
         }
       ]
     },
@@ -1359,16 +1400,17 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "badge",
-        "button",
-        "progress",
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/badge.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/button.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/progress.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/flashcard-deck.tsx",
-          "type": "registry:block"
+          "path": "inkwell/flashcard-deck.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/flashcard-deck.tsx"
         }
       ]
     },
@@ -1382,13 +1424,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/floating-dock.tsx",
-          "type": "registry:block"
+          "path": "inkwell/floating-dock.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/floating-dock.tsx"
         }
       ]
     },
@@ -1402,14 +1445,15 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "button",
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/button.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/focus-timer.tsx",
-          "type": "registry:block"
+          "path": "inkwell/focus-timer.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/focus-timer.tsx"
         }
       ]
     },
@@ -1423,14 +1467,15 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "badge",
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/badge.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/folder-deck.tsx",
-          "type": "registry:block"
+          "path": "inkwell/folder-deck.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/folder-deck.tsx"
         }
       ]
     },
@@ -1444,16 +1489,17 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "badge",
-        "button",
-        "input",
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/badge.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/button.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/input.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/full-chat.tsx",
-          "type": "registry:block"
+          "path": "inkwell/full-chat.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/full-chat.tsx"
         }
       ]
     },
@@ -1467,13 +1513,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "badge",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/badge.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/illustrated-timeline.tsx",
-          "type": "registry:block"
+          "path": "inkwell/illustrated-timeline.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/illustrated-timeline.tsx"
         }
       ]
     },
@@ -1488,16 +1535,17 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "dialog",
-        "input",
-        "kbd",
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/dialog.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/input.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/kbd.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/ink-command-palette.tsx",
-          "type": "registry:block"
+          "path": "inkwell/ink-command-palette.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/ink-command-palette.tsx"
         }
       ]
     },
@@ -1511,16 +1559,17 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "badge",
-        "button",
-        "input",
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/badge.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/button.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/input.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/kanban-board.tsx",
-          "type": "registry:block"
+          "path": "inkwell/kanban-board.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/kanban-board.tsx"
         }
       ]
     },
@@ -1534,16 +1583,17 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "avatar",
-        "badge",
-        "progress",
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/avatar.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/badge.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/progress.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/leaderboard.tsx",
-          "type": "registry:block"
+          "path": "inkwell/leaderboard.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/leaderboard.tsx"
         }
       ]
     },
@@ -1557,12 +1607,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/living-botanical-canvas.tsx",
-          "type": "registry:block"
+          "path": "inkwell/living-botanical-canvas.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/living-botanical-canvas.tsx"
         }
       ]
     },
@@ -1576,17 +1627,18 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "animated-number",
-        "badge",
-        "ink-icons",
-        "inkwell-provider",
-        "sketch-box",
-        "woodblock-seal"
+        "https://trungtien-org.github.io/inkwell-ui/r/animated-number.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/badge.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/sketch-box.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/woodblock-seal.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/marketing-showcase.tsx",
-          "type": "registry:block"
+          "path": "inkwell/marketing-showcase.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/marketing-showcase.tsx"
         }
       ]
     },
@@ -1600,15 +1652,16 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "badge",
-        "button",
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/badge.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/button.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/notification-center.tsx",
-          "type": "registry:block"
+          "path": "inkwell/notification-center.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/notification-center.tsx"
         }
       ]
     },
@@ -1622,14 +1675,15 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "badge",
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/badge.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/palette-picker.tsx",
-          "type": "registry:block"
+          "path": "inkwell/palette-picker.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/palette-picker.tsx"
         }
       ]
     },
@@ -1643,16 +1697,17 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "badge",
-        "button",
-        "switch",
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/badge.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/button.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/switch.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/pricing-table.tsx",
-          "type": "registry:block"
+          "path": "inkwell/pricing-table.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/pricing-table.tsx"
         }
       ]
     },
@@ -1666,17 +1721,18 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "button",
-        "checkbox",
-        "input",
-        "progress",
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/button.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/checkbox.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/input.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/progress.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/project-checklist.tsx",
-          "type": "registry:block"
+          "path": "inkwell/project-checklist.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/project-checklist.tsx"
         }
       ]
     },
@@ -1690,16 +1746,17 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "badge",
-        "button",
-        "form-field",
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/badge.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/button.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/form-field.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/prompt-library.tsx",
-          "type": "registry:block"
+          "path": "inkwell/prompt-library.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/prompt-library.tsx"
         }
       ]
     },
@@ -1713,16 +1770,17 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "button",
-        "progress",
-        "ink-icons",
-        "inkwell-provider",
-        "woodblock-seal"
+        "https://trungtien-org.github.io/inkwell-ui/r/button.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/progress.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/woodblock-seal.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/questionnaire.tsx",
-          "type": "registry:block"
+          "path": "inkwell/questionnaire.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/questionnaire.tsx"
         }
       ]
     },
@@ -1736,16 +1794,17 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "button",
-        "input",
-        "ink-icons",
-        "inkwell-provider",
-        "woodblock-seal"
+        "https://trungtien-org.github.io/inkwell-ui/r/button.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/input.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/woodblock-seal.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/scenic-footer.tsx",
-          "type": "registry:block"
+          "path": "inkwell/scenic-footer.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/scenic-footer.tsx"
         }
       ]
     },
@@ -1759,19 +1818,20 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "badge",
-        "button",
-        "input",
-        "label",
-        "switch",
-        "ink-icons",
-        "inkwell-provider",
-        "woodblock-seal"
+        "https://trungtien-org.github.io/inkwell-ui/r/badge.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/button.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/input.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/label.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/switch.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/woodblock-seal.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/seal-crafter-studio.tsx",
-          "type": "registry:block"
+          "path": "inkwell/seal-crafter-studio.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/seal-crafter-studio.tsx"
         }
       ]
     },
@@ -1785,15 +1845,16 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "badge",
-        "button",
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/badge.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/button.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/sketch-404.tsx",
-          "type": "registry:block"
+          "path": "inkwell/sketch-404.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/sketch-404.tsx"
         }
       ]
     },
@@ -1807,13 +1868,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/sketch-audio-player.tsx",
-          "type": "registry:block"
+          "path": "inkwell/sketch-audio-player.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/sketch-audio-player.tsx"
         }
       ]
     },
@@ -1827,12 +1889,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/sketch-box.tsx",
-          "type": "registry:block"
+          "path": "inkwell/sketch-box.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/sketch-box.tsx"
         }
       ]
     },
@@ -1846,17 +1909,18 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "badge",
-        "button",
-        "tabs",
-        "ink-icons",
-        "inkwell-provider",
-        "sketch-flowchart"
+        "https://trungtien-org.github.io/inkwell-ui/r/badge.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/button.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/sketch-flowchart.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/tabs.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/sketch-canvas-studio.tsx",
-          "type": "registry:block"
+          "path": "inkwell/sketch-canvas-studio.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/sketch-canvas-studio.tsx"
         }
       ]
     },
@@ -1870,12 +1934,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/sketch-chart.tsx",
-          "type": "registry:block"
+          "path": "inkwell/sketch-chart.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/sketch-chart.tsx"
         }
       ]
     },
@@ -1889,15 +1954,16 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "button",
-        "input",
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/button.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/input.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/sketch-flowchart.tsx",
-          "type": "registry:block"
+          "path": "inkwell/sketch-flowchart.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/sketch-flowchart.tsx"
         }
       ]
     },
@@ -1911,13 +1977,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/sketch-terminal.tsx",
-          "type": "registry:block"
+          "path": "inkwell/sketch-terminal.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/sketch-terminal.tsx"
         }
       ]
     },
@@ -1931,14 +1998,15 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "animated-number",
-        "badge",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/animated-number.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/badge.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/stat-bar.tsx",
-          "type": "registry:block"
+          "path": "inkwell/stat-bar.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/stat-bar.tsx"
         }
       ]
     },
@@ -1952,13 +2020,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider",
-        "woodblock-seal"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/woodblock-seal.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/storybook-callout.tsx",
-          "type": "registry:block"
+          "path": "inkwell/storybook-callout.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/storybook-callout.tsx"
         }
       ]
     },
@@ -1972,18 +2041,19 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "badge",
-        "button",
-        "input",
-        "ink-icons",
-        "inkwell-provider",
-        "doodle-annotations",
-        "sketch-flowchart"
+        "https://trungtien-org.github.io/inkwell-ui/r/badge.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/button.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/doodle-annotations.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/input.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/sketch-flowchart.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/template-brainstorm-workspace.tsx",
-          "type": "registry:block"
+          "path": "inkwell/template-brainstorm-workspace.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/template-brainstorm-workspace.tsx"
         }
       ]
     },
@@ -1997,20 +2067,46 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "alert",
-        "badge",
-        "button",
-        "progress",
-        "ink-icons",
-        "inkwell-provider",
-        "doodle-annotations",
-        "flashcard-deck",
-        "woodblock-seal"
+        "https://trungtien-org.github.io/inkwell-ui/r/alert.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/badge.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/button.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/doodle-annotations.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/flashcard-deck.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/progress.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/woodblock-seal.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/template-edtech-lesson.tsx",
-          "type": "registry:block"
+          "path": "inkwell/template-edtech-lesson.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/template-edtech-lesson.tsx"
+        }
+      ]
+    },
+    {
+      "name": "template-sumi-dev",
+      "type": "registry:block",
+      "title": "TemplateSumiDevStudio",
+      "description": "Minimalist Sumi-e ink-wash developer IDE & code review studio inspired by Sumi, featuring file tree, ink-annotated code canvas, diff toggle, and live test strip.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/inkwell-ui/r/badge.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/button.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/doodle-annotations.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/woodblock-seal.json"
+      ],
+      "files": [
+        {
+          "path": "inkwell/template-sumi-dev.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/template-sumi-dev.tsx"
         }
       ]
     },
@@ -2024,20 +2120,21 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "badge",
-        "button",
-        "input",
-        "textarea",
-        "ink-icons",
-        "inkwell-provider",
-        "living-botanical-canvas",
-        "watercolor-wash-card",
-        "woodblock-seal"
+        "https://trungtien-org.github.io/inkwell-ui/r/badge.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/button.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/input.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/living-botanical-canvas.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/textarea.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/watercolor-wash-card.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/woodblock-seal.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/template-travel-journal.tsx",
-          "type": "registry:block"
+          "path": "inkwell/template-travel-journal.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/template-travel-journal.tsx"
         }
       ]
     },
@@ -2051,13 +2148,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "badge",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/badge.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/uptime-heatmap.tsx",
-          "type": "registry:block"
+          "path": "inkwell/uptime-heatmap.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/uptime-heatmap.tsx"
         }
       ]
     },
@@ -2071,17 +2169,18 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "badge",
-        "button",
-        "slider",
-        "switch",
-        "inkwell-provider",
-        "living-botanical-canvas"
+        "https://trungtien-org.github.io/inkwell-ui/r/badge.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/button.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/living-botanical-canvas.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/slider.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/switch.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/watercolor-gallery-studio.tsx",
-          "type": "registry:block"
+          "path": "inkwell/watercolor-gallery-studio.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/watercolor-gallery-studio.tsx"
         }
       ]
     },
@@ -2095,12 +2194,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/watercolor-wash-card.tsx",
-          "type": "registry:block"
+          "path": "inkwell/watercolor-wash-card.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/watercolor-wash-card.tsx"
         }
       ]
     },
@@ -2114,13 +2214,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/weather-sketch-card.tsx",
-          "type": "registry:block"
+          "path": "inkwell/weather-sketch-card.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/weather-sketch-card.tsx"
         }
       ]
     },
@@ -2134,13 +2235,14 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "ink-icons",
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/window-frame.tsx",
-          "type": "registry:block"
+          "path": "inkwell/window-frame.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/window-frame.tsx"
         }
       ]
     },
@@ -2154,12 +2256,13 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "inkwell-provider"
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
       ],
       "files": [
         {
-          "path": "inkwell-ui/blocks/woodblock-seal.tsx",
-          "type": "registry:block"
+          "path": "inkwell/woodblock-seal.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/woodblock-seal.tsx"
         }
       ]
     }

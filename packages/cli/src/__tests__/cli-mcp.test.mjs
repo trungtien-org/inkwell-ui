@@ -10,77 +10,128 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "../../../..");
 const CLI_BIN = path.join(ROOT, "packages/cli/dist/index.js");
 
-describe("@inkwell-ui/cli & MCP server", () => {
-  it("lists skills via CLI", () => {
-    const res = spawnSync(process.execPath, [CLI_BIN, "skill", "list"], {
-      cwd: ROOT,
-      encoding: "utf8",
-    });
-    assert.equal(res.status, 0, res.stderr);
-    assert.match(res.stdout, /ink-dong-ho-woodblock/);
-    assert.match(res.stdout, /inkwell-ui/);
+describe("@trungtien-org/inkwell-ui-cli & standalone MCP server", () => {
+  it("lists 102+ registry items and 8 skills completely OUTSIDE the monorepo (cwd = os.tmpdir())", () => {
+    const outsideDir = fs.mkdtempSync(path.join(os.tmpdir(), "inkwell-outside-"));
+    try {
+      const listRes = spawnSync(process.execPath, [CLI_BIN, "list"], {
+        cwd: outsideDir,
+        encoding: "utf8",
+      });
+      assert.equal(listRes.status, 0, listRes.stderr);
+      assert.match(listRes.stdout, /Inkwell UI Registry v2\.2\.0/);
+      assert.match(listRes.stdout, /template-sumi-dev/);
+      assert.match(listRes.stdout, /woodblock-seal/);
+
+      const skillRes = spawnSync(process.execPath, [CLI_BIN, "skill", "list"], {
+        cwd: outsideDir,
+        encoding: "utf8",
+      });
+      assert.equal(skillRes.status, 0, skillRes.stderr);
+      assert.match(skillRes.stdout, /Inkwell UI AI Skills v2\.2\.0 \(8\)/);
+      assert.match(skillRes.stdout, /ink-dong-ho-woodblock/);
+    } finally {
+      fs.rmSync(outsideDir, { recursive: true, force: true });
+    }
   });
 
-  it("initializes components.json and installs a registry item from local registry", () => {
+  it("initializes components.json, installs woodblock-seal + deps, and runs diff outside monorepo", () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "inkwell-cli-test-"));
-    const localReg = path.join(ROOT, "apps/web/public/r");
+    try {
+      const initRes = spawnSync(process.execPath, [CLI_BIN, "init", "--cwd", tmp], {
+        cwd: tmp,
+        encoding: "utf8",
+      });
+      assert.equal(initRes.status, 0, initRes.stderr);
+      assert.ok(fs.existsSync(path.join(tmp, "components.json")));
 
-    const initRes = spawnSync(
-      process.execPath,
-      [CLI_BIN, "init", "--cwd", tmp, "--registry", localReg],
-      { cwd: ROOT, encoding: "utf8" },
-    );
-    assert.equal(initRes.status, 0, initRes.stderr);
-    assert.ok(fs.existsSync(path.join(tmp, "components.json")));
+      const addRes = spawnSync(
+        process.execPath,
+        [CLI_BIN, "add", "woodblock-seal", "--cwd", tmp],
+        { cwd: tmp, encoding: "utf8" },
+      );
+      assert.equal(addRes.status, 0, addRes.stderr);
+      const sealFile = path.join(tmp, "src/components/ui/inkwell/woodblock-seal.tsx");
+      assert.ok(fs.existsSync(sealFile), `Expected ${sealFile} to exist`);
+      assert.ok(fs.existsSync(path.join(tmp, "src/lib/inkwell/inkwell-provider.tsx")));
+      assert.ok(fs.existsSync(path.join(tmp, "src/styles/inkwell.css")));
 
-    const addRes = spawnSync(
-      process.execPath,
-      [CLI_BIN, "add", "woodblock-seal", "--cwd", tmp, "--registry", localReg],
-      { cwd: ROOT, encoding: "utf8" },
-    );
-    assert.equal(addRes.status, 0, addRes.stderr);
-    assert.ok(fs.existsSync(path.join(tmp, "src/components/inkwell-ui/blocks/woodblock-seal.tsx")));
-    fs.rmSync(tmp, { recursive: true, force: true });
+      const diffClean = spawnSync(
+        process.execPath,
+        [CLI_BIN, "diff", "woodblock-seal", "--cwd", tmp],
+        { cwd: tmp, encoding: "utf8" },
+      );
+      assert.equal(diffClean.status, 0, diffClean.stderr);
+      assert.match(diffClean.stdout, /\[up-to-date\] woodblock-seal/);
+
+      fs.appendFileSync(sealFile, "\n// local customization\n", "utf8");
+      const diffMod = spawnSync(
+        process.execPath,
+        [CLI_BIN, "diff", "woodblock-seal", "--cwd", tmp],
+        { cwd: tmp, encoding: "utf8" },
+      );
+      assert.equal(diffMod.status, 0, diffMod.stderr);
+      assert.match(diffMod.stdout, /\[modified\]\s+woodblock-seal/);
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
   });
 
-  it("responds to JSON-RPC MCP initialize, tools/list, and tools/call", () => {
-    const input = [
-      JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: {} }),
-      JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} }),
-      JSON.stringify({
-        jsonrpc: "2.0",
-        id: 3,
-        method: "tools/call",
-        params: { name: "list_themes_and_tokens", arguments: {} },
-      }),
-      JSON.stringify({
-        jsonrpc: "2.0",
-        id: 4,
-        method: "tools/call",
-        params: { name: "search_components", arguments: { query: "woodblock" } },
-      }),
-      JSON.stringify({
-        jsonrpc: "2.0",
-        id: 5,
-        method: "tools/call",
-        params: { name: "list_components", arguments: { type: "all" } },
-      }),
-    ].join("\n") + "\n";
+  it("responds to JSON-RPC MCP tools completely OUTSIDE the monorepo (cwd = os.tmpdir())", () => {
+    const outsideDir = fs.mkdtempSync(path.join(os.tmpdir(), "inkwell-mcp-outside-"));
+    try {
+      const input =
+        [
+          JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: {} }),
+          JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} }),
+          JSON.stringify({
+            jsonrpc: "2.0",
+            id: 3,
+            method: "tools/call",
+            params: { name: "list_themes_and_tokens", arguments: {} },
+          }),
+          JSON.stringify({
+            jsonrpc: "2.0",
+            id: 4,
+            method: "tools/call",
+            params: { name: "search_components", arguments: { query: "sumi" } },
+          }),
+          JSON.stringify({
+            jsonrpc: "2.0",
+            id: 5,
+            method: "tools/call",
+            params: { name: "list_components", arguments: { type: "all" } },
+          }),
+          JSON.stringify({
+            jsonrpc: "2.0",
+            id: 6,
+            method: "tools/call",
+            params: { name: "list_skills", arguments: {} },
+          }),
+        ].join("\n") + "\n";
 
-    const res = spawnSync(process.execPath, [CLI_BIN, "mcp"], {
-      cwd: ROOT,
-      input,
-      encoding: "utf8",
-    });
-    assert.equal(res.status, 0, res.stderr);
+      const res = spawnSync(process.execPath, [CLI_BIN, "mcp"], {
+        cwd: outsideDir,
+        input,
+        encoding: "utf8",
+      });
+      assert.equal(res.status, 0, res.stderr);
 
-    const lines = res.stdout.trim().split("\n").map((l) => JSON.parse(l));
-    assert.equal(lines.length, 5);
-    assert.equal(lines[0].result.serverInfo.name, "inkwell-ui-mcp");
-    assert.ok(lines[1].result.tools.length >= 8);
-    assert.match(lines[2].result.content[0].text, /woodblock/);
-    assert.match(lines[3].result.content[0].text, /woodblock-seal/);
-    const listed = JSON.parse(lines[4].result.content[0].text);
-    assert.ok(listed.count >= 98, `Expected >=98 registry items, got ${listed.count}`);
+      const lines = res.stdout.trim().split("\n").map((l) => JSON.parse(l));
+      assert.equal(lines.length, 6);
+      assert.equal(lines[0].result.serverInfo.name, "inkwell-ui-mcp");
+      assert.equal(lines[0].result.serverInfo.version, "2.2.0");
+      assert.ok(lines[1].result.tools.length >= 8);
+      assert.match(lines[2].result.content[0].text, /limestone/i);
+      assert.match(lines[3].result.content[0].text, /template-sumi-dev/);
+
+      const listed = JSON.parse(lines[4].result.content[0].text);
+      assert.ok(listed.count >= 102, `Expected >=102 registry items, got ${listed.count}`);
+
+      const skills = JSON.parse(lines[5].result.content[0].text);
+      assert.equal(skills.skills.length, 8, `Expected 8 skills outside repo, got ${skills.skills.length}`);
+    } finally {
+      fs.rmSync(outsideDir, { recursive: true, force: true });
+    }
   });
 });

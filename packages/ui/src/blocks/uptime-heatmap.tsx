@@ -16,6 +16,7 @@ export interface UptimeHeatmapProps extends React.HTMLAttributes<HTMLDivElement>
   title?: string;
   days?: UptimeDay[];
   seed?: string;
+  locale?: "en" | "vi";
 }
 
 function generateDefaultDays(seed: string): UptimeDay[] {
@@ -39,12 +40,15 @@ function generateDefaultDays(seed: string): UptimeDay[] {
 const OPACITIES = [0.08, 0.25, 0.48, 0.72, 0.96];
 
 export function UptimeHeatmap({
-  title = "90-Day Pigment Activity & Uptime",
+  title,
   days,
   seed = "inkwell-heatmap",
+  locale = "en",
   className,
   ...props
 }: UptimeHeatmapProps) {
+  const vi = locale === "vi";
+  const resolvedTitle = title ?? (vi ? "Nhật Ký Sắc Tố & Hoạt Động 90 Ngày" : "90-Day Pigment Activity & Uptime");
   const entries = React.useMemo(() => days ?? generateDefaultDays(seed), [days, seed]);
   const [hovered, setHovered] = React.useState<UptimeDay | null>(null);
 
@@ -55,14 +59,16 @@ export function UptimeHeatmap({
     <div className={cn("ink-frame space-y-3 p-4", className)} {...props}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h4 className="ink-font-display text-base font-bold">{title}</h4>
+          <h4 className="ink-font-display text-base font-bold">{resolvedTitle}</h4>
           <p className="ink-font-hand text-xs text-[var(--ink-muted)]">
             {hovered
-              ? `${hovered.date} · ${hovered.note ?? `Level ${hovered.level}`}`
-              : "Hover any watercolor dab to inspect daily activity."}
+              ? `${hovered.date} · ${hovered.note ?? (vi ? `Mức ${hovered.level}` : `Level ${hovered.level}`)}`
+              : vi
+                ? "Di chuột vào từng chấm màu để xem hoạt động theo ngày."
+                : "Hover any watercolor dab to inspect daily activity."}
           </p>
         </div>
-        <Badge variant="success">{uptimePct}% active</Badge>
+        <Badge variant="success">{uptimePct}% {vi ? "hoạt động" : "active"}</Badge>
       </div>
 
       <div className="grid grid-cols-15 gap-1.5 sm:grid-cols-[repeat(18,minmax(0,1fr))]">
@@ -83,9 +89,9 @@ export function UptimeHeatmap({
       </div>
 
       <div className="flex items-center justify-between text-[11px] text-[var(--ink-muted)]">
-        <span className="ink-font-mono">90 days ago</span>
+        <span className="ink-font-mono">{vi ? "90 ngày trước" : "90 days ago"}</span>
         <div className="flex items-center gap-1.5">
-          <span>Light wash</span>
+          <span>{vi ? "Loang nhạt" : "Light wash"}</span>
           {OPACITIES.map((op, i) => (
             <span
               key={i}
@@ -96,7 +102,7 @@ export function UptimeHeatmap({
               className="inline-block h-3 w-3 rounded-full border border-[var(--ink-border)]/30"
             />
           ))}
-          <span>Deep ink</span>
+          <span>{vi ? "Mực đậm" : "Deep ink"}</span>
         </div>
       </div>
     </div>

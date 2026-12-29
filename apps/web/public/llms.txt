@@ -1,56 +1,49 @@
-# Inkwell UI
+# Inkwell UI (v2.2.0)
 
 > Hand-drawn ink, architectural draft, watercolor, East Asian & Vietnamese Đông Hồ woodblock, and chalkboard UI library for React 19 & Tailwind CSS v4. Strictly non-pixel — built on deterministic sketchy SVG paths, SVG watercolor/woodblock filters, zero-asset foley Web Audio, and 65 hand-drawn organic icons.
 
 ## Installation
 
-### Option 1: Standalone npm package
-```bash
-npm install inkwell-ui
-```
-
-```tsx
-import { InkwellProvider, SketchBox, WoodblockSeal, Button } from "inkwell-ui";
-import "inkwell-ui/styles.css";
-
-export function App() {
-  return (
-    <InkwellProvider defaultTheme="woodblock" defaultMode="light">
-      <SketchBox seed="welcome" fillStyle="hachure">
-        <WoodblockSeal text={"ĐÔNG\nHỒ"} />
-        <Button variant="primary">Explore Craft</Button>
-      </SketchBox>
-    </InkwellProvider>
-  );
-}
-```
-
-### Option 2: Inkwell CLI & stdio MCP Server
-```bash
-npx @inkwell-ui/cli init
-npx @inkwell-ui/cli add inkwell-provider sketch-box woodblock-seal
-npx @inkwell-ui/cli skill list
-npx @inkwell-ui/cli mcp
-```
-
-### Option 3: shadcn-compatible Registry JSON
+### Option 1: shadcn-compatible Registry (Recommended — Works Immediately)
 ```bash
 npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json
+npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/sketch-box.json
+npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/woodblock-seal.json
+```
+
+Import the generated theme stylesheet in your app entry (e.g., `src/index.css`):
+```css
+@import "tailwindcss";
+@import "./styles/inkwell.css";
+```
+
+### Option 2: Standalone CLI, AI Skills & stdio MCP Server (`@trungtien-org/inkwell-ui-cli`)
+> Note: `@trungtien-org/inkwell-ui` and `@trungtien-org/inkwell-ui-cli` are currently distributed via GitHub / local tarball (not yet published on `npmjs.org`). The CLI bundles all registry JSON files, `llms.txt`, and 8 AI skills inside `dist/assets/` so it runs 100% standalone outside the monorepo.
+
+```bash
+# From a local tarball or cloned repo build:
+node packages/cli/dist/index.js list
+node packages/cli/dist/index.js add inkwell-provider sketch-box woodblock-seal
+node packages/cli/dist/index.js diff woodblock-seal
+node packages/cli/dist/index.js skill install --all
+node packages/cli/dist/index.js mcp
 ```
 
 ## 5 Art Mediums × Light/Dark Modes
 Switch via `<InkwellProvider>` (`target="root"` or scoped `target="self"`):
 - `data-inkwell-theme`: `"ink"` | `"draft"` | `"watercolor"` | `"woodblock"` | `"chalk"`
+  - `chalk` Light: Warm limestone plaster wall with charcoal & mineral chalk strokes (WCAG AA)
+  - `chalk` Dark: Classic moss-green classroom chalkboard with dusty white & pastel chalk
 - `data-inkwell-mode`: `"light"` | `"dark"`
 - `data-inkwell-roughness`: `"subtle"` | `"hand"` | `"expressive"`
-- `data-inkwell-animated`: `"true"` | `"false"`
+- `data-inkwell-animated`: `"true"` | `"false"` (automatically reflects `prefers-reduced-motion: reduce`)
 
 ## Core CSS Tokens
-`--ink-bg`, `--ink-surface`, `--ink-surface-alt`, `--ink-fg`, `--ink-muted`, `--ink-border`, `--ink-border-subtle`, `--ink-accent`, `--ink-accent-fg`, `--ink-secondary`, `--ink-wash-a`, `--ink-wash-b`, `--ink-wash-c`, `--ink-seal`, `--ink-font-display`, `--ink-font-hand`, `--ink-font-serif`, `--ink-font-body`, `--ink-font-mono`.
+`--ink-bg`, `--ink-surface`, `--ink-surface-alt`, `--ink-paper-tint`, `--ink-fg`, `--ink-muted`, `--ink-border`, `--ink-border-strong`, `--ink-border-subtle`, `--ink-ring`, `--ink-accent`, `--ink-accent-fg`, `--ink-secondary`, `--ink-secondary-fg`, `--ink-wash-a`, `--ink-wash-b`, `--ink-wash-c`, `--ink-seal`, `--ink-seal-fg`, `--ink-shadow-offset`, `--ink-font-display`, `--ink-font-hand`, `--ink-font-serif`, `--ink-font-body`, `--ink-font-mono`.
 
 ## Foundation Items (3)
-- **Inkwell Styles & 5 Art Mediums** (`inkwell-styles`): Core --ink-* CSS tokens, organic primitives (.ink-paper, .ink-surface, .ink-frame, .ink-wash, .ink-hatch, .ink-ruled-paper), and all 5 hand-drawn art mediums (ink, draft, watercolor, woodblock, chalk) in Light & Dark modes. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/inkwell-styles.json`
-- **InkwellProvider, Sketch Engine & Foley Synth** (`inkwell-provider`): Context provider for switching 5 art mediums, light/dark modes, roughness (subtle/hand/expressive), animated strokes, deterministic sketchy geometry engine, SVG watercolor/woodblock filters, and zero-asset Web Audio foley. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json`
+- **Inkwell Styles & 5 Art Mediums** (`inkwell-styles`): Self-contained --ink-* CSS tokens, organic primitives (.ink-paper, .ink-surface, .ink-frame, .ink-wash, .ink-hatch, .ink-ruled-paper), and all 5 hand-drawn art mediums (ink, draft, watercolor, woodblock, chalk) in Light & Dark modes. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/inkwell-styles.json`
+- **InkwellProvider, Sketch Engine & Foley Synth** (`inkwell-provider`): Context provider for switching 5 art mediums, light/dark modes, roughness (subtle/hand/expressive), reduced-motion aware animated strokes, deterministic sketchy geometry engine, SVG watercolor/woodblock filters, and zero-asset Web Audio foley. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json`
 - **Hand-Drawn Ink Icons (65 organic SVG icons)** (`ink-icons`): 65 custom hand-drawn organic SVG icons (fountain pen, brush, lotus, bamboo, woodblock seal, compass, sketchbook, UI controls) with rounded calligraphic strokes. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json`
 
 ## Accessible Base UI Components (52)
@@ -107,7 +100,7 @@ Switch via `<InkwellProvider>` (`target="root"` or scoped `target="self"`):
 - **ToggleGroup** (`toggle-group`): Accessible segmented hand-drawn toggle group powered by Base UI. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/toggle-group.json`
 - **Tooltip** (`tooltip`): Accessible margin-note tooltip powered by Base UI. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/tooltip.json`
 
-## Signature Illustrated Blocks, Studios & Templates (46)
+## Signature Illustrated Blocks, Studios & Templates (47)
 - **AiAgentCard** (`ai-agent-card`): Creative AI Muse & assistant card with live thinking/sketching/tool-calling states, hand-drawn tool badges, and interactive step trigger. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/ai-agent-card.json`
 - **AppShell** (`app-shell`): Creative sketchbook application layout shell with collapsible sidebar, topbar, active page selector, and canvas stage. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/app-shell.json`
 - **AuthCard** (`auth-card`): Woodblock-sealed Sign In / Sign Up card with hand-drawn inputs, password visibility toggle, mode switch, and instant validation. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/auth-card.json`
@@ -147,6 +140,7 @@ Switch via `<InkwellProvider>` (`target="root"` or scoped `target="self"`):
 - **StorybookCallout** (`storybook-callout`): Editorial illuminated drop-cap quote and fable block with optional woodblock seal signature. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/storybook-callout.json`
 - **TemplateBrainstormWorkspace** (`template-brainstorm-workspace`): Full-App Template #3: Creative Mindmap & AI Brainstorm Workspace combining interactive SketchFlowchart, AI sketchbook assistant notes, and margin pinboard. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/template-brainstorm-workspace.json`
 - **TemplateEdTechLesson** (`template-edtech-lesson`): Full-App Template #1: Interactive Illustrated EdTech Lesson & Quiz workspace featuring FlashcardDeck, marginalia, interactive quiz checking, and bilingual EN/VI content. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/template-edtech-lesson.json`
+- **TemplateSumiDevStudio** (`template-sumi-dev`): Minimalist Sumi-e ink-wash developer IDE & code review studio inspired by Sumi, featuring file tree, ink-annotated code canvas, diff toggle, and live test strip. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/template-sumi-dev.json`
 - **TemplateTravelJournal** (`template-travel-journal`): Full-App Template #2: Illustrated Travel & Story Journal with WatercolorWashCard diary entries, WoodblockSeal passport stamps, live scene header, and interactive note composer. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/template-travel-journal.json`
 - **UptimeHeatmap** (`uptime-heatmap`): 90-day watercolor & sumi-e pigment density activity heatmap with interactive hover inspection and pigment legend. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/uptime-heatmap.json`
 - **WatercolorGalleryStudio** (`watercolor-gallery-studio`): Signature Studio #2: Interactive procedural Watercolor & Dong Ho Woodblock scene gallery with wind, petal density, and live atmosphere controls. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/watercolor-gallery-studio.json`
@@ -155,6 +149,8 @@ Switch via `<InkwellProvider>` (`target="root"` or scoped `target="self"`):
 - **WindowFrame** (`window-frame`): Woodblock & hand-inked gallery window container with sculpted titlebar, minimize/expand toggles, ruled or wash interior, and status footer. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/window-frame.json`
 - **WoodblockSeal** (`woodblock-seal`): Traditional Vietnamese Dong Ho & East Asian carved cinnabar chop stamp supporting custom Vietnamese, Latin, or CJK text. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/woodblock-seal.json`
 
-## Full Registry Index
+## Full Registry Index & Routes
+- Live Docs: `https://trungtien-org.github.io/inkwell-ui/`
 - Registry JSON: `https://trungtien-org.github.io/inkwell-ui/r/registry.json`
+- Component Detail Pages: `https://trungtien-org.github.io/inkwell-ui/docs/<slug>`
 - LLMs guide: `https://trungtien-org.github.io/inkwell-ui/llms.txt`

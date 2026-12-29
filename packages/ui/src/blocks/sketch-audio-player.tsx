@@ -55,6 +55,22 @@ export function SketchAudioPlayer({
 
   const progressRatio = elapsed / Math.max(1, track.durationSec);
 
+  const handleScrubClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    setElapsed(Math.round(ratio * track.durationSec));
+  };
+
+  const handleScrubKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      setElapsed((prev) => Math.min(track.durationSec, prev + 5));
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      setElapsed((prev) => Math.max(0, prev - 5));
+    }
+  };
+
   return (
     <div className={cn("ink-frame ink-wash space-y-3.5 p-4", className)} {...props}>
       <div className="flex items-center justify-between gap-3">
@@ -86,11 +102,8 @@ export function SketchAudioPlayer({
         aria-valuemax={track.durationSec}
         aria-valuenow={elapsed}
         tabIndex={0}
-        onClick={(e) => {
-          const rect = e.currentTarget.getBoundingClientRect();
-          const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-          setElapsed(Math.round(ratio * track.durationSec));
-        }}
+        onKeyDown={handleScrubKeyDown}
+        onClick={handleScrubClick}
         className="flex h-12 cursor-pointer items-end gap-1 px-1"
       >
         {bars.map((height, i) => {

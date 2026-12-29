@@ -1,0 +1,38 @@
+# Changelog
+
+All notable changes to **Inkwell UI** are documented in this file.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
+
+## [2.2.0] - 2026-12-29
+
+### Added
+- **Full SPA Documentation Router** (`apps/web/src/lib/router.ts` + `public/404.html`): shareable URLs with `pushState`/`replaceState` sync for `/`, `/components`, `/blocks`, `/docs`, `/docs/:slug`, `/studios`, `/templates`, `/icons`, `/skills`, `/releases`, and a dedicated `NotFoundPage` powered by `Sketch404`.
+- **Component Detail Pages (`/docs/:slug`)**: live interactive preview with local 5-Medium × Light/Dark switcher, auto-extracted TypeScript Props API table (`props-manifest.json`), working `npx shadcn@latest add` command, JSX snippet, accessibility notes, and prev/next pagination.
+- **Dedicated `/icons`, `/skills`, and `/releases` pages**: searchable 65-icon gallery with size selector & click-to-copy JSX, interactive 8 AI skills explorer, and release timeline.
+- **`TemplateSumiDevStudio` (`template-sumi-dev`)**: Sumi-e ink-wash minimalist IDE & code review studio inspired by Sumi, registered in `/r/template-sumi-dev.json` and live in `/templates` and `/blocks` (total **102 registry items**, 101/101 live).
+- **Standalone CLI `diff` command & bundled offline assets**: `packages/cli/dist/assets/` bundles all 102 registry JSON files, `llms.txt`, and 8 AI skills (plus GitHub Pages remote fallback) so CLI & stdio MCP run 100% outside the monorepo.
+- **Non-preflight CSS export**: `@trungtien-org/inkwell-ui/theme.css` alongside `styles.css`.
+- **SEO & Metadata**: `favicon.svg`, `og.png` (1200×630), OpenGraph/Twitter meta tags, canonical link, `robots.txt`, and auto-generated `sitemap.xml`.
+- **Registry Integrity Verifier (`scripts/verify-registry-integrity.mjs`)**: enforces 0 relative `../` imports, 100% full HTTPS URL `registryDependencies`, explicit file `target`s, and inferred npm `dependencies`.
+
+### Changed
+- **Package Scope & Version Alignment (`2.2.0`)**: renamed packages to `@trungtien-org/inkwell-ui` and `@trungtien-org/inkwell-ui-cli`, added MIT `LICENSE` to both packages, and synced `2.2.0` across all workspaces, MCP `serverInfo`, `skills/catalog.json`, `llms.txt`, and `README.md`.
+- **Working-First Installation Docs**: promoted `npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/<slug>.json` to #1 across Hero, Docs, ComponentDetail, ShowcaseCard, README, and `llms.txt`, with transparent notice that `@trungtien-org/*` packages are currently distributed via GitHub / local tarball (not yet published to `npmjs.org`).
+- **Chalk Light vs Chalk Dark Separation**: redesigned `chalk` Light into a sunlit warm limestone plaster wall (`#F3EFE6`) with charcoal & mineral-teal chalk strokes (WCAG AA >= 4.5:1), cleanly distinct from `chalk` Dark (`#162921` moss-green classroom blackboard).
+- **Knowns UI Skills Compliance (0 issues)**: resolved all findings across `knu-surface-theming`, `knu-alignment`, `knu-accessibility`, `knu-data-presentation`, and `knu-motion-choreography` on both `packages/ui/src` and `apps/web/src`.
+- **Accessibility, Reduced Motion & i18n VI**: added skip-to-content link, `aria-current="page"`, `aria-pressed`, universal `--ink-ring` `:focus-visible` outlines, live `prefers-reduced-motion: reduce` reflection in `InkwellProvider`, minimum `11px` typography ladder, mobile search button, VI `locale`/`labels` support in key blocks, and non-truncating Vietnamese medium card footers.
+
+## [2.1.0] - 2026-12-29
+
+### Changed
+- Overhauled all 5 art mediums (`ink`, `draft`, `watercolor`, `woodblock`, `chalk`) with pure CSS custom-property isolation for nested `<InkwellProvider target="self">` stages and native medium vignettes.
+
+## [2.0.0] - 2026-12-28
+
+### Added
+- Reached 101 registry items (54 UI + 46 blocks + 1 style), 65 custom organic SVG icons, and 100% live interactive showcase coverage with `verify-showcase-coverage.mjs`.
+
+## [1.0.0] - 2026-12-28
+
+### Added
+- Initial release with deterministic Mulberry32 sketch engine, Web Audio paper foley, 3 interactive art studios, 3 full-app templates, CLI, stdio MCP server, and 8 AI skills.

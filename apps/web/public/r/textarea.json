@@ -9,13 +9,14 @@
     "tailwind-merge"
   ],
   "registryDependencies": [
-    "inkwell-provider"
+    "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
   ],
   "files": [
     {
-      "path": "inkwell-ui/components/textarea.tsx",
+      "path": "inkwell/textarea.tsx",
       "type": "registry:ui",
-      "content": "/**\n * @registry name=\"textarea\" type=\"ui\" title=\"Textarea\" description=\"Sketchbook multiline textarea with optional ruled notebook lines.\" dependencies=\"clsx, tailwind-merge\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {\n  ruled?: boolean;\n}\n\nexport const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(\n  ({ className, ruled = false, ...props }, ref) => (\n    <textarea\n      ref={ref}\n      className={cn(\n        \"ink-inset min-h-[104px] w-full px-3.5 py-2.5 text-sm text-[var(--ink-fg)] placeholder:text-[var(--ink-muted)] focus-visible:outline-none focus-visible:border-[var(--ink-accent)] focus-visible:bg-[var(--ink-surface)] disabled:cursor-not-allowed disabled:opacity-50\",\n        ruled && \"ink-ruled-paper py-1.5\",\n        className,\n      )}\n      {...props}\n    />\n  ),\n);\nTextarea.displayName = \"Textarea\";\n"
+      "target": "src/components/ui/inkwell/textarea.tsx",
+      "content": "/**\n * @registry name=\"textarea\" type=\"ui\" title=\"Textarea\" description=\"Sketchbook multiline textarea with optional ruled notebook lines.\" dependencies=\"clsx, tailwind-merge\"\n */\nimport * as React from \"react\";\nimport { cn } from \"@/lib/inkwell/cn\";\n\nexport interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {\n  ruled?: boolean;\n}\n\nexport const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(\n  ({ className, ruled = false, ...props }, ref) => (\n    <textarea\n      ref={ref}\n      className={cn(\n        \"ink-inset min-h-[104px] w-full px-3.5 py-2.5 text-sm text-[var(--ink-fg)] placeholder:text-[var(--ink-muted)] focus-visible:outline-none focus-visible:border-[var(--ink-accent)] focus-visible:bg-[var(--ink-surface)] disabled:cursor-not-allowed disabled:opacity-50\",\n        ruled && \"ink-ruled-paper py-1.5\",\n        className,\n      )}\n      {...props}\n    />\n  ),\n);\nTextarea.displayName = \"Textarea\";\n"
     }
   ]
 }

@@ -117,7 +117,7 @@ export function FullChat({
               >
                 <span className="truncate">{ch.name}</span>
                 {ch.unread && !selected ? (
-                  <Badge variant="seal" className="py-0 text-[10px]">
+                  <Badge variant="seal" className="py-0 text-[11px]">
                     {ch.unread}
                   </Badge>
                 ) : null}

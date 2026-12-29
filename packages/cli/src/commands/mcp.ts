@@ -4,6 +4,8 @@ import { fileURLToPath } from "node:url";
 import { loadSkillCatalog, readSkillContent } from "./skill";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const MCP_VERSION = "2.2.0";
+const DEFAULT_REGISTRY_URL = "https://trungtien-org.github.io/inkwell-ui/r";
 
 interface RegistryItemSummary {
   name: string;
@@ -16,12 +18,16 @@ interface RegistryItemSummary {
 
 interface RegistryIndex {
   name: string;
+  version?: string;
   homepage: string;
   items: RegistryItemSummary[];
 }
 
 function locateRegistryDir(cwd = process.cwd()): string | null {
   const candidates = [
+    path.resolve(__dirname, "assets/r"),
+    path.resolve(__dirname, "../assets/r"),
+    path.resolve(__dirname, "../../dist/assets/r"),
     path.resolve(cwd, "apps/web/public/r"),
     path.resolve(__dirname, "../../../apps/web/public/r"),
     path.resolve(__dirname, "../../../../apps/web/public/r"),
@@ -39,6 +45,7 @@ function loadRegistryIndex(cwd = process.cwd()): RegistryIndex {
   if (!dir) {
     return {
       name: "inkwell-ui",
+      version: MCP_VERSION,
       homepage: "https://trungtien-org.github.io/inkwell-ui/",
       items: [],
     };
@@ -67,7 +74,7 @@ const MCP_TOOLS = [
   },
   {
     name: "search_components",
-    description: "Search 101+ Inkwell UI components and illustrated blocks by keyword (e.g., watercolor, seal, calendar, kanban, pricing, chat, terminal).",
+    description: "Search 102+ Inkwell UI components and illustrated blocks by keyword (e.g., watercolor, seal, sumi, calendar, kanban, pricing, chat, terminal).",
     inputSchema: {
       type: "object",
       required: ["query"],
@@ -165,7 +172,12 @@ export function executeMcpTool(
       if (!item) {
         return {
           isError: true,
-          content: [{ type: "text", text: `Component not found in registry: ${name}` }],
+          content: [
+            {
+              type: "text",
+              text: `Component not found in local registry: ${name}. Direct shadcn URL: ${DEFAULT_REGISTRY_URL}/${name}.json`,
+            },
+          ],
         };
       }
       return {
@@ -175,12 +187,16 @@ export function executeMcpTool(
 
     case "list_themes_and_tokens": {
       const payload = {
+        version: MCP_VERSION,
         themes: [
           { id: "ink", medium: "Fountain pen iron-gall ink & cross-hatching on cotton paper" },
           { id: "draft", medium: "2B graphite architectural drafting with corner overshoots & grid" },
           { id: "watercolor", medium: "Cold-press watercolor paper with translucent pigment edge bloom" },
           { id: "woodblock", medium: "Vietnamese Dong Ho woodblock on giay diep with mineral pigments" },
-          { id: "chalk", medium: "Classic moss-slate chalkboard & warm limestone plaster" },
+          {
+            id: "chalk",
+            medium: "Warm limestone plaster with charcoal/mineral chalk (Light) & classic moss-green blackboard with white/pastel chalk (Dark)",
+          },
         ],
         modes: ["light", "dark"],
         roughness: ["subtle", "hand", "expressive"],
@@ -194,16 +210,23 @@ export function executeMcpTool(
           "--ink-bg",
           "--ink-surface",
           "--ink-surface-alt",
+          "--ink-paper-tint",
           "--ink-fg",
           "--ink-muted",
           "--ink-border",
+          "--ink-border-strong",
+          "--ink-border-subtle",
+          "--ink-ring",
           "--ink-accent",
           "--ink-accent-fg",
           "--ink-secondary",
+          "--ink-secondary-fg",
           "--ink-wash-a",
           "--ink-wash-b",
           "--ink-wash-c",
           "--ink-seal",
+          "--ink-seal-fg",
+          "--ink-shadow-offset",
           "--ink-font-display",
           "--ink-font-hand",
           "--ink-font-serif",
@@ -220,6 +243,7 @@ export function executeMcpTool(
       const locale = String(args.locale || "en");
       const spec = {
         goal,
+        installViaShadcn: `npx shadcn@latest add ${DEFAULT_REGISTRY_URL}/inkwell-provider.json`,
         recommendedProvider: `<InkwellProvider defaultTheme="${medium}" defaultMode="light" defaultRoughness="hand" defaultAnimatedStrokes>`,
         recommendedBlocks: [
           "SketchBox",
@@ -227,6 +251,7 @@ export function executeMcpTool(
           "WoodblockSeal",
           "DoodleUnderline",
           "LivingBotanicalCanvas",
+          "TemplateSumiDevStudio",
         ],
         typography:
           locale === "vi"
@@ -243,7 +268,7 @@ export function executeMcpTool(
         "1. Strictly non-pixel: organic hand-drawn SVG Bézier paths with round caps.",
         "2. Deterministic seeding: always pass a stable `seed` prop so sketchRect / sketchHachureRect never jitter on React re-render.",
         "3. Watercolor washes: layer subtle radial washes + SVG filter `url(#inkwell-watercolor-edge)`.",
-        "4. Dong Ho woodblock: pair warm giay diep `#F6EED9` with bamboo-ash charcoal `#1E1A16`, Thien Thai vermilion `#C03221`, pagoda-tree ochre `#D49B27`, and indigo `#234E52`.",
+        "4. Dong Ho woodblock: pair warm giay diep `#EFE0BD` with bamboo-ash charcoal `#1B1612`, Thien Thai vermilion `#C03221`, pagoda-tree ochre `#D99B26`, and indigo `#1F565A`.",
         "5. Viewport safety: use `useViewportAnimation` for all Canvas RAF scenes.",
       ].join("\n");
       return { content: [{ type: "text", text: guide }] };
@@ -285,7 +310,7 @@ export function handleJsonRpcMessage(
       id: id ?? null,
       result: {
         protocolVersion: "2024-11-05",
-        serverInfo: { name: "inkwell-ui-mcp", version: "0.2.0" },
+        serverInfo: { name: "inkwell-ui-mcp", version: MCP_VERSION },
         capabilities: { tools: {} },
       },
     };

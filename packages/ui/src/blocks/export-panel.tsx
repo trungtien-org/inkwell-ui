@@ -61,7 +61,7 @@ export function ExportPanel({
             )}
           >
             <div className="ink-font-display text-sm font-bold uppercase">{fmt}</div>
-            <div className="text-[10px] opacity-80">
+            <div className="text-[11px] opacity-80">
               {fmt === "svg" ? "Vector strokes" : fmt === "png" ? "Raster proof" : "Tokens & spec"}
             </div>
           </button>

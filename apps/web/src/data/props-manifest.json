@@ -1,0 +1,2390 @@
+{
+  "inkwell-provider": [
+    {
+      "interfaceName": "InkwellProviderProps",
+      "name": "children",
+      "required": true,
+      "type": "React.ReactNode",
+      "description": ""
+    },
+    {
+      "interfaceName": "InkwellProviderProps",
+      "name": "defaultTheme",
+      "required": false,
+      "type": "InkwellTheme",
+      "description": ""
+    },
+    {
+      "interfaceName": "InkwellProviderProps",
+      "name": "theme",
+      "required": false,
+      "type": "InkwellTheme",
+      "description": ""
+    },
+    {
+      "interfaceName": "InkwellProviderProps",
+      "name": "onThemeChange",
+      "required": false,
+      "type": "(theme: InkwellTheme) => void",
+      "description": ""
+    },
+    {
+      "interfaceName": "InkwellProviderProps",
+      "name": "defaultMode",
+      "required": false,
+      "type": "InkwellMode",
+      "description": ""
+    },
+    {
+      "interfaceName": "InkwellProviderProps",
+      "name": "mode",
+      "required": false,
+      "type": "InkwellMode",
+      "description": ""
+    },
+    {
+      "interfaceName": "InkwellProviderProps",
+      "name": "onModeChange",
+      "required": false,
+      "type": "(mode: InkwellMode) => void",
+      "description": ""
+    },
+    {
+      "interfaceName": "InkwellProviderProps",
+      "name": "defaultRoughness",
+      "required": false,
+      "type": "InkwellRoughness",
+      "description": ""
+    },
+    {
+      "interfaceName": "InkwellProviderProps",
+      "name": "roughness",
+      "required": false,
+      "type": "InkwellRoughness",
+      "description": ""
+    },
+    {
+      "interfaceName": "InkwellProviderProps",
+      "name": "onRoughnessChange",
+      "required": false,
+      "type": "(roughness: InkwellRoughness) => void",
+      "description": ""
+    },
+    {
+      "interfaceName": "InkwellProviderProps",
+      "name": "defaultAnimatedStrokes",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "InkwellProviderProps",
+      "name": "animatedStrokes",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "InkwellProviderProps",
+      "name": "onAnimatedStrokesChange",
+      "required": false,
+      "type": "(animated: boolean) => void",
+      "description": ""
+    },
+    {
+      "interfaceName": "InkwellProviderProps",
+      "name": "defaultSound",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "InkwellProviderProps",
+      "name": "sound",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "InkwellProviderProps",
+      "name": "onSoundChange",
+      "required": false,
+      "type": "(sound: boolean) => void",
+      "description": ""
+    },
+    {
+      "interfaceName": "InkwellProviderProps",
+      "name": "target",
+      "required": false,
+      "type": "\"root\" | \"self\"",
+      "description": "\"root\" applies data-inkwell-* attributes to document.documentElement. \"self\" wraps children in a scoped div so multiple mediums can be previewed side-by-side."
+    },
+    {
+      "interfaceName": "InkwellProviderProps",
+      "name": "className",
+      "required": false,
+      "type": "string",
+      "description": "Optional className applied when target=\"self\""
+    },
+    {
+      "interfaceName": "InkwellProviderProps",
+      "name": "storageKey",
+      "required": false,
+      "type": "string",
+      "description": "Optional localStorage prefix for persisting user theme & mode when target=\"root\""
+    }
+  ],
+  "ink-icons": [
+    {
+      "interfaceName": "InkIconProps",
+      "name": "size",
+      "required": false,
+      "type": "number | string",
+      "description": ""
+    },
+    {
+      "interfaceName": "InkIconProps",
+      "name": "strokeWidth",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "InkIconProps",
+      "name": "title",
+      "required": false,
+      "type": "string",
+      "description": ""
+    }
+  ],
+  "accordion": [],
+  "action-button": [
+    {
+      "interfaceName": "ActionButtonProps",
+      "name": "status",
+      "required": false,
+      "type": "ActionButtonStatus",
+      "description": ""
+    },
+    {
+      "interfaceName": "ActionButtonProps",
+      "name": "onAction",
+      "required": false,
+      "type": "() => void | Promise<void>",
+      "description": ""
+    },
+    {
+      "interfaceName": "ActionButtonProps",
+      "name": "loadingLabel",
+      "required": false,
+      "type": "React.ReactNode",
+      "description": ""
+    },
+    {
+      "interfaceName": "ActionButtonProps",
+      "name": "successLabel",
+      "required": false,
+      "type": "React.ReactNode",
+      "description": ""
+    },
+    {
+      "interfaceName": "ActionButtonProps",
+      "name": "errorLabel",
+      "required": false,
+      "type": "React.ReactNode",
+      "description": ""
+    },
+    {
+      "interfaceName": "ActionButtonProps",
+      "name": "resetAfterMs",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "HoldButtonProps",
+      "name": "durationMs",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "HoldButtonProps",
+      "name": "onConfirm",
+      "required": false,
+      "type": "() => void",
+      "description": ""
+    },
+    {
+      "interfaceName": "HoldButtonProps",
+      "name": "holdingLabel",
+      "required": false,
+      "type": "React.ReactNode",
+      "description": ""
+    },
+    {
+      "interfaceName": "HoldButtonProps",
+      "name": "confirmedLabel",
+      "required": false,
+      "type": "React.ReactNode",
+      "description": ""
+    },
+    {
+      "interfaceName": "HoldButtonProps",
+      "name": "tone",
+      "required": false,
+      "type": "\"accent\" | \"seal\" | \"danger\"",
+      "description": ""
+    }
+  ],
+  "alert-dialog": [],
+  "alert": [
+    {
+      "interfaceName": "AlertProps",
+      "name": "title",
+      "required": false,
+      "type": "string",
+      "description": ""
+    }
+  ],
+  "animated-number": [
+    {
+      "interfaceName": "AnimatedNumberProps",
+      "name": "value",
+      "required": true,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "AnimatedNumberProps",
+      "name": "durationMs",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "AnimatedNumberProps",
+      "name": "decimals",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "AnimatedNumberProps",
+      "name": "prefix",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "AnimatedNumberProps",
+      "name": "suffix",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "AnimatedNumberProps",
+      "name": "locale",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "CountdownProps",
+      "name": "targetDate",
+      "required": false,
+      "type": "Date | string | number",
+      "description": "Target timestamp (Date, ISO string, or ms) OR remaining seconds"
+    },
+    {
+      "interfaceName": "CountdownProps",
+      "name": "initialSeconds",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "CountdownProps",
+      "name": "labels",
+      "required": false,
+      "type": "{ days?: string",
+      "description": ""
+    },
+    {
+      "interfaceName": "CountdownProps",
+      "name": "onComplete",
+      "required": false,
+      "type": "() => void",
+      "description": ""
+    }
+  ],
+  "announcement-bar": [
+    {
+      "interfaceName": "AnnouncementBarProps",
+      "name": "badge",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "AnnouncementBarProps",
+      "name": "message",
+      "required": true,
+      "type": "React.ReactNode",
+      "description": ""
+    },
+    {
+      "interfaceName": "AnnouncementBarProps",
+      "name": "countdownLabel",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "AnnouncementBarProps",
+      "name": "actionLabel",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "AnnouncementBarProps",
+      "name": "onAction",
+      "required": false,
+      "type": "() => void",
+      "description": ""
+    },
+    {
+      "interfaceName": "AnnouncementBarProps",
+      "name": "actionHref",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "AnnouncementBarProps",
+      "name": "tone",
+      "required": false,
+      "type": "\"accent\" | \"wash\" | \"seal\" | \"info\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "AnnouncementBarProps",
+      "name": "dismissible",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "AnnouncementBarProps",
+      "name": "onDismiss",
+      "required": false,
+      "type": "() => void",
+      "description": ""
+    }
+  ],
+  "avatar": [
+    {
+      "interfaceName": "AvatarProps",
+      "name": "src",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "AvatarProps",
+      "name": "alt",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "AvatarProps",
+      "name": "fallback",
+      "required": true,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "AvatarProps",
+      "name": "size",
+      "required": false,
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "AvatarProps",
+      "name": "status",
+      "required": false,
+      "type": "\"online\" | \"busy\" | \"away\"",
+      "description": ""
+    }
+  ],
+  "badge": [],
+  "breadcrumb": [
+    {
+      "interfaceName": "BreadcrumbProps",
+      "name": "items",
+      "required": true,
+      "type": "BreadcrumbItemData[]",
+      "description": ""
+    }
+  ],
+  "button": [
+    {
+      "interfaceName": "ButtonProps",
+      "name": "inkRipple",
+      "required": false,
+      "type": "boolean",
+      "description": "Enable organic ink-drop ripple animation on click"
+    }
+  ],
+  "calendar": [
+    {
+      "interfaceName": "CalendarProps",
+      "name": "mode",
+      "required": false,
+      "type": "\"single\" | \"range\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "CalendarProps",
+      "name": "selected",
+      "required": false,
+      "type": "Date",
+      "description": ""
+    },
+    {
+      "interfaceName": "CalendarProps",
+      "name": "onSelect",
+      "required": false,
+      "type": "(date: Date) => void",
+      "description": ""
+    },
+    {
+      "interfaceName": "CalendarProps",
+      "name": "range",
+      "required": false,
+      "type": "DateRange",
+      "description": ""
+    },
+    {
+      "interfaceName": "CalendarProps",
+      "name": "onRangeChange",
+      "required": false,
+      "type": "(range: DateRange) => void",
+      "description": ""
+    },
+    {
+      "interfaceName": "CalendarProps",
+      "name": "eventDates",
+      "required": false,
+      "type": "string[]",
+      "description": ""
+    },
+    {
+      "interfaceName": "CalendarProps",
+      "name": "locale",
+      "required": false,
+      "type": "\"en\" | \"vi\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "CalendarProps",
+      "name": "initialMonth",
+      "required": false,
+      "type": "Date",
+      "description": ""
+    }
+  ],
+  "card": [
+    {
+      "interfaceName": "CardProps",
+      "name": "surface",
+      "required": false,
+      "type": "\"paper\" | \"wash\" | \"hatch\" | \"ruled\"",
+      "description": ""
+    }
+  ],
+  "carousel": [
+    {
+      "interfaceName": "CarouselProps",
+      "name": "slides",
+      "required": true,
+      "type": "CarouselSlide[]",
+      "description": ""
+    },
+    {
+      "interfaceName": "CarouselProps",
+      "name": "loop",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "CarouselProps",
+      "name": "showDots",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    }
+  ],
+  "checkbox": [
+    {
+      "interfaceName": "CheckboxProps",
+      "name": "label",
+      "required": false,
+      "type": "React.ReactNode",
+      "description": ""
+    }
+  ],
+  "code-block": [
+    {
+      "interfaceName": "CodeBlockProps",
+      "name": "code",
+      "required": true,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "CodeBlockProps",
+      "name": "language",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "CodeBlockProps",
+      "name": "filename",
+      "required": false,
+      "type": "string",
+      "description": ""
+    }
+  ],
+  "collapsible": [],
+  "combobox": [
+    {
+      "interfaceName": "ComboboxProps",
+      "name": "options",
+      "required": true,
+      "type": "ComboboxOption[]",
+      "description": ""
+    },
+    {
+      "interfaceName": "ComboboxProps",
+      "name": "multiple",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "ComboboxProps",
+      "name": "value",
+      "required": false,
+      "type": "string | string[]",
+      "description": ""
+    },
+    {
+      "interfaceName": "ComboboxProps",
+      "name": "onChange",
+      "required": false,
+      "type": "(value: string | string[]) => void",
+      "description": ""
+    },
+    {
+      "interfaceName": "ComboboxProps",
+      "name": "placeholder",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "ComboboxProps",
+      "name": "searchPlaceholder",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "ComboboxProps",
+      "name": "emptyText",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "ComboboxProps",
+      "name": "className",
+      "required": false,
+      "type": "string",
+      "description": ""
+    }
+  ],
+  "context-menu": [
+    {
+      "interfaceName": "ContextMenuProps",
+      "name": "items",
+      "required": true,
+      "type": "ContextMenuItemDef[]",
+      "description": ""
+    },
+    {
+      "interfaceName": "ContextMenuProps",
+      "name": "children",
+      "required": true,
+      "type": "React.ReactNode",
+      "description": ""
+    },
+    {
+      "interfaceName": "ContextMenuProps",
+      "name": "className",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "MenubarProps",
+      "name": "menus",
+      "required": true,
+      "type": "MenubarMenu[]",
+      "description": ""
+    }
+  ],
+  "date-picker": [
+    {
+      "interfaceName": "DatePickerProps",
+      "name": "value",
+      "required": false,
+      "type": "Date",
+      "description": ""
+    },
+    {
+      "interfaceName": "DatePickerProps",
+      "name": "onChange",
+      "required": false,
+      "type": "(date: Date | undefined) => void",
+      "description": ""
+    },
+    {
+      "interfaceName": "DatePickerProps",
+      "name": "placeholder",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "DatePickerProps",
+      "name": "locale",
+      "required": false,
+      "type": "\"en\" | \"vi\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "DatePickerProps",
+      "name": "className",
+      "required": false,
+      "type": "string",
+      "description": ""
+    }
+  ],
+  "dialog": [],
+  "drawer": [
+    {
+      "interfaceName": "DrawerProps",
+      "name": "open",
+      "required": true,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "DrawerProps",
+      "name": "onOpenChange",
+      "required": true,
+      "type": "(open: boolean) => void",
+      "description": ""
+    },
+    {
+      "interfaceName": "DrawerProps",
+      "name": "side",
+      "required": false,
+      "type": "\"bottom\" | \"right\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "DrawerProps",
+      "name": "title",
+      "required": false,
+      "type": "React.ReactNode",
+      "description": ""
+    },
+    {
+      "interfaceName": "DrawerProps",
+      "name": "description",
+      "required": false,
+      "type": "React.ReactNode",
+      "description": ""
+    },
+    {
+      "interfaceName": "DrawerProps",
+      "name": "children",
+      "required": true,
+      "type": "React.ReactNode",
+      "description": ""
+    },
+    {
+      "interfaceName": "DrawerProps",
+      "name": "className",
+      "required": false,
+      "type": "string",
+      "description": ""
+    }
+  ],
+  "dropdown-menu": [],
+  "file-dropzone": [
+    {
+      "interfaceName": "FileDropzoneProps",
+      "name": "accept",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "FileDropzoneProps",
+      "name": "maxSizeMb",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "FileDropzoneProps",
+      "name": "multiple",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "FileDropzoneProps",
+      "name": "initialFiles",
+      "required": false,
+      "type": "DroppedFileItem[]",
+      "description": ""
+    },
+    {
+      "interfaceName": "FileDropzoneProps",
+      "name": "onFilesChange",
+      "required": false,
+      "type": "(files: DroppedFileItem[]) => void",
+      "description": ""
+    },
+    {
+      "interfaceName": "FileDropzoneProps",
+      "name": "title",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "FileDropzoneProps",
+      "name": "hint",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "FileDropzoneProps",
+      "name": "className",
+      "required": false,
+      "type": "string",
+      "description": ""
+    }
+  ],
+  "form-field": [
+    {
+      "interfaceName": "FormFieldProps",
+      "name": "id",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "FormFieldProps",
+      "name": "label",
+      "required": true,
+      "type": "React.ReactNode",
+      "description": ""
+    },
+    {
+      "interfaceName": "FormFieldProps",
+      "name": "required",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "FormFieldProps",
+      "name": "description",
+      "required": false,
+      "type": "React.ReactNode",
+      "description": ""
+    },
+    {
+      "interfaceName": "FormFieldProps",
+      "name": "error",
+      "required": false,
+      "type": "React.ReactNode",
+      "description": ""
+    },
+    {
+      "interfaceName": "FormFieldProps",
+      "name": "children",
+      "required": true,
+      "type": "React.ReactNode",
+      "description": ""
+    },
+    {
+      "interfaceName": "FormFieldProps",
+      "name": "className",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "PasswordInputProps",
+      "name": "onClear",
+      "required": false,
+      "type": "() => void",
+      "description": ""
+    },
+    {
+      "interfaceName": "NumberInputProps",
+      "name": "value",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "NumberInputProps",
+      "name": "defaultValue",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "NumberInputProps",
+      "name": "min",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "NumberInputProps",
+      "name": "max",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "NumberInputProps",
+      "name": "step",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "NumberInputProps",
+      "name": "unit",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "NumberInputProps",
+      "name": "onChange",
+      "required": false,
+      "type": "(val: number) => void",
+      "description": ""
+    },
+    {
+      "interfaceName": "NumberInputProps",
+      "name": "className",
+      "required": false,
+      "type": "string",
+      "description": ""
+    }
+  ],
+  "hover-card": [
+    {
+      "interfaceName": "HoverCardProps",
+      "name": "trigger",
+      "required": true,
+      "type": "React.ReactNode",
+      "description": ""
+    },
+    {
+      "interfaceName": "HoverCardProps",
+      "name": "children",
+      "required": true,
+      "type": "React.ReactNode",
+      "description": ""
+    },
+    {
+      "interfaceName": "HoverCardProps",
+      "name": "align",
+      "required": false,
+      "type": "\"left\" | \"center\" | \"right\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "HoverCardProps",
+      "name": "openDelayMs",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "HoverCardProps",
+      "name": "closeDelayMs",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "HoverCardProps",
+      "name": "className",
+      "required": false,
+      "type": "string",
+      "description": ""
+    }
+  ],
+  "input-group": [],
+  "input": [
+    {
+      "interfaceName": "InputProps",
+      "name": "variant",
+      "required": false,
+      "type": "\"frame\" | \"underline\"",
+      "description": ""
+    }
+  ],
+  "kbd": [],
+  "label": [
+    {
+      "interfaceName": "LabelProps",
+      "name": "requiredMark",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    }
+  ],
+  "layout-primitives": [
+    {
+      "interfaceName": "AspectRatioProps",
+      "name": "ratio",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "PaperDividerProps",
+      "name": "ornament",
+      "required": false,
+      "type": "\"lotus\" | \"diamond\" | \"star\" | \"none\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "PaperDividerProps",
+      "name": "label",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "InkMarkerProps",
+      "name": "variant",
+      "required": false,
+      "type": "\"circle\" | \"box\" | \"strike\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "InkMarkerProps",
+      "name": "tone",
+      "required": false,
+      "type": "\"accent\" | \"seal\" | \"secondary\"",
+      "description": ""
+    }
+  ],
+  "otp-input": [
+    {
+      "interfaceName": "OtpInputProps",
+      "name": "length",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "OtpInputProps",
+      "name": "value",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "OtpInputProps",
+      "name": "onChange",
+      "required": false,
+      "type": "(value: string) => void",
+      "description": ""
+    },
+    {
+      "interfaceName": "OtpInputProps",
+      "name": "onComplete",
+      "required": false,
+      "type": "(value: string) => void",
+      "description": ""
+    },
+    {
+      "interfaceName": "OtpInputProps",
+      "name": "masked",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "OtpInputProps",
+      "name": "className",
+      "required": false,
+      "type": "string",
+      "description": ""
+    }
+  ],
+  "pagination": [
+    {
+      "interfaceName": "PaginationProps",
+      "name": "page",
+      "required": true,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "PaginationProps",
+      "name": "totalPages",
+      "required": true,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "PaginationProps",
+      "name": "onPageChange",
+      "required": true,
+      "type": "(page: number) => void",
+      "description": ""
+    },
+    {
+      "interfaceName": "PaginationProps",
+      "name": "className",
+      "required": false,
+      "type": "string",
+      "description": ""
+    }
+  ],
+  "popover": [],
+  "progress": [
+    {
+      "interfaceName": "ProgressProps",
+      "name": "label",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "ProgressProps",
+      "name": "showValue",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "ProgressProps",
+      "name": "fillStyle",
+      "required": false,
+      "type": "\"solid\" | \"hatch\" | \"wash\"",
+      "description": ""
+    }
+  ],
+  "radio-group": [
+    {
+      "interfaceName": "RadioItemProps",
+      "name": "label",
+      "required": false,
+      "type": "React.ReactNode",
+      "description": ""
+    }
+  ],
+  "resizable": [
+    {
+      "interfaceName": "ResizablePanelGroupProps",
+      "name": "direction",
+      "required": false,
+      "type": "\"horizontal\" | \"vertical\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "ResizablePanelGroupProps",
+      "name": "defaultRatio",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "ResizablePanelGroupProps",
+      "name": "minRatio",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "ResizablePanelGroupProps",
+      "name": "maxRatio",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "ResizablePanelGroupProps",
+      "name": "first",
+      "required": true,
+      "type": "React.ReactNode",
+      "description": ""
+    },
+    {
+      "interfaceName": "ResizablePanelGroupProps",
+      "name": "second",
+      "required": true,
+      "type": "React.ReactNode",
+      "description": ""
+    }
+  ],
+  "scroll-area": [
+    {
+      "interfaceName": "ScrollAreaProps",
+      "name": "maxHeight",
+      "required": false,
+      "type": "number | string",
+      "description": ""
+    }
+  ],
+  "secret-field": [
+    {
+      "interfaceName": "SecretFieldProps",
+      "name": "label",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "SecretFieldProps",
+      "name": "value",
+      "required": true,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "SecretFieldProps",
+      "name": "defaultRevealed",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    }
+  ],
+  "select": [],
+  "separator": [
+    {
+      "interfaceName": "SeparatorProps",
+      "name": "orientation",
+      "required": false,
+      "type": "\"horizontal\" | \"vertical\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "SeparatorProps",
+      "name": "seed",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "SeparatorProps",
+      "name": "label",
+      "required": false,
+      "type": "string",
+      "description": ""
+    }
+  ],
+  "sheet": [],
+  "skeleton": [],
+  "slider": [],
+  "spinner": [
+    {
+      "interfaceName": "SpinnerProps",
+      "name": "size",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "SpinnerProps",
+      "name": "label",
+      "required": false,
+      "type": "string",
+      "description": ""
+    }
+  ],
+  "switch": [
+    {
+      "interfaceName": "SwitchProps",
+      "name": "label",
+      "required": false,
+      "type": "React.ReactNode",
+      "description": ""
+    }
+  ],
+  "table": [],
+  "tabs": [],
+  "tag-input": [
+    {
+      "interfaceName": "TagInputProps",
+      "name": "value",
+      "required": false,
+      "type": "string[]",
+      "description": ""
+    },
+    {
+      "interfaceName": "TagInputProps",
+      "name": "defaultValue",
+      "required": false,
+      "type": "string[]",
+      "description": ""
+    },
+    {
+      "interfaceName": "TagInputProps",
+      "name": "onChange",
+      "required": false,
+      "type": "(tags: string[]) => void",
+      "description": ""
+    },
+    {
+      "interfaceName": "TagInputProps",
+      "name": "placeholder",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "TagInputProps",
+      "name": "suggestions",
+      "required": false,
+      "type": "string[]",
+      "description": ""
+    },
+    {
+      "interfaceName": "TagInputProps",
+      "name": "maxTags",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "TagInputProps",
+      "name": "className",
+      "required": false,
+      "type": "string",
+      "description": ""
+    }
+  ],
+  "textarea": [
+    {
+      "interfaceName": "TextareaProps",
+      "name": "ruled",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    }
+  ],
+  "toast": [],
+  "toggle-group": [],
+  "tooltip": [],
+  "ai-agent-card": [
+    {
+      "interfaceName": "AiAgentCardProps",
+      "name": "name",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "AiAgentCardProps",
+      "name": "role",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "AiAgentCardProps",
+      "name": "initialState",
+      "required": false,
+      "type": "AiAgentState",
+      "description": ""
+    },
+    {
+      "interfaceName": "AiAgentCardProps",
+      "name": "tools",
+      "required": false,
+      "type": "string[]",
+      "description": ""
+    },
+    {
+      "interfaceName": "AiAgentCardProps",
+      "name": "thought",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "AiAgentCardProps",
+      "name": "locale",
+      "required": false,
+      "type": "\"en\" | \"vi\"",
+      "description": ""
+    }
+  ],
+  "app-shell": [
+    {
+      "interfaceName": "AppShellProps",
+      "name": "brand",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "AppShellProps",
+      "name": "navItems",
+      "required": false,
+      "type": "AppShellNavItem[]",
+      "description": ""
+    },
+    {
+      "interfaceName": "AppShellProps",
+      "name": "activeId",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "AppShellProps",
+      "name": "onSelectNav",
+      "required": false,
+      "type": "(id: string) => void",
+      "description": ""
+    },
+    {
+      "interfaceName": "AppShellProps",
+      "name": "topbarSlot",
+      "required": false,
+      "type": "React.ReactNode",
+      "description": ""
+    },
+    {
+      "interfaceName": "AppShellProps",
+      "name": "children",
+      "required": false,
+      "type": "React.ReactNode",
+      "description": ""
+    }
+  ],
+  "auth-card": [
+    {
+      "interfaceName": "AuthCardProps",
+      "name": "onAuthSubmit",
+      "required": false,
+      "type": "(payload: { mode: \"signin\" | \"signup\"",
+      "description": ""
+    }
+  ],
+  "comic-panel-grid": [
+    {
+      "interfaceName": "ComicPanelGridProps",
+      "name": "columns",
+      "required": false,
+      "type": "2 | 3",
+      "description": ""
+    },
+    {
+      "interfaceName": "ComicPanelProps",
+      "name": "caption",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "ComicPanelProps",
+      "name": "panelNumber",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "ComicPanelProps",
+      "name": "tone",
+      "required": false,
+      "type": "\"paper\" | \"wash\" | \"hatch\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "SpeechBubbleProps",
+      "name": "variant",
+      "required": false,
+      "type": "\"speech\" | \"thought\" | \"whisper\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "SpeechBubbleProps",
+      "name": "tail",
+      "required": false,
+      "type": "\"left\" | \"right\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "SpeechBubbleProps",
+      "name": "speaker",
+      "required": false,
+      "type": "string",
+      "description": ""
+    }
+  ],
+  "control-center": [
+    {
+      "interfaceName": "ControlCenterProps",
+      "name": "locale",
+      "required": false,
+      "type": "\"en\" | \"vi\"",
+      "description": ""
+    }
+  ],
+  "data-table": [],
+  "doodle-annotations": [
+    {
+      "interfaceName": "DoodleUnderlineProps",
+      "name": "variant",
+      "required": false,
+      "type": "\"arc\" | \"wavy\" | \"double\" | \"brush\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "DoodleUnderlineProps",
+      "name": "color",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "DoodleUnderlineProps",
+      "name": "seed",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "HighlighterMarkProps",
+      "name": "tone",
+      "required": false,
+      "type": "\"butter\" | \"coral\" | \"mint\" | \"sky\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "MarginNoteProps",
+      "name": "author",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "MarginNoteProps",
+      "name": "side",
+      "required": false,
+      "type": "\"left\" | \"right\"",
+      "description": ""
+    }
+  ],
+  "execution-trace": [
+    {
+      "interfaceName": "ExecutionTraceProps",
+      "name": "title",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "ExecutionTraceProps",
+      "name": "steps",
+      "required": false,
+      "type": "TraceStep[]",
+      "description": ""
+    }
+  ],
+  "export-panel": [
+    {
+      "interfaceName": "ExportPanelProps",
+      "name": "filename",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "ExportPanelProps",
+      "name": "onExport",
+      "required": false,
+      "type": "(spec: { format: ExportFormat",
+      "description": ""
+    }
+  ],
+  "flashcard-deck": [
+    {
+      "interfaceName": "FlashcardDeckProps",
+      "name": "cards",
+      "required": true,
+      "type": "FlashcardItem[]",
+      "description": ""
+    },
+    {
+      "interfaceName": "FlashcardDeckProps",
+      "name": "labels",
+      "required": false,
+      "type": "{",
+      "description": ""
+    },
+    {
+      "interfaceName": "FlashcardDeckProps",
+      "name": "tapToFlip",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "FlashcardDeckProps",
+      "name": "reviewAgain",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "FlashcardDeckProps",
+      "name": "mastered",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "FlashcardDeckProps",
+      "name": "masteryProgress",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "FlashcardDeckProps",
+      "name": "completedTitle",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "FlashcardDeckProps",
+      "name": "restart",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "FlashcardDeckProps",
+      "name": "onMasteryChange",
+      "required": false,
+      "type": "(masteredIds: string[]) => void",
+      "description": ""
+    }
+  ],
+  "floating-dock": [
+    {
+      "interfaceName": "FloatingDockProps",
+      "name": "tools",
+      "required": false,
+      "type": "DockTool[]",
+      "description": ""
+    },
+    {
+      "interfaceName": "FloatingDockProps",
+      "name": "activeId",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "FloatingDockProps",
+      "name": "onSelectTool",
+      "required": false,
+      "type": "(id: string) => void",
+      "description": ""
+    }
+  ],
+  "focus-timer": [
+    {
+      "interfaceName": "FocusTimerProps",
+      "name": "defaultMinutes",
+      "required": false,
+      "type": "number",
+      "description": ""
+    }
+  ],
+  "folder-deck": [
+    {
+      "interfaceName": "FolderDeckProps",
+      "name": "folders",
+      "required": false,
+      "type": "FolderManuscript[]",
+      "description": ""
+    }
+  ],
+  "full-chat": [
+    {
+      "interfaceName": "FullChatProps",
+      "name": "channels",
+      "required": false,
+      "type": "ChatChannel[]",
+      "description": ""
+    }
+  ],
+  "illustrated-timeline": [
+    {
+      "interfaceName": "IllustratedTimelineProps",
+      "name": "entries",
+      "required": true,
+      "type": "TimelineEntry[]",
+      "description": ""
+    }
+  ],
+  "ink-command-palette": [
+    {
+      "interfaceName": "InkCommandPaletteProps",
+      "name": "open",
+      "required": true,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "InkCommandPaletteProps",
+      "name": "onOpenChange",
+      "required": true,
+      "type": "(open: boolean) => void",
+      "description": ""
+    },
+    {
+      "interfaceName": "InkCommandPaletteProps",
+      "name": "items",
+      "required": true,
+      "type": "CommandPaletteItem[]",
+      "description": ""
+    },
+    {
+      "interfaceName": "InkCommandPaletteProps",
+      "name": "placeholder",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "InkCommandPaletteProps",
+      "name": "title",
+      "required": false,
+      "type": "string",
+      "description": ""
+    }
+  ],
+  "kanban-board": [
+    {
+      "interfaceName": "KanbanBoardProps",
+      "name": "columns",
+      "required": false,
+      "type": "KanbanColumn[]",
+      "description": ""
+    },
+    {
+      "interfaceName": "KanbanBoardProps",
+      "name": "initialTasks",
+      "required": false,
+      "type": "KanbanTask[]",
+      "description": ""
+    },
+    {
+      "interfaceName": "KanbanBoardProps",
+      "name": "locale",
+      "required": false,
+      "type": "\"en\" | \"vi\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "KanbanBoardProps",
+      "name": "labels",
+      "required": false,
+      "type": "KanbanBoardLabels",
+      "description": ""
+    }
+  ],
+  "leaderboard": [
+    {
+      "interfaceName": "LeaderboardProps",
+      "name": "title",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "LeaderboardProps",
+      "name": "entries",
+      "required": false,
+      "type": "LeaderboardEntry[]",
+      "description": ""
+    },
+    {
+      "interfaceName": "LeaderboardProps",
+      "name": "locale",
+      "required": false,
+      "type": "\"en\" | \"vi\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "LeaderboardProps",
+      "name": "labels",
+      "required": false,
+      "type": "LeaderboardLabels",
+      "description": ""
+    }
+  ],
+  "living-botanical-canvas": [
+    {
+      "interfaceName": "LivingBotanicalCanvasProps",
+      "name": "scene",
+      "required": false,
+      "type": "BotanicalScene",
+      "description": ""
+    },
+    {
+      "interfaceName": "LivingBotanicalCanvasProps",
+      "name": "height",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "LivingBotanicalCanvasProps",
+      "name": "wind",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "LivingBotanicalCanvasProps",
+      "name": "density",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "LivingBotanicalCanvasProps",
+      "name": "animate",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "LivingBotanicalCanvasProps",
+      "name": "caption",
+      "required": false,
+      "type": "string",
+      "description": ""
+    }
+  ],
+  "marketing-showcase": [
+    {
+      "interfaceName": "MarketingShowcaseProps",
+      "name": "locale",
+      "required": false,
+      "type": "\"en\" | \"vi\"",
+      "description": ""
+    }
+  ],
+  "notification-center": [
+    {
+      "interfaceName": "NotificationCenterProps",
+      "name": "initialItems",
+      "required": false,
+      "type": "NotificationItem[]",
+      "description": ""
+    }
+  ],
+  "palette-picker": [
+    {
+      "interfaceName": "PalettePickerProps",
+      "name": "swatches",
+      "required": false,
+      "type": "PigmentSwatch[]",
+      "description": ""
+    },
+    {
+      "interfaceName": "PalettePickerProps",
+      "name": "value",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "PalettePickerProps",
+      "name": "onSelectColor",
+      "required": false,
+      "type": "(swatch: PigmentSwatch) => void",
+      "description": ""
+    }
+  ],
+  "pricing-table": [
+    {
+      "interfaceName": "PricingTableProps",
+      "name": "tiers",
+      "required": false,
+      "type": "PricingTier[]",
+      "description": ""
+    },
+    {
+      "interfaceName": "PricingTableProps",
+      "name": "onSelectTier",
+      "required": false,
+      "type": "(tierId: string, billing: \"monthly\" | \"yearly\") => void",
+      "description": ""
+    }
+  ],
+  "project-checklist": [
+    {
+      "interfaceName": "ProjectChecklistProps",
+      "name": "title",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "ProjectChecklistProps",
+      "name": "initialTasks",
+      "required": false,
+      "type": "ChecklistTask[]",
+      "description": ""
+    }
+  ],
+  "prompt-library": [
+    {
+      "interfaceName": "PromptLibraryProps",
+      "name": "items",
+      "required": false,
+      "type": "PromptItem[]",
+      "description": ""
+    }
+  ],
+  "questionnaire": [
+    {
+      "interfaceName": "QuestionnaireProps",
+      "name": "title",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "QuestionnaireProps",
+      "name": "steps",
+      "required": false,
+      "type": "QuestionnaireStep[]",
+      "description": ""
+    }
+  ],
+  "scenic-footer": [
+    {
+      "interfaceName": "ScenicFooterProps",
+      "name": "brand",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "ScenicFooterProps",
+      "name": "tagline",
+      "required": false,
+      "type": "string",
+      "description": ""
+    }
+  ],
+  "seal-crafter-studio": [
+    {
+      "interfaceName": "SealCrafterStudioProps",
+      "name": "locale",
+      "required": false,
+      "type": "\"en\" | \"vi\"",
+      "description": ""
+    }
+  ],
+  "sketch-404": [
+    {
+      "interfaceName": "Sketch404Props",
+      "name": "onGoHome",
+      "required": false,
+      "type": "() => void",
+      "description": ""
+    }
+  ],
+  "sketch-audio-player": [
+    {
+      "interfaceName": "SketchAudioPlayerProps",
+      "name": "tracks",
+      "required": false,
+      "type": "AudioTrack[]",
+      "description": ""
+    }
+  ],
+  "sketch-box": [
+    {
+      "interfaceName": "SketchBoxProps",
+      "name": "seed",
+      "required": false,
+      "type": "string",
+      "description": "Deterministic seed so strokes stay identical across re-renders"
+    },
+    {
+      "interfaceName": "SketchBoxProps",
+      "name": "fillStyle",
+      "required": false,
+      "type": "\"none\" | \"hachure\" | \"cross-hatch\" | \"wash\"",
+      "description": "Optional hachure shading fill"
+    },
+    {
+      "interfaceName": "SketchBoxProps",
+      "name": "radius",
+      "required": false,
+      "type": "number",
+      "description": "Corner rounding in SVG units (0 = sharp/draft, 14 = organic card)"
+    },
+    {
+      "interfaceName": "SketchBoxProps",
+      "name": "overshoot",
+      "required": false,
+      "type": "number",
+      "description": "Extend strokes past corners (auto-enabled in draft theme)"
+    },
+    {
+      "interfaceName": "SketchBoxProps",
+      "name": "animateStroke",
+      "required": false,
+      "type": "boolean",
+      "description": "Animate stroke drawing on mount"
+    },
+    {
+      "interfaceName": "SketchBoxProps",
+      "name": "strokeColor",
+      "required": false,
+      "type": "string",
+      "description": "Stroke color override (defaults to current theme --ink-border)"
+    }
+  ],
+  "sketch-canvas-studio": [
+    {
+      "interfaceName": "SketchCanvasStudioProps",
+      "name": "locale",
+      "required": false,
+      "type": "\"en\" | \"vi\"",
+      "description": ""
+    }
+  ],
+  "sketch-chart": [
+    {
+      "interfaceName": "SketchChartProps",
+      "name": "title",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "SketchChartProps",
+      "name": "data",
+      "required": true,
+      "type": "SketchChartDatum[]",
+      "description": ""
+    },
+    {
+      "interfaceName": "SketchChartProps",
+      "name": "variant",
+      "required": false,
+      "type": "\"bar\" | \"line\" | \"area\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "SketchChartProps",
+      "name": "height",
+      "required": false,
+      "type": "number",
+      "description": ""
+    }
+  ],
+  "sketch-flowchart": [
+    {
+      "interfaceName": "SketchFlowchartProps",
+      "name": "initialNodes",
+      "required": false,
+      "type": "FlowchartNode[]",
+      "description": ""
+    },
+    {
+      "interfaceName": "SketchFlowchartProps",
+      "name": "initialEdges",
+      "required": false,
+      "type": "FlowchartEdge[]",
+      "description": ""
+    },
+    {
+      "interfaceName": "SketchFlowchartProps",
+      "name": "height",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "SketchFlowchartProps",
+      "name": "interactive",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "SketchFlowchartProps",
+      "name": "labels",
+      "required": false,
+      "type": "{",
+      "description": ""
+    },
+    {
+      "interfaceName": "SketchFlowchartProps",
+      "name": "addNodePlaceholder",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "SketchFlowchartProps",
+      "name": "addNodeButton",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "SketchFlowchartProps",
+      "name": "exportSvg",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "SketchFlowchartProps",
+      "name": "reset",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "SketchFlowchartProps",
+      "name": "hint",
+      "required": false,
+      "type": "string",
+      "description": ""
+    }
+  ],
+  "sketch-terminal": [
+    {
+      "interfaceName": "SketchTerminalProps",
+      "name": "title",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "SketchTerminalProps",
+      "name": "prompt",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "SketchTerminalProps",
+      "name": "initialLines",
+      "required": false,
+      "type": "TerminalLine[]",
+      "description": ""
+    }
+  ],
+  "stat-bar": [
+    {
+      "interfaceName": "StatBarProps",
+      "name": "metrics",
+      "required": true,
+      "type": "StatMetric[]",
+      "description": ""
+    }
+  ],
+  "storybook-callout": [
+    {
+      "interfaceName": "StorybookCalloutProps",
+      "name": "quote",
+      "required": true,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "StorybookCalloutProps",
+      "name": "attribution",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "StorybookCalloutProps",
+      "name": "sealText",
+      "required": false,
+      "type": "string",
+      "description": ""
+    }
+  ],
+  "template-brainstorm-workspace": [
+    {
+      "interfaceName": "TemplateBrainstormWorkspaceProps",
+      "name": "locale",
+      "required": false,
+      "type": "\"en\" | \"vi\"",
+      "description": ""
+    }
+  ],
+  "template-edtech-lesson": [
+    {
+      "interfaceName": "TemplateEdTechLessonProps",
+      "name": "locale",
+      "required": false,
+      "type": "\"en\" | \"vi\"",
+      "description": ""
+    }
+  ],
+  "template-sumi-dev": [
+    {
+      "interfaceName": "TemplateSumiDevStudioProps",
+      "name": "locale",
+      "required": false,
+      "type": "\"en\" | \"vi\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "TemplateSumiDevStudioProps",
+      "name": "className",
+      "required": false,
+      "type": "string",
+      "description": ""
+    }
+  ],
+  "template-travel-journal": [
+    {
+      "interfaceName": "TemplateTravelJournalProps",
+      "name": "locale",
+      "required": false,
+      "type": "\"en\" | \"vi\"",
+      "description": ""
+    }
+  ],
+  "uptime-heatmap": [
+    {
+      "interfaceName": "UptimeHeatmapProps",
+      "name": "title",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "UptimeHeatmapProps",
+      "name": "days",
+      "required": false,
+      "type": "UptimeDay[]",
+      "description": ""
+    },
+    {
+      "interfaceName": "UptimeHeatmapProps",
+      "name": "seed",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "UptimeHeatmapProps",
+      "name": "locale",
+      "required": false,
+      "type": "\"en\" | \"vi\"",
+      "description": ""
+    }
+  ],
+  "watercolor-gallery-studio": [
+    {
+      "interfaceName": "WatercolorGalleryStudioProps",
+      "name": "locale",
+      "required": false,
+      "type": "\"en\" | \"vi\"",
+      "description": ""
+    }
+  ],
+  "watercolor-wash-card": [
+    {
+      "interfaceName": "WatercolorWashCardProps",
+      "name": "palette",
+      "required": false,
+      "type": "WatercolorPalette",
+      "description": ""
+    },
+    {
+      "interfaceName": "WatercolorWashCardProps",
+      "name": "title",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "WatercolorWashCardProps",
+      "name": "subtitle",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "WatercolorWashCardProps",
+      "name": "botanicalSprig",
+      "required": false,
+      "type": "boolean",
+      "description": "Optional small botanical ink sprig in top-right corner"
+    },
+    {
+      "interfaceName": "WatercolorWashCardProps",
+      "name": "pigmentBloom",
+      "required": false,
+      "type": "boolean",
+      "description": "Render SVG watercolor edge-bloom blotches behind the card"
+    }
+  ],
+  "weather-sketch-card": [
+    {
+      "interfaceName": "WeatherSketchCardProps",
+      "name": "city",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "WeatherSketchCardProps",
+      "name": "initialCondition",
+      "required": false,
+      "type": "WeatherCondition",
+      "description": ""
+    }
+  ],
+  "window-frame": [
+    {
+      "interfaceName": "WindowFrameProps",
+      "name": "title",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "WindowFrameProps",
+      "name": "subtitle",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "WindowFrameProps",
+      "name": "ruled",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "WindowFrameProps",
+      "name": "statusText",
+      "required": false,
+      "type": "string",
+      "description": ""
+    }
+  ],
+  "woodblock-seal": [
+    {
+      "interfaceName": "WoodblockSealProps",
+      "name": "text",
+      "required": true,
+      "type": "string",
+      "description": "Short 1-6 character inscription or 2 lines separated by \\n"
+    },
+    {
+      "interfaceName": "WoodblockSealProps",
+      "name": "caption",
+      "required": false,
+      "type": "string",
+      "description": "Optional subtitle/year below the seal"
+    },
+    {
+      "interfaceName": "WoodblockSealProps",
+      "name": "shape",
+      "required": false,
+      "type": "WoodblockSealShape",
+      "description": ""
+    },
+    {
+      "interfaceName": "WoodblockSealProps",
+      "name": "carveStyle",
+      "required": false,
+      "type": "WoodblockSealStyle",
+      "description": "\"yin\" = white carved characters on vermilion red; \"yang\" = red relief characters on paper"
+    },
+    {
+      "interfaceName": "WoodblockSealProps",
+      "name": "size",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "WoodblockSealProps",
+      "name": "rotation",
+      "required": false,
+      "type": "number",
+      "description": "Slight organic hand-stamped tilt in degrees (default derived from text seed)"
+    },
+    {
+      "interfaceName": "WoodblockSealProps",
+      "name": "distressed",
+      "required": false,
+      "type": "boolean",
+      "description": "Distress filter intensity"
+    },
+    {
+      "interfaceName": "WoodblockSealProps",
+      "name": "color",
+      "required": false,
+      "type": "string",
+      "description": "Custom vermilion ink color (defaults to var(--ink-seal))"
+    }
+  ]
+}

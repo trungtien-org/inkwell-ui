@@ -56,22 +56,16 @@ export function FolderDeck({
       {folders.map((folder, i) => {
         const open = folder.id === activeId;
         return (
-          <div
+          <button
             key={folder.id}
+            type="button"
+            aria-expanded={open}
             onClick={() => {
               playSound("page");
               setActiveId(folder.id);
             }}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                setActiveId(folder.id);
-              }
-            }}
             className={cn(
-              "ink-frame cursor-pointer p-3.5 transition-all",
+              "ink-frame block w-full cursor-pointer p-3.5 text-left transition-[transform,opacity,border-color,background-color]",
               open ? "ink-wash -translate-y-0.5 border-[var(--ink-accent)]" : "opacity-90 hover:opacity-100",
             )}
           >
@@ -84,7 +78,7 @@ export function FolderDeck({
                 <span className="ink-font-display text-sm font-bold">{folder.title}</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <Badge variant={open ? "seal" : "wash"} className="py-0 text-[10px]">
+                <Badge variant={open ? "seal" : "wash"} className="py-0 text-[11px]">
                   {folder.tag}
                 </Badge>
                 <span className="ink-font-mono inline-flex items-center gap-0.5 text-[11px] text-[var(--ink-muted)]">
@@ -99,7 +93,7 @@ export function FolderDeck({
                 #{i + 1} · {folder.excerpt}
               </p>
             ) : null}
-          </div>
+          </button>
         );
       })}
     </div>

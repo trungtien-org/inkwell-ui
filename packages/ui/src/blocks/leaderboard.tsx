@@ -17,9 +17,17 @@ export interface LeaderboardEntry {
   badge?: string;
 }
 
+export interface LeaderboardLabels {
+  thisWeek?: string;
+  allTime?: string;
+  pointsSuffix?: string;
+}
+
 export interface LeaderboardProps extends React.HTMLAttributes<HTMLDivElement> {
   title?: string;
   entries?: LeaderboardEntry[];
+  locale?: "en" | "vi";
+  labels?: LeaderboardLabels;
 }
 
 const DEFAULT_ENTRIES: LeaderboardEntry[] = [
@@ -32,11 +40,18 @@ const DEFAULT_ENTRIES: LeaderboardEntry[] = [
 export function Leaderboard({
   title = "Atelier Craft Leaderboard",
   entries = DEFAULT_ENTRIES,
+  locale = "en",
+  labels,
   className,
   ...props
 }: LeaderboardProps) {
   const [period, setPeriod] = React.useState<"week" | "all">("week");
   const maxScore = Math.max(...entries.map((e) => e.score), 1);
+  const vi = locale === "vi";
+  const thisWeekLabel = labels?.thisWeek ?? (vi ? "Tuần này" : "This Week");
+  const allTimeLabel = labels?.allTime ?? (vi ? "Mọi thời điểm" : "All Time");
+  const ptsSuffix = labels?.pointsSuffix ?? (vi ? "điểm" : "pts");
+  const numberLocale = vi ? "vi-VN" : "en-US";
 
   return (
     <div className={cn("ink-frame space-y-3.5 p-4", className)} {...props}>
@@ -58,7 +73,7 @@ export function Leaderboard({
                   : "text-[var(--ink-muted)] hover:bg-[var(--ink-paper-tint)]",
               )}
             >
-              {p === "week" ? "This Week" : "All Time"}
+              {p === "week" ? thisWeekLabel : allTimeLabel}
             </button>
           ))}
         </div>
@@ -94,13 +109,13 @@ export function Leaderboard({
                   <div className="flex items-center gap-1.5">
                     <span className="truncate text-sm font-semibold">{entry.name}</span>
                     {entry.badge ? (
-                      <Badge variant={idx === 0 ? "seal" : "wash"} className="py-0 text-[10px]">
+                      <Badge variant={idx === 0 ? "seal" : "wash"} className="py-0 text-[11px]">
                         {entry.badge}
                       </Badge>
                     ) : null}
                   </div>
                   <span className="ink-font-mono text-xs font-bold tabular-nums">
-                    {score.toLocaleString()} pts
+                    {score.toLocaleString(numberLocale)} {ptsSuffix}
                   </span>
                 </div>
                 <Progress value={pct} fillStyle="hatch" className="h-2" />

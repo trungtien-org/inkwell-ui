@@ -27,7 +27,7 @@ export function SheetContent({
       >
         <BaseDialog.Popup
           className={cn(
-            "ink-paper relative flex h-full w-full max-w-md flex-col overflow-y-auto border-[var(--ink-border)] p-6 shadow-2xl outline-none",
+            "ink-paper relative flex h-full w-full max-w-md flex-col overflow-y-auto border-[var(--ink-border)] p-6 shadow-2xl focus-visible:outline-2 focus-visible:outline-dashed focus-visible:outline-[var(--ink-ring)]",
             side === "right" ? "border-l-2" : "border-r-2",
             className,
           )}

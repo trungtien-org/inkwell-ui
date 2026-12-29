@@ -59,7 +59,7 @@ export function StatBar({ metrics, className, ...props }: StatBarProps) {
             {m.delta ? (
               <Badge
                 variant={m.positive === false ? "danger" : "success"}
-                className="py-0 text-[10px]"
+                className="py-0 text-[11px]"
               >
                 {m.delta}
               </Badge>

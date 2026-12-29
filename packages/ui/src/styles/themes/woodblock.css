@@ -15,6 +15,7 @@
   --ink-fg: #1b1612;
   --ink-muted: #574531;
   --ink-border: #1b1612;
+  --ink-border-strong: #1b1612;
   --ink-border-subtle: rgba(27, 22, 18, 0.42);
   --ink-ring: #c03221;
 
@@ -35,10 +36,11 @@
   --ink-radius-lg: 8px;
   --ink-radius-pill: 6px;
 
-  --ink-stroke-width: 2.6px;
+  --ink-stroke-width: 3px;
   --ink-frame-border-style: solid;
-  --ink-frame-outline: none;
+  --ink-frame-outline: 0px solid transparent;
   --ink-frame-outline-offset: 0px;
+  --ink-shadow-offset: 5px;
   --ink-shadow-offset-x: 5px;
   --ink-shadow-offset-y: 5px;
   --ink-shadow-color: #1b1612;
@@ -63,8 +65,8 @@
     repeating-linear-gradient(
       122deg,
       rgba(255, 252, 238, 0.44) 0px,
-      rgba(255, 252, 238, 0.44) 1.5px,
-      transparent 1.5px,
+      rgba(255, 252, 238, 0.44) 2px,
+      transparent 2px,
       transparent 8px
     );
 
@@ -72,7 +74,7 @@
   --ink-frame-border: 3px solid var(--ink-border);
   --ink-frame-shadow:
     inset 0 0 0 3px var(--ink-surface),
-    inset 0 0 0 4.5px var(--ink-accent),
+    inset 0 0 0 5px var(--ink-accent),
     5px 5px 0 var(--ink-shadow-color);
   --ink-frame-hover-transform: translate(-2px, -2px);
   --ink-frame-hover-border: var(--ink-border);
@@ -96,7 +98,7 @@
   --ink-btn-tracking: 0.01em;
   --ink-btn-radius: 4px;
   --ink-btn-shadow: 3px 3px 0 var(--ink-shadow-color);
-  --ink-btn-hover-transform: translate(-1.5px, -1.5px);
+  --ink-btn-hover-transform: translate(-2px, -2px);
   --ink-btn-hover-shadow: 5px 5px 0 var(--ink-shadow-color);
   --ink-badge-font: var(--ink-font-serif);
   --ink-badge-radius: 4px;
@@ -117,6 +119,7 @@
   --ink-fg: #f8edd6;
   --ink-muted: #ccb895;
   --ink-border: #e6b344;
+  --ink-border-strong: #f2c968;
   --ink-border-subtle: rgba(230, 179, 68, 0.42);
   --ink-ring: #e4523f;
 
@@ -130,12 +133,12 @@
   --ink-seal: #d93e2b;
   --ink-seal-fg: #fff7ee;
 
-  --ink-stroke-width: 2.5px;
+  --ink-stroke-width: 2px;
   --ink-shadow-color: rgba(230, 179, 68, 0.42);
   --ink-hatch-color: rgba(230, 179, 68, 0.22);
   --ink-frame-shadow:
     inset 0 0 0 3px var(--ink-surface),
-    inset 0 0 0 4.5px var(--ink-accent),
+    inset 0 0 0 5px var(--ink-accent),
     5px 5px 0 rgba(230, 179, 68, 0.42);
   --ink-frame-hover-shadow:
     inset 0 0 0 3px var(--ink-surface),
@@ -158,8 +161,8 @@
     repeating-linear-gradient(
       122deg,
       rgba(230, 179, 68, 0.035) 0px,
-      rgba(230, 179, 68, 0.035) 1.5px,
-      transparent 1.5px,
+      rgba(230, 179, 68, 0.035) 2px,
+      transparent 2px,
       transparent 9px
     );
 }

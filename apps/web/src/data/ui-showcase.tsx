@@ -226,7 +226,7 @@ function IconsBrowserDemo({ vi }: { vi: boolean }) {
             className="ink-surface flex flex-col items-center gap-1 p-2 text-center hover:bg-[var(--ink-wash-a)]"
           >
             <InkIcon name={name} size={20} />
-            <span className="ink-font-mono w-full truncate text-[9px] text-[var(--ink-muted)]">
+            <span className="ink-font-mono w-full truncate text-[11px] text-[var(--ink-muted)]">
               {name.replace(/Icon$/, "")}
             </span>
           </div>
@@ -313,7 +313,7 @@ function FormFieldDemo({ vi }: { vi: boolean }) {
         <PasswordInput defaultValue="giay-diep-2026" />
       </FormField>
       <FormField label={vi ? "Tìm nhanh" : "Search Field"}>
-        <SearchInput value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ("")} placeholder="Search..." />
+        <SearchInput value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ("")} placeholder={vi ? "Tìm kiếm..." : "Search..."} />
       </FormField>
       <FormField label={vi ? "Độ dày giấy (gsm)" : "Paper Weight (gsm)"}>
         <NumberInput defaultValue={300} min={90} max={600} step={30} unit="gsm" />
@@ -395,12 +395,12 @@ export const UI_SHOWCASE_ITEMS: ShowcaseItemDef[] = [
     render: (locale) => (
       <div className="flex flex-wrap gap-2">
         <InkRippleButton variant="primary" size="sm">{locale === "vi" ? "Chấm Mực" : "Primary"}</InkRippleButton>
-        <Button variant="secondary" size="sm">Secondary</Button>
-        <Button variant="outline" size="sm">Outline</Button>
-        <Button variant="wash" size="sm">Wash</Button>
-        <Button variant="seal" size="sm">{locale === "vi" ? "Triện" : "Seal"}</Button>
-        <Button variant="ghost" size="sm">Ghost</Button>
-        <Button variant="danger" size="sm">Danger</Button>
+        <Button variant="secondary" size="sm">{locale === "vi" ? "Phụ trợ" : "Secondary"}</Button>
+        <Button variant="outline" size="sm">{locale === "vi" ? "Viền nét" : "Outline"}</Button>
+        <Button variant="wash" size="sm">{locale === "vi" ? "Loang màu" : "Wash"}</Button>
+        <Button variant="seal" size="sm">{locale === "vi" ? "Triện son" : "Seal"}</Button>
+        <Button variant="ghost" size="sm">{locale === "vi" ? "Trong suốt" : "Ghost"}</Button>
+        <Button variant="danger" size="sm">{locale === "vi" ? "Cảnh báo" : "Danger"}</Button>
       </div>
     ),
   },

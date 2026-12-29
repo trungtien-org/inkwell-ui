@@ -192,7 +192,7 @@ export function Menubar({ menus, className, ...props }: MenubarProps) {
                     >
                       <span>{item.label}</span>
                       {item.shortcut ? (
-                        <span className="ink-font-mono text-[10px] text-[var(--ink-muted)]">
+                        <span className="ink-font-mono text-[11px] text-[var(--ink-muted)]">
                           {item.shortcut}
                         </span>
                       ) : null}

@@ -36,7 +36,7 @@ jobs:
       - name: Build UI package
         run: npm run build --workspace=packages/ui
 
-      - name: Generate registry and llms.txt
+      - name: Generate registry, props manifest, sitemap & llms.txt
         run: npm run build:registry
 
       - name: Build docs app
@@ -44,8 +44,8 @@ jobs:
           VITE_BASE_PATH: /inkwell-ui/
         run: npm run build --workspace=apps/web
 
-      - name: Add SPA 404 fallback
-        run: cp apps/web/dist/index.html apps/web/dist/404.html
+      - name: Verify SPA 404 redirect asset exists
+        run: test -f apps/web/dist/404.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

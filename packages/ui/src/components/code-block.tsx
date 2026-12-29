@@ -28,21 +28,21 @@ export function CodeBlock({ code, language = "tsx", filename, className, ...prop
   };
 
   return (
-    <div className={cn("ink-surface overflow-hidden", className)} {...props}>
+    <div className={cn("ink-surface min-w-0 max-w-full overflow-hidden", className)} {...props}>
       <div className="flex items-center justify-between gap-2 border-b border-dashed border-[var(--ink-border-subtle)] bg-[var(--ink-surface-alt)] px-3.5 py-2">
-        <span className="ink-font-mono text-xs text-[var(--ink-muted)]">
+        <span className="ink-font-mono min-w-0 truncate text-xs text-[var(--ink-muted)]">
           {filename || language}
         </span>
         <button
           type="button"
           onClick={handleCopy}
-          className="ink-interactive inline-flex items-center gap-1.5 border border-[var(--ink-border-subtle)] bg-[var(--ink-surface)] px-2.5 py-1 text-xs font-medium text-[var(--ink-fg)] [border-radius:var(--ink-radius-sm)]"
+          className="ink-interactive shrink-0 inline-flex items-center gap-1.5 border border-[var(--ink-border-subtle)] bg-[var(--ink-surface)] px-2.5 py-1 text-xs font-medium text-[var(--ink-fg)] [border-radius:var(--ink-radius-sm)]"
         >
           {copied ? <CheckIcon size={13} /> : <CopyIcon size={13} />}
           <span>{copied ? "Copied" : "Copy"}</span>
         </button>
       </div>
-      <pre className="ink-font-mono overflow-x-auto p-4 text-xs leading-relaxed text-[var(--ink-fg)]">
+      <pre className="ink-font-mono max-w-full overflow-x-auto p-4 text-xs leading-relaxed text-[var(--ink-fg)]">
         <code>{code}</code>
       </pre>
     </div>

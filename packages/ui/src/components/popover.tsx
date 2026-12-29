@@ -17,9 +17,9 @@ export function PopoverContent({
 }: React.ComponentPropsWithoutRef<typeof BasePopover.Popup> & { sideOffset?: number }) {
   return (
     <BasePopover.Portal>
-      <BasePopover.Positioner sideOffset={sideOffset} className="z-50 outline-none">
+      <BasePopover.Positioner sideOffset={sideOffset} className="z-50 focus-visible:outline-2 focus-visible:outline-dashed focus-visible:outline-[var(--ink-ring)]">
         <BasePopover.Popup
-          className={cn("ink-frame w-72 p-4 text-sm outline-none", className)}
+          className={cn("ink-frame w-72 p-4 text-sm focus-visible:outline-2 focus-visible:outline-dashed focus-visible:outline-[var(--ink-ring)]", className)}
           {...props}
         >
           {children}

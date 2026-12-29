@@ -1,0 +1,9 @@
+/* Inkwell UI — Tokens & 5 Art Mediums (No Tailwind Preflight)
+ * Import this stylesheet when your app already loads Tailwind CSS v4.
+ */
+@import "./tokens.css";
+@import "./themes/ink.css";
+@import "./themes/draft.css";
+@import "./themes/watercolor.css";
+@import "./themes/woodblock.css";
+@import "./themes/chalk.css";

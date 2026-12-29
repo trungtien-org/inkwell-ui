@@ -10,13 +10,14 @@
     "tailwind-merge"
   ],
   "registryDependencies": [
-    "inkwell-provider"
+    "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
   ],
   "files": [
     {
-      "path": "inkwell-ui/components/popover.tsx",
+      "path": "inkwell/popover.tsx",
       "type": "registry:ui",
-      "content": "/**\n * @registry name=\"popover\" type=\"ui\" title=\"Popover\" description=\"Hand-drawn floating paper popover powered by Base UI.\" dependencies=\"@base-ui/react, clsx, tailwind-merge\"\n */\nimport * as React from \"react\";\nimport { Popover as BasePopover } from \"@base-ui/react/popover\";\nimport { cn } from \"../lib/cn\";\n\nexport const Popover = BasePopover.Root;\nexport const PopoverTrigger = BasePopover.Trigger;\nexport const PopoverClose = BasePopover.Close;\n\nexport function PopoverContent({\n  className,\n  sideOffset = 8,\n  children,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BasePopover.Popup> & { sideOffset?: number }) {\n  return (\n    <BasePopover.Portal>\n      <BasePopover.Positioner sideOffset={sideOffset} className=\"z-50 outline-none\">\n        <BasePopover.Popup\n          className={cn(\"ink-frame w-72 p-4 text-sm outline-none\", className)}\n          {...props}\n        >\n          {children}\n        </BasePopover.Popup>\n      </BasePopover.Positioner>\n    </BasePopover.Portal>\n  );\n}\n"
+      "target": "src/components/ui/inkwell/popover.tsx",
+      "content": "/**\n * @registry name=\"popover\" type=\"ui\" title=\"Popover\" description=\"Hand-drawn floating paper popover powered by Base UI.\" dependencies=\"@base-ui/react, clsx, tailwind-merge\"\n */\nimport * as React from \"react\";\nimport { Popover as BasePopover } from \"@base-ui/react/popover\";\nimport { cn } from \"@/lib/inkwell/cn\";\n\nexport const Popover = BasePopover.Root;\nexport const PopoverTrigger = BasePopover.Trigger;\nexport const PopoverClose = BasePopover.Close;\n\nexport function PopoverContent({\n  className,\n  sideOffset = 8,\n  children,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BasePopover.Popup> & { sideOffset?: number }) {\n  return (\n    <BasePopover.Portal>\n      <BasePopover.Positioner sideOffset={sideOffset} className=\"z-50 focus-visible:outline-2 focus-visible:outline-dashed focus-visible:outline-[var(--ink-ring)]\">\n        <BasePopover.Popup\n          className={cn(\"ink-frame w-72 p-4 text-sm focus-visible:outline-2 focus-visible:outline-dashed focus-visible:outline-[var(--ink-ring)]\", className)}\n          {...props}\n        >\n          {children}\n        </BasePopover.Popup>\n      </BasePopover.Positioner>\n    </BasePopover.Portal>\n  );\n}\n"
     }
   ]
 }

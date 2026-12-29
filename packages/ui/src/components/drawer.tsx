@@ -40,13 +40,14 @@ export function Drawer({
 
   return (
     <div className="fixed inset-0 z-50 flex" role="dialog" aria-modal="true">
-      <div
-        aria-hidden="true"
+      <button
+        type="button"
+        aria-label="Close drawer backdrop"
         onClick={() => {
           playSound("page");
           onOpenChange(false);
         }}
-        className="fixed inset-0 bg-black/40 backdrop-blur-[1px]"
+        className="fixed inset-0 cursor-default bg-black/40 backdrop-blur-[1px]"
       />
       <div
         className={cn(

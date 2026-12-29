@@ -58,7 +58,7 @@ export function AppShell({
     >
       <aside
         className={cn(
-          "flex shrink-0 flex-col justify-between border-r border-dashed border-[var(--ink-border-subtle)] bg-[var(--ink-surface-alt)] p-3 transition-all",
+          "flex shrink-0 flex-col justify-between border-r border-dashed border-[var(--ink-border-subtle)] bg-[var(--ink-surface-alt)] p-3 transition-[width,background-color]",
           collapsed ? "w-16" : "w-52",
         )}
       >
@@ -92,7 +92,7 @@ export function AppShell({
                 >
                   <span className="truncate">{collapsed ? item.label.slice(0, 2) : item.label}</span>
                   {!collapsed && item.badge ? (
-                    <Badge variant={active ? "default" : "wash"} className="py-0 text-[10px]">
+                    <Badge variant={active ? "default" : "wash"} className="py-0 text-[11px]">
                       {item.badge}
                     </Badge>
                   ) : null}

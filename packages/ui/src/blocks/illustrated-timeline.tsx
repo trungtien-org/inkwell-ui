@@ -29,7 +29,7 @@ export function IllustratedTimeline({ entries, className, ...props }: Illustrate
           <span
             aria-hidden="true"
             className={cn(
-              "absolute -left-[25px] top-1.5 flex h-5 w-5 items-center justify-center border-[length:var(--ink-stroke-width)] border-[var(--ink-border)] bg-[var(--ink-surface)] text-[10px] font-bold [border-radius:52%_48%_46%_54%/48%_52%_48%_52%]",
+              "absolute -left-[25px] top-1.5 flex h-5 w-5 items-center justify-center border-[length:var(--ink-stroke-width)] border-[var(--ink-border)] bg-[var(--ink-surface)] text-[11px] font-bold [border-radius:52%_48%_46%_54%/48%_52%_48%_52%]",
               idx === 0 && "bg-[var(--ink-accent)] text-[var(--ink-accent-fg)]",
             )}
           >

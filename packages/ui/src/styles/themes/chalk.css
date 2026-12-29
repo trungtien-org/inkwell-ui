@@ -1,83 +1,171 @@
 /* ==========================================================================
  * Theme 5: Atelier Chalkboard (`chalk`)
- * Classic moss-green/slate blackboard in Dark mode; warm limestone plaster
- * & dusty terracotta/sage chalk in Light mode.
+ * Unmistakable classroom & cafe chalkboard in BOTH Light (classic weathered
+ * sage-slate board) and Dark (deep midnight moss blackboard), with felt-eraser
+ * chalk dust smudges, powdery 2px dashed chalk borders & vivid pastel chalk!
  * ========================================================================== */
 
 [data-inkwell-theme="chalk"],
 [data-inkwell-theme="chalk"][data-inkwell-mode="light"] {
-  --ink-bg: #efece3;
-  --ink-surface: #f8f6ef;
-  --ink-surface-alt: #e4dfd2;
-  --ink-paper-tint: rgba(58, 122, 104, 0.07);
+  /* Classic weathered classroom moss-slate board — NEVER a plain white box! */
+  --ink-bg: #263d34;
+  --ink-surface: #2f493f;
+  --ink-surface-alt: #21362e;
+  --ink-paper-tint: rgba(247, 245, 234, 0.09);
 
-  --ink-fg: #242d28;
-  --ink-muted: #546159;
-  --ink-border: #3a4a41;
-  --ink-border-subtle: rgba(58, 74, 65, 0.32);
-  --ink-ring: #c85a46;
+  --ink-fg: #f7f5ea;
+  --ink-muted: #c8dcd2;
+  --ink-border: rgba(247, 245, 234, 0.78);
+  --ink-border-subtle: rgba(247, 245, 234, 0.34);
+  --ink-ring: #ffe07d;
 
-  --ink-accent: #c85a46;
-  --ink-accent-fg: #fffaf5;
-  --ink-secondary: #357563;
-  --ink-secondary-fg: #f5fbf8;
-  --ink-wash-a: rgba(200, 90, 70, 0.14);
-  --ink-wash-b: rgba(53, 117, 99, 0.14);
-  --ink-wash-c: rgba(214, 166, 62, 0.18);
-  --ink-seal: #c85a46;
-  --ink-seal-fg: #fffaf5;
+  /* Vivid pastel chalk sticks: butter yellow, peach-pink, sky-blue, mint */
+  --ink-accent: #ffe07d;
+  --ink-accent-fg: #1b2c25;
+  --ink-secondary: #ffa8a8;
+  --ink-secondary-fg: #261618;
+  --ink-wash-a: rgba(255, 224, 125, 0.2);
+  --ink-wash-b: rgba(255, 168, 168, 0.2);
+  --ink-wash-c: rgba(140, 224, 255, 0.18);
+  --ink-seal: #ffa8a8;
+  --ink-seal-fg: #261618;
 
-  --ink-stroke-width: 2px;
+  --ink-danger: #ff9494;
+  --ink-danger-fg: #261214;
+  --ink-success: #9ce6b8;
+  --ink-success-fg: #13281d;
+  --ink-warning: #ffe07d;
+  --ink-warning-fg: #261e0c;
+  --ink-info: #8ce0ff;
+  --ink-info-fg: #112630;
+
+  --ink-radius-sm: 14px 6px 12px 7px / 7px 12px 6px 14px;
+  --ink-radius-md: 20px 9px 18px 10px / 10px 18px 9px 20px;
+  --ink-radius-lg: 28px 12px 24px 14px / 14px 24px 12px 28px;
+  --ink-radius-pill: 255px 18px 225px 18px / 18px 225px 18px 255px;
+
+  --ink-stroke-width: 2.2px;
   --ink-frame-border-style: dashed;
   --ink-frame-outline: none;
   --ink-frame-outline-offset: 0px;
-  --ink-draft-mark: none;
-  --ink-shadow-offset-x: 3px;
-  --ink-shadow-offset-y: 3px;
-  --ink-shadow-color: rgba(58, 74, 65, 0.24);
-  --ink-hatch-color: rgba(58, 74, 65, 0.14);
+  --ink-shadow-offset-x: 0px;
+  --ink-shadow-offset-y: 5px;
+  --ink-shadow-color: rgba(10, 20, 16, 0.42);
+  --ink-hatch-color: rgba(247, 245, 234, 0.2);
   --ink-font-display: "Shantell Sans", "Patrick Hand", "Be Vietnam Pro", cursive, sans-serif;
 
+  /* Felt-eraser chalk dust smudges across weathered moss slate */
+  --ink-paper-size: auto;
   --ink-paper-pattern:
-    radial-gradient(circle at 25% 22%, rgba(255, 255, 255, 0.5) 0%, transparent 48%),
-    radial-gradient(circle at 75% 78%, rgba(58, 74, 65, 0.06) 0%, transparent 50%);
+    radial-gradient(ellipse 46% 36% at 18% 20%, rgba(247, 245, 234, 0.11) 0%, transparent 66%),
+    radial-gradient(ellipse 52% 40% at 78% 68%, rgba(247, 245, 234, 0.085) 0%, transparent 68%),
+    radial-gradient(ellipse 42% 30% at 54% 12%, rgba(255, 224, 125, 0.065) 0%, transparent 68%),
+    repeating-linear-gradient(
+      -24deg,
+      rgba(247, 245, 234, 0.024) 0px,
+      rgba(247, 245, 234, 0.024) 3px,
+      transparent 3px,
+      transparent 15px
+    );
+
+  --ink-surface-size: auto;
+  --ink-surface-pattern:
+    radial-gradient(ellipse 66% 52% at 22% 18%, rgba(247, 245, 234, 0.09) 0%, transparent 68%),
+    radial-gradient(ellipse 60% 48% at 82% 84%, rgba(140, 224, 255, 0.06) 0%, transparent 68%);
+
+  /* Isolated Dashed Chalk Frame + Powdery Halo Glow */
+  --ink-frame-border: 2.2px dashed var(--ink-border);
+  --ink-frame-shadow:
+    0 0 0 3px rgba(247, 245, 234, 0.07),
+    0 8px 22px -6px var(--ink-shadow-color),
+    inset 0 0 22px rgba(247, 245, 234, 0.07);
+  --ink-frame-hover-transform: translateY(-2px) rotate(-0.35deg);
+  --ink-frame-hover-border: var(--ink-accent);
+  --ink-frame-hover-shadow:
+    0 0 0 4px rgba(255, 224, 125, 0.15),
+    0 12px 26px -6px var(--ink-shadow-color),
+    inset 0 0 24px rgba(255, 224, 125, 0.09);
+
+  --ink-frame-before-content: none;
+  --ink-frame-before-bg: none;
+  --ink-frame-before-clip: none;
+  --ink-frame-before-border-top: none;
+  --ink-frame-before-border-bottom: none;
+  --ink-frame-after-content: none;
+  --ink-frame-after-border-left: none;
+  --ink-frame-after-border-right: none;
+
+  --ink-surface-shadow: inset 0 0 14px rgba(247, 245, 234, 0.06);
+  --ink-btn-font: var(--ink-font-display);
+  --ink-btn-weight: 600;
+  --ink-btn-tracking: 0em;
+  --ink-btn-radius: var(--ink-radius-sm);
+  --ink-btn-shadow:
+    0 0 0 2px rgba(247, 245, 234, 0.08),
+    0 4px 12px rgba(8, 16, 12, 0.3);
+  --ink-btn-hover-transform: translateY(-1.5px);
+  --ink-btn-hover-shadow:
+    0 0 0 3px rgba(255, 224, 125, 0.18),
+    0 6px 16px rgba(8, 16, 12, 0.38);
+  --ink-badge-font: var(--ink-font-hand);
+  --ink-badge-radius: var(--ink-radius-pill);
+  --ink-badge-shadow: none;
+  --ink-input-bg-image: none;
+  --ink-input-bg-size: auto;
+  --ink-input-shadow: inset 0 0 12px rgba(0, 0, 0, 0.2);
+  --ink-display-shadow: 0 0 7px rgba(247, 245, 234, 0.22);
+
+  color-scheme: dark;
 }
 
 [data-inkwell-theme="chalk"][data-inkwell-mode="dark"] {
-  --ink-bg: #1b2721;
-  --ink-surface: #22322a;
-  --ink-surface-alt: #2a3d33;
-  --ink-paper-tint: rgba(243, 240, 230, 0.07);
+  /* Deep midnight moss-green blackboard */
+  --ink-bg: #162921;
+  --ink-surface: #1d352b;
+  --ink-surface-alt: #14251e;
+  --ink-paper-tint: rgba(247, 245, 234, 0.08);
 
-  --ink-fg: #f3f0e6;
-  --ink-muted: #b7c6bc;
-  --ink-border: rgba(243, 240, 230, 0.78);
-  --ink-border-subtle: rgba(243, 240, 230, 0.28);
-  --ink-ring: #f2cf7e;
+  --ink-fg: #fbf9f0;
+  --ink-muted: #bed4c8;
+  --ink-border: rgba(251, 249, 240, 0.82);
+  --ink-border-subtle: rgba(251, 249, 240, 0.34);
+  --ink-ring: #ffe07d;
 
-  --ink-accent: #f2cf7e;
-  --ink-accent-fg: #1b241e;
-  --ink-secondary: #f29d8d;
-  --ink-secondary-fg: #241614;
-  --ink-wash-a: rgba(242, 207, 126, 0.18);
-  --ink-wash-b: rgba(242, 157, 141, 0.18);
-  --ink-wash-c: rgba(145, 214, 186, 0.16);
-  --ink-seal: #e88373;
-  --ink-seal-fg: #1f1412;
+  --ink-accent: #ffe07d;
+  --ink-accent-fg: #15261e;
+  --ink-secondary: #ffa8a8;
+  --ink-secondary-fg: #261416;
+  --ink-wash-a: rgba(255, 224, 125, 0.22);
+  --ink-wash-b: rgba(255, 168, 168, 0.22);
+  --ink-wash-c: rgba(140, 224, 255, 0.2);
+  --ink-seal: #ffa8a8;
+  --ink-seal-fg: #261416;
 
-  --ink-stroke-width: 2px;
-  --ink-frame-border-style: dashed;
-  --ink-frame-outline: none;
-  --ink-frame-outline-offset: 0px;
-  --ink-draft-mark: none;
-  --ink-shadow-offset-x: 3px;
-  --ink-shadow-offset-y: 3px;
-  --ink-shadow-color: rgba(243, 240, 230, 0.16);
-  --ink-hatch-color: rgba(243, 240, 230, 0.12);
+  --ink-danger: #ff9494;
+  --ink-danger-fg: #261214;
+  --ink-success: #9ce6b8;
+  --ink-success-fg: #11241a;
+  --ink-warning: #ffe07d;
+  --ink-warning-fg: #241b0a;
+  --ink-info: #8ce0ff;
+  --ink-info-fg: #0f222b;
 
-  /* Soft powdery chalk smudge across classic green blackboard */
+  --ink-shadow-color: rgba(6, 14, 10, 0.55);
+  --ink-hatch-color: rgba(251, 249, 240, 0.2);
+
   --ink-paper-pattern:
-    radial-gradient(ellipse 52% 40% at 24% 26%, rgba(243, 240, 230, 0.065) 0%, transparent 70%),
-    radial-gradient(ellipse 46% 36% at 78% 70%, rgba(243, 240, 230, 0.05) 0%, transparent 70%),
-    radial-gradient(ellipse 60% 32% at 52% 10%, rgba(242, 207, 126, 0.04) 0%, transparent 72%);
+    radial-gradient(ellipse 48% 36% at 22% 24%, rgba(251, 249, 240, 0.09) 0%, transparent 68%),
+    radial-gradient(ellipse 46% 36% at 80% 72%, rgba(251, 249, 240, 0.07) 0%, transparent 68%),
+    radial-gradient(ellipse 52% 32% at 54% 12%, rgba(255, 224, 125, 0.06) 0%, transparent 68%),
+    repeating-linear-gradient(
+      -24deg,
+      rgba(251, 249, 240, 0.02) 0px,
+      rgba(251, 249, 240, 0.02) 3px,
+      transparent 3px,
+      transparent 16px
+    );
+
+  --ink-surface-pattern:
+    radial-gradient(ellipse 68% 52% at 20% 20%, rgba(251, 249, 240, 0.085) 0%, transparent 68%),
+    radial-gradient(ellipse 60% 48% at 84% 82%, rgba(140, 224, 255, 0.055) 0%, transparent 68%);
 }

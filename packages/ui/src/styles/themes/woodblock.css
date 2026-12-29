@@ -1,94 +1,165 @@
 /* ==========================================================================
  * Theme 4: East Asian & Vietnamese Dong Ho Woodblock (`woodblock`)
- * Inspired by Bac Ninh's giay diep (scallop-shell Do paper), burnt bamboo-leaf
- * black outlines, Thien Thai vermilion red, pagoda-tree ochre & indigo leaf.
+ * Rich golden-ochre giay diep (brushed scallop-shell Do paper) in Light mode;
+ * glossy black & gold lacquerware (son mai) in Dark mode.
+ * Bold 3px carved woodcut borders + nested vermilion inner frame + mineral folk palette.
  * ========================================================================== */
 
 [data-inkwell-theme="woodblock"],
 [data-inkwell-theme="woodblock"][data-inkwell-mode="light"] {
-  --ink-bg: #f6eed9;
-  --ink-surface: #fbf5e6;
-  --ink-surface-alt: #ede1c3;
-  --ink-paper-tint: rgba(212, 155, 39, 0.1);
+  --ink-bg: #efe0bd;
+  --ink-surface: #f7ecd2;
+  --ink-surface-alt: #e4cf9f;
+  --ink-paper-tint: rgba(192, 50, 33, 0.08);
 
-  --ink-fg: #1e1a16;
-  --ink-muted: #5b4d3e;
-  --ink-border: #1e1a16;
-  --ink-border-subtle: rgba(30, 26, 22, 0.34);
+  --ink-fg: #1b1612;
+  --ink-muted: #574531;
+  --ink-border: #1b1612;
+  --ink-border-subtle: rgba(27, 22, 18, 0.42);
   --ink-ring: #c03221;
 
+  /* Authentic Dong Ho folk mineral pigments: Thien Thai vermilion, pagoda ochre, indigo leaf */
   --ink-accent: #c03221;
-  --ink-accent-fg: #fff8ed;
-  --ink-secondary: #234e52;
-  --ink-secondary-fg: #f8f3e4;
-  --ink-wash-a: rgba(192, 50, 33, 0.15);
-  --ink-wash-b: rgba(212, 155, 39, 0.24);
-  --ink-wash-c: rgba(35, 78, 82, 0.16);
-  --ink-seal: #b92819;
+  --ink-accent-fg: #fff7ea;
+  --ink-secondary: #1f565a;
+  --ink-secondary-fg: #f8f1e0;
+  --ink-wash-a: rgba(192, 50, 33, 0.16);
+  --ink-wash-b: rgba(217, 155, 38, 0.28);
+  --ink-wash-c: rgba(31, 86, 90, 0.18);
+  --ink-seal: #b82617;
   --ink-seal-fg: #fff7eb;
 
-  --ink-radius-sm: 6px 3px 7px 3px / 4px 7px 3px 6px;
-  --ink-radius-md: 10px 4px 12px 5px / 5px 11px 4px 10px;
-  --ink-radius-lg: 14px 6px 15px 6px / 6px 14px 6px 13px;
-  --ink-stroke-width: 2.4px;
-  --ink-frame-border-style: solid;
-  --ink-frame-outline: 1px solid var(--ink-accent);
-  --ink-frame-outline-offset: -5px;
-  --ink-draft-mark: none;
-  --ink-shadow-offset-x: 4px;
-  --ink-shadow-offset-y: 4px;
-  --ink-shadow-color: #1e1a16;
-  --ink-hatch-color: rgba(192, 50, 33, 0.16);
-  --ink-font-display: "Lora", "Shantell Sans", Georgia, serif;
+  /* Bold carved woodcut block corners */
+  --ink-radius-sm: 4px;
+  --ink-radius-md: 6px;
+  --ink-radius-lg: 8px;
+  --ink-radius-pill: 6px;
 
-  /* Giay Diep brushed scallop-shell mica shimmer + warm bamboo fiber */
+  --ink-stroke-width: 2.6px;
+  --ink-frame-border-style: solid;
+  --ink-frame-outline: none;
+  --ink-frame-outline-offset: 0px;
+  --ink-shadow-offset-x: 5px;
+  --ink-shadow-offset-y: 5px;
+  --ink-shadow-color: #1b1612;
+  --ink-hatch-color: rgba(192, 50, 33, 0.22);
+  --ink-font-display: "Lora", Georgia, "Times New Roman", serif;
+
+  /* Brushed pine-needle giay diep scallop-shell shimmer & warm ochre fiber */
+  --ink-paper-size: auto;
   --ink-paper-pattern:
-    radial-gradient(circle at 22% 18%, rgba(255, 252, 240, 0.72) 0%, transparent 38%),
-    radial-gradient(circle at 76% 64%, rgba(212, 155, 39, 0.11) 0%, transparent 44%),
+    radial-gradient(circle at 20% 15%, rgba(255, 252, 236, 0.65) 0%, transparent 40%),
+    radial-gradient(circle at 82% 72%, rgba(217, 155, 38, 0.18) 0%, transparent 46%),
     repeating-linear-gradient(
-      115deg,
-      rgba(255, 250, 232, 0.32) 0px,
-      rgba(255, 250, 232, 0.32) 2px,
+      122deg,
+      rgba(255, 250, 228, 0.5) 0px,
+      rgba(255, 250, 228, 0.5) 2px,
       transparent 2px,
-      transparent 9px
+      transparent 7px
     );
+
+  --ink-surface-size: auto;
+  --ink-surface-pattern:
+    repeating-linear-gradient(
+      122deg,
+      rgba(255, 252, 238, 0.44) 0px,
+      rgba(255, 252, 238, 0.44) 1.5px,
+      transparent 1.5px,
+      transparent 8px
+    );
+
+  /* Isolated Heavy Carved Woodblock Double Relief Frame (Outer Black + Inner Vermilion) */
+  --ink-frame-border: 3px solid var(--ink-border);
+  --ink-frame-shadow:
+    inset 0 0 0 3px var(--ink-surface),
+    inset 0 0 0 4.5px var(--ink-accent),
+    5px 5px 0 var(--ink-shadow-color);
+  --ink-frame-hover-transform: translate(-2px, -2px);
+  --ink-frame-hover-border: var(--ink-border);
+  --ink-frame-hover-shadow:
+    inset 0 0 0 3px var(--ink-surface),
+    inset 0 0 0 5px var(--ink-accent),
+    7px 7px 0 var(--ink-shadow-color);
+
+  --ink-frame-before-content: none;
+  --ink-frame-before-bg: none;
+  --ink-frame-before-clip: none;
+  --ink-frame-before-border-top: none;
+  --ink-frame-before-border-bottom: none;
+  --ink-frame-after-content: none;
+  --ink-frame-after-border-left: none;
+  --ink-frame-after-border-right: none;
+
+  --ink-surface-shadow: inset 0 0 0 1px rgba(192, 50, 33, 0.28);
+  --ink-btn-font: var(--ink-font-serif);
+  --ink-btn-weight: 700;
+  --ink-btn-tracking: 0.01em;
+  --ink-btn-radius: 4px;
+  --ink-btn-shadow: 3px 3px 0 var(--ink-shadow-color);
+  --ink-btn-hover-transform: translate(-1.5px, -1.5px);
+  --ink-btn-hover-shadow: 5px 5px 0 var(--ink-shadow-color);
+  --ink-badge-font: var(--ink-font-serif);
+  --ink-badge-radius: 4px;
+  --ink-badge-shadow: none;
+  --ink-input-bg-image: none;
+  --ink-input-bg-size: auto;
+  --ink-input-shadow: inset 2px 2px 0 rgba(27, 22, 18, 0.14);
+  --ink-display-shadow: none;
 }
 
 [data-inkwell-theme="woodblock"][data-inkwell-mode="dark"] {
-  --ink-bg: #1b1410;
-  --ink-surface: #251c16;
-  --ink-surface-alt: #31251d;
-  --ink-paper-tint: rgba(232, 184, 75, 0.08);
+  /* Traditional black-and-gold lacquerware (Son Mai) */
+  --ink-bg: #16100c;
+  --ink-surface: #221812;
+  --ink-surface-alt: #2f2219;
+  --ink-paper-tint: rgba(232, 181, 68, 0.1);
 
-  --ink-fg: #f6ebd4;
-  --ink-muted: #c8b698;
-  --ink-border: #e8b84b;
-  --ink-border-subtle: rgba(232, 184, 75, 0.34);
-  --ink-ring: #e45745;
+  --ink-fg: #f8edd6;
+  --ink-muted: #ccb895;
+  --ink-border: #e6b344;
+  --ink-border-subtle: rgba(230, 179, 68, 0.42);
+  --ink-ring: #e4523f;
 
-  --ink-accent: #e04f3e;
+  --ink-accent: #df4b38;
   --ink-accent-fg: #fff7ee;
-  --ink-secondary: #e8b84b;
-  --ink-secondary-fg: #1d140c;
-  --ink-wash-a: rgba(224, 79, 62, 0.2);
-  --ink-wash-b: rgba(232, 184, 75, 0.18);
-  --ink-wash-c: rgba(74, 154, 156, 0.18);
-  --ink-seal: #d94130;
+  --ink-secondary: #e6b344;
+  --ink-secondary-fg: #1b120b;
+  --ink-wash-a: rgba(223, 75, 56, 0.22);
+  --ink-wash-b: rgba(230, 179, 68, 0.2);
+  --ink-wash-c: rgba(58, 152, 156, 0.2);
+  --ink-seal: #d93e2b;
   --ink-seal-fg: #fff7ee;
 
-  --ink-stroke-width: 2.3px;
-  --ink-shadow-offset-x: 4px;
-  --ink-shadow-offset-y: 4px;
-  --ink-shadow-color: rgba(232, 184, 75, 0.3);
-  --ink-hatch-color: rgba(232, 184, 75, 0.16);
+  --ink-stroke-width: 2.5px;
+  --ink-shadow-color: rgba(230, 179, 68, 0.42);
+  --ink-hatch-color: rgba(230, 179, 68, 0.22);
+  --ink-frame-shadow:
+    inset 0 0 0 3px var(--ink-surface),
+    inset 0 0 0 4.5px var(--ink-accent),
+    5px 5px 0 rgba(230, 179, 68, 0.42);
+  --ink-frame-hover-shadow:
+    inset 0 0 0 3px var(--ink-surface),
+    inset 0 0 0 5px var(--ink-accent),
+    7px 7px 0 rgba(230, 179, 68, 0.54);
+  --ink-surface-shadow: inset 0 0 0 1px rgba(230, 179, 68, 0.26);
 
   --ink-paper-pattern:
-    radial-gradient(circle at 20% 20%, rgba(232, 184, 75, 0.07) 0%, transparent 45%),
+    radial-gradient(circle at 22% 18%, rgba(230, 179, 68, 0.12) 0%, transparent 44%),
+    radial-gradient(circle at 80% 78%, rgba(223, 75, 56, 0.08) 0%, transparent 46%),
     repeating-linear-gradient(
-      115deg,
-      rgba(232, 184, 75, 0.03) 0px,
-      rgba(232, 184, 75, 0.03) 2px,
+      122deg,
+      rgba(230, 179, 68, 0.045) 0px,
+      rgba(230, 179, 68, 0.045) 2px,
       transparent 2px,
-      transparent 10px
+      transparent 9px
+    );
+
+  --ink-surface-pattern:
+    repeating-linear-gradient(
+      122deg,
+      rgba(230, 179, 68, 0.035) 0px,
+      rgba(230, 179, 68, 0.035) 1.5px,
+      transparent 1.5px,
+      transparent 9px
     );
 }

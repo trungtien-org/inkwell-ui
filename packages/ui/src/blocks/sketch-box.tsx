@@ -54,8 +54,9 @@ export function SketchBox({
     return undefined;
   }, []);
 
-  const effectiveOvershoot = overshoot ?? (theme === "draft" ? 7 : 0);
-  const effectiveRadius = radius ?? (theme === "draft" ? 0 : theme === "woodblock" ? 6 : 14);
+  const effectiveOvershoot = overshoot ?? (theme === "draft" ? 10 : 0);
+  const effectiveRadius =
+    radius ?? (theme === "draft" ? 0 : theme === "woodblock" ? 4 : theme === "watercolor" ? 20 : 14);
   const shouldAnimate = animateStroke ?? animatedStrokes;
 
   const pad = Math.max(8, effectiveOvershoot + 4);
@@ -93,8 +94,11 @@ export function SketchBox({
     <div
       ref={ref}
       className={cn(
-        "relative bg-[var(--ink-surface)] text-[var(--ink-fg)] p-5",
+        "relative bg-[var(--ink-surface)] text-[var(--ink-fg)] p-5 [background-image:var(--ink-surface-pattern)] [background-size:var(--ink-surface-size)]",
         fillStyle === "wash" && "ink-wash",
+        theme === "watercolor" && "ink-wash rounded-[26px]",
+        theme === "woodblock" && "shadow-[4px_4px_0_var(--ink-shadow-color)]",
+        theme === "chalk" && "shadow-[0_0_18px_rgba(247,245,234,0.08)]",
         className,
       )}
       {...props}
@@ -117,7 +121,8 @@ export function SketchBox({
           d={primary}
           fill="none"
           stroke={strokeColor ?? "var(--ink-border)"}
-          strokeWidth={theme === "woodblock" ? 2.4 : 1.9}
+          strokeWidth={theme === "woodblock" ? 2.8 : theme === "watercolor" ? 1.4 : 2}
+          strokeDasharray={theme === "chalk" ? "7 5" : undefined}
           strokeLinecap="round"
           strokeLinejoin="round"
           filter={filterUrl}

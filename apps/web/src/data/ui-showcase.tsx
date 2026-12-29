@@ -349,10 +349,16 @@ export const UI_SHOWCASE_ITEMS: ShowcaseItemDef[] = [
     span: "full",
     code: `<InkwellProvider target="self" theme="woodblock" mode="light">\n  <Button variant="seal">Đông Hồ</Button>\n</InkwellProvider>`,
     render: () => (
-      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
         {(["ink", "draft", "watercolor", "woodblock", "chalk"] as const).map((th) => (
-          <InkwellProvider key={th} target="self" theme={th} mode="light" className="rounded-lg p-2">
-            <div className="ink-frame flex items-center justify-between p-2 text-xs">
+          <InkwellProvider
+            key={th}
+            target="self"
+            theme={th}
+            mode={th === "chalk" ? "dark" : "light"}
+            className="ink-stage-bare p-2"
+          >
+            <div className="ink-frame flex items-center justify-between p-2.5 text-xs">
               <span className="ink-font-display font-bold">{th}</span>
               <Badge variant="accent">live</Badge>
             </div>

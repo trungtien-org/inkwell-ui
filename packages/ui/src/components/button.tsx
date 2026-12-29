@@ -7,7 +7,7 @@ import { cn } from "../lib/cn";
 import { useInkwell } from "../provider/InkwellProvider";
 
 const buttonVariants = cva(
-  "ink-interactive relative inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap font-medium select-none disabled:pointer-events-none disabled:opacity-50",
+  "ink-btn ink-interactive relative inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap font-medium select-none disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
@@ -79,6 +79,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         type={props.type ?? "button"}
+        data-variant={variant ?? "outline"}
         className={cn(buttonVariants({ variant, size }), className)}
         onClick={handleClick}
         {...props}

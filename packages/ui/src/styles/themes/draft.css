@@ -1,91 +1,162 @@
 /* ==========================================================================
  * Theme 2: Architect Draft (`draft`)
- * 2B graphite pencil, blueprint drafting grid, subtle corner overshoot marks.
+ * Architectural vellum with 20px technical blue-graphite grid, sharp 2px
+ * T-square geometry, true 4-corner overshoot pencil guidelines (+),
+ * and drafting-table precision in both Light Vellum & Dark Cyanotype Blueprint.
  * ========================================================================== */
 
 [data-inkwell-theme="draft"],
 [data-inkwell-theme="draft"][data-inkwell-mode="light"] {
-  --ink-bg: #f4f2eb;
-  --ink-surface: #fbfaf5;
-  --ink-surface-alt: #eae8de;
-  --ink-paper-tint: rgba(31, 90, 138, 0.06);
+  --ink-bg: #eef4fa;
+  --ink-surface: #f7fbff;
+  --ink-surface-alt: #e2edf7;
+  --ink-paper-tint: rgba(27, 86, 142, 0.08);
 
-  --ink-fg: #232c37;
-  --ink-muted: #526173;
-  --ink-border: #2c3e52;
-  --ink-border-subtle: rgba(44, 62, 82, 0.28);
-  --ink-ring: #1f5a8a;
+  --ink-fg: #182b42;
+  --ink-muted: #46617d;
+  --ink-border: #1d4e89;
+  --ink-border-subtle: rgba(29, 78, 137, 0.34);
+  --ink-ring: #1d4e89;
 
-  --ink-accent: #1f5a8a;
+  --ink-accent: #1d4e89;
   --ink-accent-fg: #f7fbff;
-  --ink-secondary: #b85d3b;
+  --ink-secondary: #c2572a;
   --ink-secondary-fg: #fff9f5;
-  --ink-wash-a: rgba(31, 90, 138, 0.13);
-  --ink-wash-b: rgba(184, 93, 59, 0.11);
-  --ink-wash-c: rgba(58, 125, 114, 0.12);
-  --ink-seal: #b85d3b;
+  --ink-wash-a: rgba(29, 78, 137, 0.14);
+  --ink-wash-b: rgba(194, 87, 42, 0.12);
+  --ink-wash-c: rgba(42, 128, 145, 0.13);
+  --ink-seal: #c2572a;
   --ink-seal-fg: #fff9f5;
 
-  --ink-radius-sm: 4px 2px 5px 2px / 2px 4px 2px 5px;
-  --ink-radius-md: 6px 3px 5px 3px / 3px 6px 3px 5px;
-  --ink-radius-lg: 9px 4px 8px 4px / 4px 9px 4px 8px;
-  --ink-stroke-width: 1.55px;
+  /* Crisp T-square architectural corners */
+  --ink-radius-sm: 2px;
+  --ink-radius-md: 2px;
+  --ink-radius-lg: 3px;
+  --ink-radius-pill: 3px;
+
+  --ink-stroke-width: 1.5px;
   --ink-frame-border-style: solid;
   --ink-frame-outline: none;
   --ink-frame-outline-offset: 0px;
-  --ink-draft-mark: "+";
-  --ink-shadow-offset-x: 3px;
-  --ink-shadow-offset-y: 3px;
-  --ink-shadow-color: rgba(31, 90, 138, 0.24);
-  --ink-hatch-color: rgba(31, 90, 138, 0.14);
-  --ink-font-display: "Patrick Hand", "Shantell Sans", "Be Vietnam Pro", cursive, sans-serif;
+  --ink-shadow-offset-x: 0px;
+  --ink-shadow-offset-y: 0px;
+  --ink-shadow-color: rgba(29, 78, 137, 0.24);
+  --ink-hatch-color: rgba(29, 78, 137, 0.18);
+  --ink-font-display: "JetBrains Mono", "Be Vietnam Pro", ui-monospace, monospace;
 
-  /* Crisp architectural vellum graph paper */
+  /* Authentic 20px minor + 100px major technical blueprint grid on vellum */
   --ink-paper-pattern:
-    linear-gradient(to right, rgba(31, 90, 138, 0.065) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(31, 90, 138, 0.065) 1px, transparent 1px),
-    linear-gradient(to right, rgba(31, 90, 138, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(31, 90, 138, 0.03) 1px, transparent 1px);
-  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+    linear-gradient(to right, rgba(29, 78, 137, 0.2) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 78, 137, 0.2) 1px, transparent 1px),
+    linear-gradient(to right, rgba(29, 78, 137, 0.095) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 78, 137, 0.095) 1px, transparent 1px);
+  --ink-paper-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+
+  --ink-surface-pattern:
+    linear-gradient(to right, rgba(29, 78, 137, 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 78, 137, 0.075) 1px, transparent 1px);
+  --ink-surface-size: 20px 20px, 20px 20px;
+
+  /* Isolated 4-Corner Overshoot Guidelines (+) & Double Graphite Hairline */
+  --ink-frame-border: 1.5px solid var(--ink-border);
+  --ink-frame-shadow:
+    inset 0 0 0 3px var(--ink-surface),
+    inset 0 0 0 4px rgba(29, 78, 137, 0.3);
+  --ink-frame-hover-transform: translate(-1px, -1px);
+  --ink-frame-hover-border: var(--ink-accent);
+  --ink-frame-hover-shadow:
+    inset 0 0 0 3px var(--ink-surface),
+    inset 0 0 0 4px var(--ink-accent),
+    4px 4px 0 rgba(29, 78, 137, 0.2);
+
+  /* Horizontal overshoot guidelines extending 9px past left & right edges */
+  --ink-frame-before-content: "";
+  --ink-frame-before-top: -1.5px;
+  --ink-frame-before-right: -9px;
+  --ink-frame-before-bottom: -1.5px;
+  --ink-frame-before-left: -9px;
+  --ink-frame-before-bg: none;
+  --ink-frame-before-clip: none;
+  --ink-frame-before-radius: 0;
+  --ink-frame-before-border-top: 1.35px solid rgba(29, 78, 137, 0.78);
+  --ink-frame-before-border-bottom: 1.35px solid rgba(29, 78, 137, 0.78);
+
+  /* Vertical overshoot guidelines extending 9px past top & bottom edges */
+  --ink-frame-after-content: "";
+  --ink-frame-after-top: -9px;
+  --ink-frame-after-right: -1.5px;
+  --ink-frame-after-bottom: -9px;
+  --ink-frame-after-left: -1.5px;
+  --ink-frame-after-border-left: 1.35px solid rgba(29, 78, 137, 0.78);
+  --ink-frame-after-border-right: 1.35px solid rgba(29, 78, 137, 0.78);
+
+  --ink-surface-shadow: none;
+  --ink-btn-font: var(--ink-font-mono);
+  --ink-btn-weight: 600;
+  --ink-btn-tracking: -0.02em;
+  --ink-btn-radius: 2px;
+  --ink-btn-shadow: 2px 2px 0 rgba(29, 78, 137, 0.34);
+  --ink-btn-hover-transform: translate(-1px, -1px);
+  --ink-btn-hover-shadow: 3px 3px 0 rgba(29, 78, 137, 0.48);
+  --ink-badge-font: var(--ink-font-mono);
+  --ink-badge-radius: 2px;
+  --ink-badge-shadow: none;
+  --ink-input-bg-image:
+    linear-gradient(to right, rgba(29, 78, 137, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 78, 137, 0.05) 1px, transparent 1px);
+  --ink-input-bg-size: 16px 16px;
+  --ink-input-shadow: inset 1px 1px 0 rgba(29, 78, 137, 0.12);
+  --ink-display-shadow: none;
 }
 
 [data-inkwell-theme="draft"][data-inkwell-mode="dark"] {
-  --ink-bg: #111b27;
-  --ink-surface: #172536;
-  --ink-surface-alt: #1e3046;
-  --ink-paper-tint: rgba(110, 186, 248, 0.07);
+  --ink-bg: #0e1a2b;
+  --ink-surface: #13233a;
+  --ink-surface-alt: #1a2f4d;
+  --ink-paper-tint: rgba(110, 193, 255, 0.09);
 
-  --ink-fg: #e7f0fa;
-  --ink-muted: #9eb6cf;
-  --ink-border: #8ec5f0;
-  --ink-border-subtle: rgba(142, 197, 240, 0.3);
-  --ink-ring: #68b8f8;
+  --ink-fg: #e8f4ff;
+  --ink-muted: #98b9d8;
+  --ink-border: #78c4fa;
+  --ink-border-subtle: rgba(120, 196, 250, 0.34);
+  --ink-ring: #78c4fa;
 
-  --ink-accent: #5cb0f2;
-  --ink-accent-fg: #0b1622;
-  --ink-secondary: #f09768;
-  --ink-secondary-fg: #1b110c;
-  --ink-wash-a: rgba(92, 176, 242, 0.18);
-  --ink-wash-b: rgba(240, 151, 104, 0.16);
-  --ink-wash-c: rgba(102, 209, 186, 0.14);
-  --ink-seal: #e67e54;
-  --ink-seal-fg: #fff9f5;
+  --ink-accent: #5cb6f7;
+  --ink-accent-fg: #091524;
+  --ink-secondary: #f29664;
+  --ink-secondary-fg: #1c100a;
+  --ink-wash-a: rgba(92, 182, 247, 0.18);
+  --ink-wash-b: rgba(242, 150, 100, 0.16);
+  --ink-wash-c: rgba(102, 209, 198, 0.14);
+  --ink-seal: #eb8454;
+  --ink-seal-fg: #180d08;
 
-  --ink-stroke-width: 1.55px;
-  --ink-frame-border-style: solid;
-  --ink-frame-outline: none;
-  --ink-frame-outline-offset: 0px;
-  --ink-draft-mark: "+";
-  --ink-shadow-offset-x: 3px;
-  --ink-shadow-offset-y: 3px;
-  --ink-shadow-color: rgba(142, 197, 240, 0.22);
-  --ink-hatch-color: rgba(142, 197, 240, 0.14);
+  --ink-shadow-color: rgba(120, 196, 250, 0.25);
+  --ink-hatch-color: rgba(120, 196, 250, 0.2);
 
-  /* Classic cyanotype blueprint grid */
+  --ink-frame-shadow:
+    inset 0 0 0 3px var(--ink-surface),
+    inset 0 0 0 4px rgba(120, 196, 250, 0.32);
+  --ink-frame-hover-shadow:
+    inset 0 0 0 3px var(--ink-surface),
+    inset 0 0 0 4px var(--ink-accent),
+    4px 4px 0 rgba(120, 196, 250, 0.24);
+  --ink-frame-before-border-top: 1.35px solid rgba(120, 196, 250, 0.8);
+  --ink-frame-before-border-bottom: 1.35px solid rgba(120, 196, 250, 0.8);
+  --ink-frame-after-border-left: 1.35px solid rgba(120, 196, 250, 0.8);
+  --ink-frame-after-border-right: 1.35px solid rgba(120, 196, 250, 0.8);
+  --ink-btn-shadow: 2px 2px 0 rgba(120, 196, 250, 0.32);
+  --ink-btn-hover-shadow: 3px 3px 0 rgba(120, 196, 250, 0.45);
+
   --ink-paper-pattern:
-    linear-gradient(to right, rgba(142, 197, 240, 0.1) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(142, 197, 240, 0.1) 1px, transparent 1px),
-    linear-gradient(to right, rgba(142, 197, 240, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(142, 197, 240, 0.04) 1px, transparent 1px);
-  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+    linear-gradient(to right, rgba(120, 196, 250, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(120, 196, 250, 0.22) 1px, transparent 1px),
+    linear-gradient(to right, rgba(120, 196, 250, 0.095) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(120, 196, 250, 0.095) 1px, transparent 1px);
+  --ink-paper-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+
+  --ink-surface-pattern:
+    linear-gradient(to right, rgba(120, 196, 250, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(120, 196, 250, 0.085) 1px, transparent 1px);
+  --ink-surface-size: 20px 20px, 20px 20px;
 }

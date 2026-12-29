@@ -1,29 +1,31 @@
 /* ==========================================================================
  * Inkwell UI — Core Tokens & Organic Hand-Drawn Craft Primitives
  * Zero pixel art. 100% tactile paper, ink, graphite, watercolor, woodblock & chalk.
+ * Pure CSS custom property architecture guarantees 100% isolation for nested
+ * <InkwellProvider target="self"> stages with zero cross-theme cascade leakage.
  * ========================================================================== */
 
 :root {
   /* Surfaces & Paper */
-  --ink-bg: #faf6ee;
-  --ink-surface: #fffdf8;
-  --ink-surface-alt: #f3ecde;
-  --ink-paper-tint: rgba(139, 114, 83, 0.06);
+  --ink-bg: #fdfbf5;
+  --ink-surface: #ffffff;
+  --ink-surface-alt: #f3efe4;
+  --ink-paper-tint: rgba(24, 21, 18, 0.055);
 
   /* Ink & Typography Colors */
-  --ink-fg: #1c1917;
-  --ink-muted: #5c534a;
-  --ink-border: #2c2623;
-  --ink-border-subtle: rgba(44, 38, 35, 0.24);
-  --ink-ring: #b9382c;
+  --ink-fg: #141312;
+  --ink-muted: #524b44;
+  --ink-border: #171513;
+  --ink-border-subtle: rgba(23, 21, 19, 0.26);
+  --ink-ring: #c42b23;
 
   /* Pigments & Semantics */
-  --ink-accent: #b9382c;
-  --ink-accent-fg: #fffaf3;
-  --ink-secondary: #2e5b4e;
-  --ink-secondary-fg: #f7f4eb;
-  --ink-wash-a: rgba(185, 56, 44, 0.14);
-  --ink-wash-b: rgba(46, 91, 78, 0.14);
+  --ink-accent: #c42b23;
+  --ink-accent-fg: #fffaf5;
+  --ink-secondary: #224f44;
+  --ink-secondary-fg: #f8f5ed;
+  --ink-wash-a: rgba(196, 43, 35, 0.14);
+  --ink-wash-b: rgba(34, 79, 68, 0.14);
   --ink-wash-c: rgba(212, 155, 39, 0.18);
   --ink-seal: #c03221;
   --ink-seal-fg: #fff7ed;
@@ -37,32 +39,71 @@
   --ink-info: #225c8a;
   --ink-info-fg: #f3f9ff;
 
-  /* Organic Geometry (wobbly asymmetric hand-drawn radii) */
-  --ink-radius-sm: 14px 4px 12px 5px / 4px 12px 5px 14px;
-  --ink-radius-md: 24px 6px 20px 8px / 7px 22px 6px 20px;
-  --ink-radius-lg: 34px 10px 28px 12px / 10px 30px 10px 26px;
+  /* Organic Geometry (customized per art medium) */
+  --ink-radius-sm: 255px 12px 225px 12px / 12px 225px 12px 255px;
+  --ink-radius-md: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --ink-radius-lg: 255px 20px 225px 20px / 20px 225px 20px 255px;
   --ink-radius-pill: 255px 18px 225px 18px / 18px 225px 18px 255px;
 
-  /* Craft Stroke & Shadow */
-  --ink-stroke-width: 1.85px;
+  /* Craft Stroke, Texture & Shadow */
+  --ink-stroke-width: 2px;
   --ink-frame-border-style: solid;
   --ink-frame-outline: none;
   --ink-frame-outline-offset: 0px;
-  --ink-draft-mark: none;
   --ink-shadow-offset-x: 4px;
   --ink-shadow-offset-y: 4px;
-  --ink-shadow-color: rgba(28, 25, 23, 0.18);
-  --ink-hatch-color: rgba(28, 25, 23, 0.12);
+  --ink-shadow-color: rgba(20, 19, 18, 0.88);
+  --ink-hatch-color: rgba(20, 19, 18, 0.22);
+  --ink-paper-size: auto;
+  --ink-surface-pattern: none;
+  --ink-surface-size: auto;
   --ink-paper-pattern:
-    radial-gradient(circle at 18% 12%, rgba(168, 138, 102, 0.08) 0%, transparent 45%),
-    radial-gradient(circle at 84% 78%, rgba(145, 118, 86, 0.07) 0%, transparent 48%),
-    repeating-linear-gradient(
-      0deg,
-      rgba(60, 48, 36, 0.014) 0px,
-      rgba(60, 48, 36, 0.014) 1px,
-      transparent 1px,
-      transparent 5px
-    );
+    radial-gradient(circle at 18% 12%, rgba(168, 138, 102, 0.07) 0%, transparent 45%),
+    radial-gradient(circle at 84% 78%, rgba(145, 118, 86, 0.06) 0%, transparent 48%);
+
+  /* Isolated Per-Medium Frame / Chrome Custom Properties (never leak across nested stages) */
+  --ink-frame-border: var(--ink-stroke-width) var(--ink-frame-border-style) var(--ink-border);
+  --ink-frame-shadow: var(--ink-shadow-offset-x) var(--ink-shadow-offset-y) 0 var(--ink-shadow-color);
+  --ink-frame-hover-transform: translate(-1.5px, -1.5px) rotate(-0.3deg);
+  --ink-frame-hover-border: var(--ink-border);
+  --ink-frame-hover-shadow: calc(var(--ink-shadow-offset-x) + 1.5px) calc(var(--ink-shadow-offset-y) + 1.5px) 0 var(--ink-shadow-color);
+
+  /* Pseudo-element hooks for Cross-Hatching (`ink`) & 4-Corner Overshoots (`draft`) */
+  --ink-frame-before-content: none;
+  --ink-frame-before-top: 0;
+  --ink-frame-before-right: 0;
+  --ink-frame-before-bottom: 0;
+  --ink-frame-before-left: 0;
+  --ink-frame-before-bg: none;
+  --ink-frame-before-clip: none;
+  --ink-frame-before-border-top: none;
+  --ink-frame-before-border-bottom: none;
+  --ink-frame-before-radius: 0;
+
+  --ink-frame-after-content: none;
+  --ink-frame-after-top: 0;
+  --ink-frame-after-right: 0;
+  --ink-frame-after-bottom: 0;
+  --ink-frame-after-left: 0;
+  --ink-frame-after-border-left: none;
+  --ink-frame-after-border-right: none;
+
+  /* Surface, Button, Badge & Input Custom Properties */
+  --ink-surface-shadow: none;
+  --ink-btn-font: var(--ink-font-body);
+  --ink-btn-weight: 500;
+  --ink-btn-tracking: 0em;
+  --ink-btn-radius: var(--ink-radius-sm);
+  --ink-btn-shadow: var(--ink-shadow-offset-x) var(--ink-shadow-offset-y) 0 var(--ink-shadow-color);
+  --ink-btn-hover-transform: translate(-1.5px, -1.5px) rotate(-0.25deg);
+  --ink-btn-hover-shadow: calc(var(--ink-shadow-offset-x) + 1.5px) calc(var(--ink-shadow-offset-y) + 1.5px) 0 var(--ink-shadow-color);
+  --ink-badge-font: var(--ink-font-body);
+  --ink-badge-radius: var(--ink-radius-pill);
+  --ink-badge-shadow: none;
+  --ink-input-bg-image: none;
+  --ink-input-bg-size: auto;
+  --ink-input-shadow: inset 1.5px 2px 0 rgba(0, 0, 0, 0.05);
+  --ink-display-shadow: none;
 
   /* Verified Vietnamese-native Typography Stacks */
   --ink-font-display: "Shantell Sans", "Patrick Hand", "Be Vietnam Pro", cursive, sans-serif;
@@ -82,6 +123,7 @@
 html[data-inkwell-theme] body {
   background-color: var(--ink-bg);
   background-image: var(--ink-paper-pattern);
+  background-size: var(--ink-paper-size, auto);
   color: var(--ink-fg);
   font-family: var(--ink-font-body);
   -webkit-font-smoothing: antialiased;
@@ -92,13 +134,21 @@ html[data-inkwell-theme] body {
 .ink-paper {
   background-color: var(--ink-bg);
   background-image: var(--ink-paper-pattern);
+  background-size: var(--ink-paper-size, auto);
   color: var(--ink-fg);
   font-family: var(--ink-font-body);
+}
+
+/* Transparent Scoped Stage Wrapper (preserves theme variables without outer paper box) */
+.ink-stage-bare {
+  background-color: transparent !important;
+  background-image: none !important;
 }
 
 /* Typography Helpers */
 .ink-font-display {
   font-family: var(--ink-font-display);
+  text-shadow: var(--ink-display-shadow);
 }
 .ink-font-hand {
   font-family: var(--ink-font-hand);
@@ -113,23 +163,29 @@ html[data-inkwell-theme] body {
 /* Organic Surface Primitive */
 .ink-surface {
   background-color: var(--ink-surface);
-  color: var(--ink-fg);
-  border: var(--ink-stroke-width) solid var(--ink-border);
-  border-radius: var(--ink-radius-md);
-}
-
-/* Signature Hand-Drawn Frame with Hatching / Tactile Shadow */
-.ink-frame {
-  position: relative;
-  background-color: var(--ink-surface);
+  background-image: var(--ink-surface-pattern, none);
+  background-size: var(--ink-surface-size, auto);
   color: var(--ink-fg);
   border-width: var(--ink-stroke-width);
   border-style: var(--ink-frame-border-style);
   border-color: var(--ink-border);
   border-radius: var(--ink-radius-md);
+  box-shadow: var(--ink-surface-shadow);
+}
+
+/* Signature Hand-Drawn Frame & Card */
+.ink-frame,
+.ink-card {
+  position: relative;
+  background-color: var(--ink-surface);
+  background-image: var(--ink-surface-pattern, none);
+  background-size: var(--ink-surface-size, auto);
+  color: var(--ink-fg);
+  border: var(--ink-frame-border);
+  border-radius: var(--ink-radius-md);
   outline: var(--ink-frame-outline);
   outline-offset: var(--ink-frame-outline-offset);
-  box-shadow: var(--ink-shadow-offset-x) var(--ink-shadow-offset-y) 0 var(--ink-shadow-color);
+  box-shadow: var(--ink-frame-shadow);
   transition:
     transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -137,26 +193,72 @@ html[data-inkwell-theme] body {
     background-color 160ms ease;
 }
 
-.ink-frame::after {
-  content: var(--ink-draft-mark);
+.ink-frame::before,
+.ink-card::before {
+  content: var(--ink-frame-before-content);
   position: absolute;
-  top: -9px;
-  right: -7px;
-  font-family: var(--ink-font-mono);
-  font-size: 11px;
-  line-height: 1;
-  color: var(--ink-accent);
-  opacity: 0.65;
+  top: var(--ink-frame-before-top);
+  right: var(--ink-frame-before-right);
+  bottom: var(--ink-frame-before-bottom);
+  left: var(--ink-frame-before-left);
+  background-image: var(--ink-frame-before-bg);
+  clip-path: var(--ink-frame-before-clip);
+  border-top: var(--ink-frame-before-border-top);
+  border-bottom: var(--ink-frame-before-border-bottom);
+  border-radius: var(--ink-frame-before-radius);
   pointer-events: none;
 }
 
-/* Inset Paper / Notebook Field */
-.ink-inset {
+.ink-frame::after,
+.ink-card::after {
+  content: var(--ink-frame-after-content);
+  position: absolute;
+  top: var(--ink-frame-after-top);
+  right: var(--ink-frame-after-right);
+  bottom: var(--ink-frame-after-bottom);
+  left: var(--ink-frame-after-left);
+  border-left: var(--ink-frame-after-border-left);
+  border-right: var(--ink-frame-after-border-right);
+  pointer-events: none;
+}
+
+/* Inset Paper / Notebook Input Field */
+.ink-inset,
+.ink-input {
   background-color: var(--ink-surface-alt);
+  background-image: var(--ink-input-bg-image);
+  background-size: var(--ink-input-bg-size);
   color: var(--ink-fg);
-  border: var(--ink-stroke-width) solid var(--ink-border-subtle);
+  border-width: var(--ink-stroke-width);
+  border-style: var(--ink-frame-border-style);
+  border-color: var(--ink-border-subtle);
   border-radius: var(--ink-radius-sm);
-  box-shadow: inset 1.5px 2px 0 rgba(0, 0, 0, 0.05);
+  box-shadow: var(--ink-input-shadow);
+}
+
+/* Medium-aware Button & Badge Primitives */
+.ink-btn {
+  border-style: var(--ink-frame-border-style);
+  border-radius: var(--ink-btn-radius);
+  font-family: var(--ink-btn-font);
+  font-weight: var(--ink-btn-weight);
+  letter-spacing: var(--ink-btn-tracking);
+}
+
+.ink-btn:not([data-variant="ghost"]) {
+  box-shadow: var(--ink-btn-shadow);
+}
+
+.ink-btn:not([data-variant="ghost"]):hover:not(:disabled) {
+  transform: var(--ink-btn-hover-transform);
+  box-shadow: var(--ink-btn-hover-shadow);
+}
+
+.ink-badge {
+  border-style: var(--ink-frame-border-style);
+  border-radius: var(--ink-badge-radius);
+  font-family: var(--ink-badge-font);
+  box-shadow: var(--ink-badge-shadow);
 }
 
 /* Interactive Tactile Press */
@@ -169,15 +271,15 @@ html[data-inkwell-theme] body {
     border-color 140ms ease;
 }
 
-.ink-interactive:hover:not(:disabled) {
-  transform: translate(-1.5px, -1.5px) rotate(-0.3deg);
-  box-shadow: calc(var(--ink-shadow-offset-x) + 1.5px) calc(var(--ink-shadow-offset-y) + 1.5px) 0
-    var(--ink-shadow-color);
+.ink-frame.ink-interactive:hover:not(:disabled),
+.ink-card.ink-interactive:hover:not(:disabled) {
+  transform: var(--ink-frame-hover-transform);
+  border-color: var(--ink-frame-hover-border);
+  box-shadow: var(--ink-frame-hover-shadow);
 }
 
 .ink-interactive:active:not(:disabled) {
   transform: translate(1.5px, 1.5px) rotate(0.15deg);
-  box-shadow: 1px 1px 0 var(--ink-shadow-color);
 }
 
 .ink-interactive:focus-visible {
@@ -187,13 +289,21 @@ html[data-inkwell-theme] body {
 
 /* Diagonal Pen Cross-Hatching Fill Pattern */
 .ink-hatch {
-  background-image: repeating-linear-gradient(
-    -42deg,
-    var(--ink-hatch-color) 0px,
-    var(--ink-hatch-color) 1.2px,
-    transparent 1.2px,
-    transparent 6.5px
-  );
+  background-image:
+    repeating-linear-gradient(
+      -42deg,
+      var(--ink-hatch-color) 0px,
+      var(--ink-hatch-color) 1.3px,
+      transparent 1.3px,
+      transparent 6px
+    ),
+    repeating-linear-gradient(
+      42deg,
+      color-mix(in srgb, var(--ink-hatch-color) 45%, transparent) 0px,
+      color-mix(in srgb, var(--ink-hatch-color) 45%, transparent) 1px,
+      transparent 1px,
+      transparent 9px
+    );
 }
 
 /* Layered Watercolor Pigment Wash Background */
@@ -252,17 +362,17 @@ html[data-inkwell-theme] body {
   animation: inkwell-ink-ripple 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Roughness adjustments */
-[data-inkwell-roughness="subtle"] {
-  --ink-radius-sm: 8px 6px 7px 6px / 6px 8px 6px 7px;
-  --ink-radius-md: 12px 8px 11px 9px / 9px 12px 8px 11px;
-  --ink-radius-lg: 16px 12px 15px 12px / 12px 16px 12px 15px;
+/* Roughness adjustments (preserve draft crispness & woodblock bevel) */
+[data-inkwell-roughness="subtle"]:not([data-inkwell-theme="draft"]):not([data-inkwell-theme="woodblock"]) {
+  --ink-radius-sm: 10px 6px 9px 6px / 6px 10px 6px 9px;
+  --ink-radius-md: 14px 9px 13px 10px / 10px 14px 9px 13px;
+  --ink-radius-lg: 18px 12px 17px 13px / 13px 18px 12px 17px;
 }
 
-[data-inkwell-roughness="expressive"] {
-  --ink-radius-sm: 18px 4px 16px 6px / 5px 16px 4px 18px;
-  --ink-radius-md: 32px 7px 26px 9px / 8px 28px 7px 26px;
-  --ink-radius-lg: 44px 12px 38px 14px / 12px 40px 11px 36px;
+[data-inkwell-roughness="expressive"]:not([data-inkwell-theme="draft"]):not([data-inkwell-theme="woodblock"]) {
+  --ink-radius-sm: 255px 16px 225px 16px / 16px 225px 16px 255px;
+  --ink-radius-md: 255px 22px 225px 22px / 22px 225px 22px 255px;
+  --ink-radius-lg: 255px 28px 225px 28px / 28px 225px 28px 255px;
 }
 
 /* Accessibility: Strict prefers-reduced-motion override */
@@ -274,6 +384,7 @@ html[data-inkwell-theme] body {
   }
   .ink-interactive,
   .ink-frame,
+  .ink-card,
   .ink-ripple-dot {
     transition: none !important;
     animation: none !important;

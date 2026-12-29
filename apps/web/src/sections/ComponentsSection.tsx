@@ -109,7 +109,7 @@ export function ComponentsSection({ locale }: { locale: Locale }) {
             {vi ? "Không tìm thấy component phù hợp." : "No matching components found."}
           </div>
         ) : (
-          <div className="grid grid-flow-dense grid-cols-1 gap-5 lg:grid-cols-2">
+          <div className="grid grid-flow-dense grid-cols-1 gap-7 lg:grid-cols-2">
             {filtered.map((item) => (
               <ShowcaseCard key={item.slug} item={item} locale={locale} />
             ))}

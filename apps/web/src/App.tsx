@@ -158,7 +158,7 @@ function ShowcaseShell({
   return (
     <div className="min-h-screen flex flex-col">
       {/* Sticky Sketchbook Top Bar */}
-      <header className="sticky top-0 z-40 border-b-[length:var(--ink-stroke-width)] border-[var(--ink-border)] bg-[var(--ink-bg)]/95 backdrop-blur-sm">
+      <header className="sticky top-0 z-40 border-b-[length:var(--ink-stroke-width)] [border-bottom-style:var(--ink-frame-border-style)] border-[var(--ink-border)] bg-[var(--ink-bg)]/95 backdrop-blur-sm">
         <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             {/* Brand */}
@@ -287,7 +287,10 @@ function ShowcaseShell({
                   >
                     <span
                       className="h-2.5 w-2.5 rounded-full border border-[var(--ink-border)]"
-                      style={{ backgroundColor: meta.swatches.accent }}
+                      style={{
+                        backgroundColor:
+                          id === "chalk" ? meta.swatches.paper : meta.swatches.accent,
+                      }}
                     />
                     <span>{vi ? meta.nameVi : meta.name}</span>
                   </button>

@@ -13,7 +13,7 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
     <div
       ref={ref}
       className={cn(
-        "ink-frame p-5",
+        "ink-frame ink-card p-5",
         surface === "wash" && "ink-wash",
         surface === "hatch" && "ink-hatch",
         surface === "ruled" && "ink-ruled-paper",

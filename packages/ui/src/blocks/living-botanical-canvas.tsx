@@ -7,7 +7,7 @@ import { createPrng } from "../lib/sketch-engine";
 import { useViewportAnimation } from "../lib/use-viewport-animation";
 import { useInkwell } from "../provider/InkwellProvider";
 
-export type BotanicalScene = "lotus" | "bamboo" | "blossom" | "starry-chalk";
+export type BotanicalScene = "lotus" | "bamboo" | "blueprint" | "blossom" | "starry-chalk";
 
 export interface LivingBotanicalCanvasProps extends React.HTMLAttributes<HTMLDivElement> {
   scene?: BotanicalScene;
@@ -257,6 +257,122 @@ function drawBambooScene(
   }
 }
 
+function drawBlueprintScene(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  t: number,
+  wind: number,
+  dark: boolean,
+) {
+  // Architectural vellum (light) or cyanotype blueprint (dark)
+  ctx.fillStyle = dark ? "#0e1a2b" : "#eef4fa";
+  ctx.fillRect(0, 0, w, h);
+
+  const minorGrid = dark ? "rgba(120, 196, 250, 0.1)" : "rgba(29, 78, 137, 0.1)";
+  const majorGrid = dark ? "rgba(120, 196, 250, 0.22)" : "rgba(29, 78, 137, 0.22)";
+  const lineCol = dark ? "#88cdfc" : "#1d4e89";
+  const accentCol = dark ? "#f29664" : "#c2572a";
+
+  // 20px minor & 100px major drafting grid
+  ctx.lineWidth = 1;
+  for (let x = 0; x <= w; x += 20) {
+    ctx.strokeStyle = x % 100 === 0 ? majorGrid : minorGrid;
+    ctx.beginPath();
+    ctx.moveTo(x + 0.5, 0);
+    ctx.lineTo(x + 0.5, h);
+    ctx.stroke();
+  }
+  for (let y = 0; y <= h; y += 20) {
+    ctx.strokeStyle = y % 100 === 0 ? majorGrid : minorGrid;
+    ctx.beginPath();
+    ctx.moveTo(0, y + 0.5);
+    ctx.lineTo(w, y + 0.5);
+    ctx.stroke();
+  }
+
+  // Pavilion / Atelier architectural elevation sketch with corner overshoots
+  const bx = w * 0.18;
+  const by = h * 0.42;
+  const bw = w * 0.64;
+  const bh = h * 0.36;
+  const ov = 14;
+
+  ctx.strokeStyle = lineCol;
+  ctx.lineWidth = 1.6;
+  // Overshoot rectangle walls
+  ctx.beginPath();
+  ctx.moveTo(bx - ov, by);
+  ctx.lineTo(bx + bw + ov, by);
+  ctx.moveTo(bx - ov, by + bh);
+  ctx.lineTo(bx + bw + ov, by + bh);
+  ctx.moveTo(bx, by - ov);
+  ctx.lineTo(bx, by + bh + ov);
+  ctx.moveTo(bx + bw, by - ov);
+  ctx.lineTo(bx + bw, by + bh + ov);
+  ctx.stroke();
+
+  // Pitched atelier roof with overhang & overshoot rafters
+  const ridgeX = bx + bw * 0.5;
+  const ridgeY = h * 0.16;
+  ctx.lineWidth = 1.9;
+  ctx.beginPath();
+  ctx.moveTo(bx - 24, by + 6);
+  ctx.lineTo(ridgeX + 10, ridgeY - 6);
+  ctx.moveTo(bx + bw + 24, by + 6);
+  ctx.lineTo(ridgeX - 10, ridgeY - 6);
+  ctx.stroke();
+
+  // Subtle compass construction arcs (animated sweep)
+  const pulse = Math.sin(t * 0.8 * wind) * 0.08;
+  ctx.save();
+  ctx.setLineDash([4, 4]);
+  ctx.strokeStyle = dark ? "rgba(136, 205, 252, 0.42)" : "rgba(29, 78, 137, 0.36)";
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.arc(ridgeX, by, bw * 0.34, Math.PI * (1.05 + pulse), Math.PI * (1.95 + pulse));
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(bx + bw * 0.5, by + bh * 0.52, bh * 0.36, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
+
+  // Arched studio window & columns inside elevation
+  ctx.strokeStyle = lineCol;
+  ctx.lineWidth = 1.3;
+  for (let i = 1; i <= 3; i++) {
+    const cx = bx + (bw * i) / 4;
+    ctx.beginPath();
+    ctx.moveTo(cx, by);
+    ctx.lineTo(cx, by + bh);
+    ctx.stroke();
+  }
+  ctx.beginPath();
+  ctx.arc(ridgeX, by + bh * 0.52, bh * 0.24, Math.PI, 0);
+  ctx.lineTo(ridgeX + bh * 0.24, by + bh);
+  ctx.moveTo(ridgeX - bh * 0.24, by + bh * 0.52);
+  ctx.lineTo(ridgeX - bh * 0.24, by + bh);
+  ctx.stroke();
+
+  // Red-ochre dimension callout bar along bottom (`240mm · 1:50`)
+  const dimY = by + bh + 22;
+  ctx.strokeStyle = accentCol;
+  ctx.fillStyle = accentCol;
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(bx, dimY);
+  ctx.lineTo(bx + bw, dimY);
+  ctx.moveTo(bx, dimY - 5);
+  ctx.lineTo(bx, dimY + 5);
+  ctx.moveTo(bx + bw, dimY - 5);
+  ctx.lineTo(bx + bw, dimY + 5);
+  ctx.stroke();
+
+  ctx.font = '600 11px "JetBrains Mono", monospace';
+  ctx.textAlign = "center";
+  ctx.fillText("2400mm · ELEVATION A-1 · SCALE 1:50", ridgeX, dimY - 6);
+}
+
 function drawBlossomScene(
   ctx: CanvasRenderingContext2D,
   w: number,
@@ -450,11 +566,13 @@ export function LivingBotanicalCanvas({
     scene ??
     (theme === "woodblock"
       ? "lotus"
-      : theme === "watercolor"
-        ? "blossom"
-        : theme === "chalk"
-          ? "starry-chalk"
-          : "bamboo");
+      : theme === "draft"
+        ? "blueprint"
+        : theme === "watercolor"
+          ? "blossom"
+          : theme === "chalk"
+            ? "starry-chalk"
+            : "bamboo");
 
   const particles = React.useMemo<PetalParticle[]>(() => {
     const rand = createPrng(`botanical-${effectiveScene}-${density}`);
@@ -500,6 +618,8 @@ export function LivingBotanicalCanvas({
       const dark = mode === "dark";
       if (effectiveScene === "lotus") {
         drawLotusScene(ctx, cssW, cssH, time, wind, dark, particles);
+      } else if (effectiveScene === "blueprint") {
+        drawBlueprintScene(ctx, cssW, cssH, time, wind, dark);
       } else if (effectiveScene === "bamboo") {
         drawBambooScene(ctx, cssW, cssH, time, wind, dark, particles);
       } else if (effectiveScene === "blossom") {

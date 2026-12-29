@@ -1,91 +1,150 @@
 /* ==========================================================================
  * Theme 3: Watercolor Wash (`watercolor`)
- * Cold-press cotton paper, translucent botanical washes, soft pigment edge bloom.
+ * Cold-press cotton paper bathed in translucent multi-layer botanical washes,
+ * ZERO harsh black borders, soft pigment-edge rings & wet-brush bloom glows.
  * ========================================================================== */
 
 [data-inkwell-theme="watercolor"],
 [data-inkwell-theme="watercolor"][data-inkwell-mode="light"] {
-  --ink-bg: #fcf8f0;
-  --ink-surface: #fffdf9;
-  --ink-surface-alt: #f4eee4;
-  --ink-paper-tint: rgba(42, 123, 123, 0.07);
+  --ink-bg: #faf5ec;
+  --ink-surface: #fffcf7;
+  --ink-surface-alt: #f5ede2;
+  --ink-paper-tint: rgba(46, 138, 145, 0.09);
 
-  --ink-fg: #2f2722;
-  --ink-muted: #655950;
-  --ink-border: #4d6765;
-  --ink-border-subtle: rgba(77, 103, 101, 0.28);
-  --ink-ring: #2a7b7b;
+  --ink-fg: #2b2420;
+  --ink-muted: #685a51;
+  /* Soft watercolor pigment edge — never harsh black! */
+  --ink-border: rgba(54, 134, 140, 0.42);
+  --ink-border-subtle: rgba(54, 134, 140, 0.24);
+  --ink-ring: #2a8589;
 
-  --ink-accent: #2a7b7b;
-  --ink-accent-fg: #f7fdfd;
-  --ink-secondary: #cf6b52;
-  --ink-secondary-fg: #fff9f6;
-  --ink-wash-a: rgba(42, 123, 123, 0.17);
-  --ink-wash-b: rgba(207, 107, 82, 0.16);
-  --ink-wash-c: rgba(232, 185, 86, 0.22);
-  --ink-seal: #c95742;
-  --ink-seal-fg: #fff8f5;
+  --ink-accent: #2a8589;
+  --ink-accent-fg: #f8ffff;
+  --ink-secondary: #db705c;
+  --ink-secondary-fg: #fff9f7;
+  --ink-wash-a: rgba(52, 152, 166, 0.22);
+  --ink-wash-b: rgba(235, 132, 118, 0.22);
+  --ink-wash-c: rgba(242, 194, 92, 0.26);
+  --ink-seal: #d45d4a;
+  --ink-seal-fg: #fff9f6;
 
-  --ink-radius-sm: 16px 8px 14px 9px / 9px 14px 8px 16px;
-  --ink-radius-md: 28px 12px 24px 14px / 13px 26px 11px 24px;
-  --ink-radius-lg: 38px 16px 32px 18px / 16px 34px 15px 32px;
-  --ink-stroke-width: 1.65px;
+  /* Pillowy organic hand-painted watercolor curves */
+  --ink-radius-sm: 18px 11px 16px 12px / 12px 16px 11px 18px;
+  --ink-radius-md: 28px 16px 26px 18px / 18px 26px 16px 28px;
+  --ink-radius-lg: 36px 22px 34px 24px / 24px 34px 22px 36px;
+  --ink-radius-pill: 999px;
+
+  --ink-stroke-width: 1.5px;
   --ink-frame-border-style: solid;
   --ink-frame-outline: none;
   --ink-frame-outline-offset: 0px;
-  --ink-draft-mark: none;
   --ink-shadow-offset-x: 0px;
-  --ink-shadow-offset-y: 6px;
-  --ink-shadow-color: rgba(42, 123, 123, 0.16);
-  --ink-hatch-color: rgba(42, 123, 123, 0.12);
+  --ink-shadow-offset-y: 8px;
+  --ink-shadow-color: rgba(46, 132, 140, 0.16);
+  --ink-hatch-color: rgba(46, 132, 140, 0.16);
   --ink-font-display: "Lora", "Shantell Sans", Georgia, serif;
 
+  /* Luminous layered pigment blooms across cold-press sheet */
+  --ink-paper-size: auto;
   --ink-paper-pattern:
-    radial-gradient(ellipse 46% 36% at 10% 12%, rgba(42, 123, 123, 0.09) 0%, transparent 70%),
-    radial-gradient(ellipse 42% 38% at 90% 24%, rgba(207, 107, 82, 0.08) 0%, transparent 72%),
-    radial-gradient(ellipse 52% 40% at 50% 96%, rgba(232, 185, 86, 0.1) 0%, transparent 70%);
+    radial-gradient(ellipse 48% 38% at 8% 10%, rgba(52, 152, 166, 0.19) 0%, transparent 66%),
+    radial-gradient(ellipse 46% 40% at 92% 16%, rgba(235, 132, 118, 0.18) 0%, transparent 68%),
+    radial-gradient(ellipse 52% 42% at 76% 88%, rgba(242, 194, 92, 0.21) 0%, transparent 68%),
+    radial-gradient(ellipse 42% 36% at 18% 82%, rgba(108, 174, 132, 0.15) 0%, transparent 66%);
+
+  --ink-surface-size: auto;
+  --ink-surface-pattern:
+    radial-gradient(ellipse 72% 58% at 6% 8%, rgba(52, 152, 166, 0.18) 0%, transparent 62%),
+    radial-gradient(ellipse 68% 58% at 95% 18%, rgba(235, 132, 118, 0.18) 0%, transparent 62%),
+    radial-gradient(ellipse 76% 54% at 48% 104%, rgba(242, 194, 92, 0.22) 0%, transparent 64%);
+
+  /* Isolated Soft Pigment-Edge Frame (ZERO Hard Black Border, ZERO Pseudo-Element Marks) */
+  --ink-frame-border: 1.5px solid var(--ink-border);
+  --ink-frame-shadow:
+    0 12px 28px -10px var(--ink-shadow-color),
+    0 4px 14px -4px var(--ink-wash-b),
+    inset 0 0 0 2px rgba(255, 252, 247, 0.72),
+    inset 0 0 24px rgba(52, 152, 166, 0.14);
+  --ink-frame-hover-transform: translateY(-3px);
+  --ink-frame-hover-border: var(--ink-accent);
+  --ink-frame-hover-shadow:
+    0 18px 34px -10px rgba(42, 133, 137, 0.28),
+    0 6px 18px -4px var(--ink-wash-b),
+    inset 0 0 28px rgba(242, 194, 92, 0.2);
+
+  --ink-frame-before-content: none;
+  --ink-frame-before-bg: none;
+  --ink-frame-before-clip: none;
+  --ink-frame-before-border-top: none;
+  --ink-frame-before-border-bottom: none;
+  --ink-frame-after-content: none;
+  --ink-frame-after-border-left: none;
+  --ink-frame-after-border-right: none;
+
+  --ink-surface-shadow:
+    0 4px 16px -6px var(--ink-shadow-color),
+    inset 0 0 14px rgba(52, 152, 166, 0.1);
+  --ink-btn-font: var(--ink-font-body);
+  --ink-btn-weight: 500;
+  --ink-btn-tracking: 0em;
+  --ink-btn-radius: 999px;
+  --ink-btn-shadow:
+    0 6px 16px -6px var(--ink-shadow-color),
+    0 2px 8px -2px var(--ink-wash-a);
+  --ink-btn-hover-transform: translateY(-1.5px);
+  --ink-btn-hover-shadow:
+    0 10px 22px -6px rgba(42, 133, 137, 0.34),
+    0 4px 12px -2px var(--ink-wash-b);
+  --ink-badge-font: var(--ink-font-body);
+  --ink-badge-radius: 999px;
+  --ink-badge-shadow: 0 2px 8px -3px var(--ink-wash-a);
+  --ink-input-bg-image: linear-gradient(135deg, rgba(52, 152, 166, 0.1), rgba(242, 194, 92, 0.1));
+  --ink-input-bg-size: auto;
+  --ink-input-shadow: inset 0 2px 8px rgba(46, 132, 140, 0.1);
+  --ink-display-shadow: none;
 }
 
 [data-inkwell-theme="watercolor"][data-inkwell-mode="dark"] {
-  --ink-bg: #131922;
-  --ink-surface: #1b2330;
-  --ink-surface-alt: #232d3d;
-  --ink-paper-tint: rgba(114, 198, 194, 0.08);
+  --ink-bg: #141a24;
+  --ink-surface: #1b2433;
+  --ink-surface-alt: #243044;
+  --ink-paper-tint: rgba(102, 202, 198, 0.1);
 
-  --ink-fg: #f3ede2;
-  --ink-muted: #b3bcc8;
-  --ink-border: #76b6b4;
-  --ink-border-subtle: rgba(118, 182, 180, 0.3);
-  --ink-ring: #67c4bf;
+  --ink-fg: #f5efe4;
+  --ink-muted: #b8c2d0;
+  --ink-border: rgba(112, 198, 196, 0.36);
+  --ink-border-subtle: rgba(112, 198, 196, 0.22);
+  --ink-ring: #68ccc6;
 
-  --ink-accent: #5ec0bb;
-  --ink-accent-fg: #0c1b1d;
-  --ink-secondary: #eb8c72;
-  --ink-secondary-fg: #1d100c;
-  --ink-wash-a: rgba(94, 192, 187, 0.2);
-  --ink-wash-b: rgba(235, 140, 114, 0.18);
-  --ink-wash-c: rgba(242, 200, 106, 0.16);
-  --ink-seal: #e26d58;
+  --ink-accent: #5ec7c1;
+  --ink-accent-fg: #0b1c1f;
+  --ink-secondary: #f0947c;
+  --ink-secondary-fg: #21110d;
+  --ink-wash-a: rgba(94, 199, 193, 0.22);
+  --ink-wash-b: rgba(240, 148, 124, 0.2);
+  --ink-wash-c: rgba(245, 204, 108, 0.18);
+  --ink-seal: #e6745e;
   --ink-seal-fg: #fff7f4;
 
-  --ink-stroke-width: 1.65px;
-  --ink-frame-border-style: solid;
-  --ink-frame-outline: none;
-  --ink-frame-outline-offset: 0px;
-  --ink-draft-mark: none;
-  --ink-shadow-offset-x: 0px;
-  --ink-shadow-offset-y: 8px;
-  --ink-shadow-color: rgba(6, 12, 20, 0.55);
-  --ink-hatch-color: rgba(94, 192, 187, 0.15);
+  --ink-shadow-color: rgba(6, 14, 24, 0.55);
+  --ink-hatch-color: rgba(94, 199, 193, 0.18);
+  --ink-frame-shadow:
+    0 14px 30px -10px rgba(4, 10, 18, 0.65),
+    0 4px 16px -4px rgba(94, 199, 193, 0.14),
+    inset 0 0 0 1.5px rgba(112, 198, 196, 0.18),
+    inset 0 0 24px rgba(94, 199, 193, 0.12);
+  --ink-frame-hover-shadow:
+    0 18px 36px -10px rgba(4, 10, 18, 0.72),
+    0 6px 20px -4px rgba(240, 148, 124, 0.22),
+    inset 0 0 28px rgba(94, 199, 193, 0.18);
 
   --ink-paper-pattern:
-    radial-gradient(ellipse 46% 36% at 14% 16%, rgba(94, 192, 187, 0.1) 0%, transparent 70%),
-    radial-gradient(ellipse 44% 38% at 88% 26%, rgba(235, 140, 114, 0.09) 0%, transparent 72%),
-    radial-gradient(ellipse 52% 40% at 50% 92%, rgba(242, 200, 106, 0.07) 0%, transparent 70%);
-}
+    radial-gradient(ellipse 48% 38% at 10% 14%, rgba(94, 199, 193, 0.16) 0%, transparent 66%),
+    radial-gradient(ellipse 46% 40% at 90% 22%, rgba(240, 148, 124, 0.15) 0%, transparent 68%),
+    radial-gradient(ellipse 54% 42% at 52% 94%, rgba(245, 204, 108, 0.12) 0%, transparent 68%);
 
-[data-inkwell-theme="watercolor"] .ink-frame {
-  box-shadow:
-    0 6px 20px -4px var(--ink-shadow-color),
-    inset 0 0 0 1px var(--ink-wash-a);
+  --ink-surface-pattern:
+    radial-gradient(ellipse 72% 58% at 8% 10%, rgba(94, 199, 193, 0.18) 0%, transparent 64%),
+    radial-gradient(ellipse 68% 58% at 94% 20%, rgba(240, 148, 124, 0.16) 0%, transparent 64%),
+    radial-gradient(ellipse 76% 54% at 50% 102%, rgba(245, 204, 108, 0.13) 0%, transparent 64%);
 }

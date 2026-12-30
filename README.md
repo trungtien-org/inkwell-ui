@@ -51,6 +51,12 @@ Strictly **non-pixel**: zero pixel art, zero stepped corners, zero CRT scanlines
 
 ![Chalk Light Limestone Plaster vs Chalk Dark Moss Blackboard](./docs/screenshots/chalk-light-vs-dark.png)
 
+### 12 New Hand-Drawn Micro-Components (`v2.4.0` · `/components`)
+
+| Sliding Controls, Stepper, Status & CopyField | BrushRating, SketchSparkline, PigmentMeter & SealHoldConfirm |
+|---|---|
+| ![12 Hand-Drawn Micro-Components Part 1](./docs/screenshots/micro-controls-1.png) | ![12 Hand-Drawn Micro-Components Part 2](./docs/screenshots/micro-controls-2.png) |
+
 ### Sumi Ink Dev Studio (`TemplateSumiDevStudio`) & Interactive Component Docs (`/docs/woodblock-seal`)
 
 | Sumi Dev Studio (`/templates`) | Interactive Component Detail (`/docs/woodblock-seal`) |

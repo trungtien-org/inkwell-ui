@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { loadSkillCatalog, readSkillContent } from "./skill";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const MCP_VERSION = "2.3.0";
+const MCP_VERSION = "2.4.0";
 const DEFAULT_REGISTRY_URL = "https://trungtien-org.github.io/inkwell-ui/r";
 
 interface RegistryItemSummary {
@@ -74,7 +74,7 @@ const MCP_TOOLS = [
   },
   {
     name: "search_components",
-    description: "Search 102+ Inkwell UI components and illustrated blocks by keyword (e.g., watercolor, seal, sumi, calendar, kanban, pricing, chat, terminal).",
+    description: "Search 114+ Inkwell UI components and illustrated blocks by keyword (e.g., watercolor, seal, sumi, calendar, kanban, pricing, chat, terminal, segmented, stepper, sparkline, meter).",
     inputSchema: {
       type: "object",
       required: ["query"],

@@ -3,6 +3,16 @@
 All notable changes to **Inkwell UI** are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [2.4.0] - 2026-12-30
+
+### Added
+- **12 Hand-Crafted Micro-Components (`packages/ui/src/components/`):** `SegmentedControl` (`segmented-control`), `NumberStepper` (`number-stepper`), `InkStatusDot` (`status-dot`), `CopyField` (`copy-field`), `InlineEdit` (`inline-edit`), `AvatarGroup` (`avatar-group`), `BrushRating` (`rating`), `SketchSparkline` (`sparkline`), `PigmentMeter` (`meter`), `SealHoldConfirm` (`hold-to-confirm`), `PigmentSwatchPicker` (`color-swatch-picker` with `PigmentSwatchOption` & `DEFAULT_INKWELL_PIGMENTS`), and `EmptyState` (`empty-state`) — bringing the registry to **114 items** (`113/113` live interactive demos + full Vitest unit tests).
+- **CSS Craft & Motion Foundation (`tokens.css`, `themes/*.css`, `InkwellProvider`):** Per-medium motion timing tokens (`--ink-dur-fast/dur/slow/glide`), borderless `.ink-well` recessed surfaces, `.ink-values-scroll`, `.ink-tabular`, `.ink-touch` (`>=44px` coarse pointer targets), `.ink-fold` (`grid-template-rows` disclosures), and 1-frame `[data-inkwell-switching="true"]` transition suppression.
+
+### Changed
+- **Accessibility, Responsive & Surface Overhaul:** Crisp `:focus-visible` outlines with background halo across all 10 medium × mode pairs; removed `focus-visible:outline-none` on `Input`/`Textarea`; mobile form controls `>= 16px`; `100svh`/`100dvh` + `overflow-x: clip`; compact single-line mobile sticky header (`<=136px`); Hero `[text-wrap:balance]` + tight `DoodleUnderline` + `CopyField`; `ShowcaseCard` border reduction (`<=2` layers) & smooth `.ink-fold` disclosure; `SegmentedControl` & `EmptyState` integrated across Showcase and `TemplateSumiDevStudio`.
+- **Zero-Issue Checkers & Alignment:** Fixed fractional pixels (`1.5px -> 2px` in `tokens.css` & `toggle-group.tsx`), added explicit `width`/`height` on `Avatar`, removed `min-w-[560px]` from `ComponentDetailPage` Props table, and reached **0 issues across 7/7 strict UI checkers** on both `packages/ui/src` and `apps/web/src`.
+
 ## [2.3.0] - 2026-12-29
 
 ### Added

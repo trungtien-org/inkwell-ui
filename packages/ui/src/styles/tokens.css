@@ -107,6 +107,14 @@
   --ink-input-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.05);
   --ink-display-shadow: none;
 
+  /* Motion Timing & Easing Tokens (tuned per art medium) */
+  --ink-dur-fast: 120ms;
+  --ink-dur: 180ms;
+  --ink-dur-slow: 280ms;
+  --ink-dur-glide: 410ms;
+  --ink-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ink-ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+
   /* Verified Vietnamese-native Typography Stacks */
   --ink-font-display: "Shantell Sans", "Patrick Hand", "Be Vietnam Pro", cursive, sans-serif;
   --ink-font-hand: "Patrick Hand", "Shantell Sans", "Be Vietnam Pro", cursive, sans-serif;
@@ -132,10 +140,18 @@ html[data-inkwell-theme] body {
   text-rendering: optimizeLegibility;
 }
 
-/* Crisp universal keyboard focus ring across all 10 medium x mode combinations */
-:where(a, button, input, textarea, select, summary, [role="button"], [role="tab"], [tabindex]):focus-visible {
-  outline: 2px dashed var(--ink-ring);
+/* Suppress transition storms while switching art medium or light/dark mode */
+[data-inkwell-switching="true"] *,
+[data-inkwell-switching="true"] *::before,
+[data-inkwell-switching="true"] *::after {
+  transition: none !important;
+}
+
+/* Crisp universal keyboard focus ring with background halo across all 10 medium x mode pairs */
+:where(a, button, input, textarea, select, summary, [role="button"], [role="tab"], [role="radio"], [role="spinbutton"], [tabindex]):focus-visible {
+  outline: 2px solid var(--ink-ring);
   outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--ink-bg);
 }
 
 /* Scoped Paper Canvas */
@@ -168,6 +184,53 @@ html[data-inkwell-theme] body {
   font-family: var(--ink-font-mono);
 }
 
+/* Scoped Borderless Recessed Paper Well (avoids box-in-box border stacking) */
+.ink-well {
+  background-color: var(--ink-surface-alt);
+  border-radius: var(--ink-radius-sm);
+}
+
+/* Responsive horizontal scroll wrapper for numeric & API tables */
+.ink-values-scroll {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Tabular numerals helper for counters, steppers, dates, meters & tables */
+.ink-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Coarse-pointer touch target expander (>= 44x44px hit area without inflating visual chrome) */
+.ink-touch {
+  position: relative;
+}
+@media (pointer: coarse) {
+  .ink-touch::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    pointer-events: auto;
+  }
+}
+
+/* Smooth grid-template-rows folding disclosure (no max-height jumps) */
+.ink-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--ink-dur) var(--ink-ease-out), opacity var(--ink-dur-fast) var(--ink-ease-out);
+  opacity: 0;
+}
+.ink-fold[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.ink-fold-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
 /* Organic Surface Primitive */
 .ink-surface {
   background-color: var(--ink-surface);
@@ -195,10 +258,10 @@ html[data-inkwell-theme] body {
   outline-offset: var(--ink-frame-outline-offset);
   box-shadow: var(--ink-frame-shadow);
   transition:
-    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 160ms ease,
-    background-color 160ms ease;
+    transform var(--ink-dur) var(--ink-ease-out),
+    box-shadow var(--ink-dur) var(--ink-ease-out),
+    border-color var(--ink-dur) var(--ink-ease-out),
+    background-color var(--ink-dur) var(--ink-ease-out);
 }
 
 .ink-frame::before,
@@ -257,9 +320,15 @@ html[data-inkwell-theme] body {
   box-shadow: var(--ink-btn-shadow);
 }
 
-.ink-btn:not([data-variant="ghost"]):hover:not(:disabled) {
-  transform: var(--ink-btn-hover-transform);
-  box-shadow: var(--ink-btn-hover-shadow);
+@media (hover: hover) and (pointer: fine) {
+  .ink-btn:not([data-variant="ghost"]):hover:not(:disabled) {
+    transform: var(--ink-btn-hover-transform);
+    box-shadow: var(--ink-btn-hover-shadow);
+  }
+}
+
+.ink-btn:not([data-variant="ghost"]):active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .ink-badge {
@@ -273,26 +342,29 @@ html[data-inkwell-theme] body {
 .ink-interactive {
   cursor: pointer;
   transition:
-    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 140ms ease,
-    border-color 140ms ease;
+    transform var(--ink-dur-fast) var(--ink-ease-out),
+    box-shadow var(--ink-dur-fast) var(--ink-ease-out),
+    background-color var(--ink-dur-fast) var(--ink-ease-out),
+    border-color var(--ink-dur-fast) var(--ink-ease-out);
 }
 
-.ink-frame.ink-interactive:hover:not(:disabled),
-.ink-card.ink-interactive:hover:not(:disabled) {
-  transform: var(--ink-frame-hover-transform);
-  border-color: var(--ink-frame-hover-border);
-  box-shadow: var(--ink-frame-hover-shadow);
+@media (hover: hover) and (pointer: fine) {
+  .ink-frame.ink-interactive:hover:not(:disabled),
+  .ink-card.ink-interactive:hover:not(:disabled) {
+    transform: var(--ink-frame-hover-transform);
+    border-color: var(--ink-frame-hover-border);
+    box-shadow: var(--ink-frame-hover-shadow);
+  }
 }
 
 .ink-interactive:active:not(:disabled) {
-  transform: translate(2px, 2px) rotate(0.15deg);
+  transform: scale(0.97);
 }
 
 .ink-interactive:focus-visible {
-  outline: 2px dashed var(--ink-ring);
-  outline-offset: 3px;
+  outline: 2px solid var(--ink-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--ink-bg);
 }
 
 /* Diagonal Pen Cross-Hatching Fill Pattern */
@@ -344,7 +416,7 @@ html[data-inkwell-theme] body {
     transparent 100%
   );
   background-position: left bottom;
-  background-size: 100% 1.5px;
+  background-size: 100% 2px;
   background-repeat: no-repeat;
   padding-bottom: 0.35em;
 }
@@ -370,9 +442,39 @@ html[data-inkwell-theme] body {
   }
 }
 
+@keyframes inkwell-status-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes inkwell-check-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ink-status-pulse {
+  animation: inkwell-status-pulse 1.8s var(--ink-ease-out) infinite;
+}
+
+.ink-check-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: inkwell-check-draw var(--ink-dur) var(--ink-ease-out) both;
+}
+
 [data-inkwell-animated="true"] .ink-animate-draw {
   stroke-dasharray: var(--ink-dash-len, 1200);
-  animation: inkwell-draw-stroke 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: inkwell-draw-stroke 520ms var(--ink-ease-out) both;
 }
 
 .ink-ripple-dot {
@@ -404,14 +506,18 @@ html[data-inkwell-theme] body {
 [data-inkwell-animated="false"] .ink-interactive,
 [data-inkwell-animated="false"] .ink-frame,
 [data-inkwell-animated="false"] .ink-card,
-[data-inkwell-animated="false"] .ink-btn {
+[data-inkwell-animated="false"] .ink-btn,
+[data-inkwell-animated="false"] .ink-fold,
+[data-inkwell-animated="false"] .ink-status-pulse,
+[data-inkwell-animated="false"] .ink-check-draw {
   animation: none !important;
   transition: none !important;
 }
 
 /* Accessibility: Strict prefers-reduced-motion override */
 @media (prefers-reduced-motion: reduce) {
-  .ink-animate-draw {
+  .ink-animate-draw,
+  .ink-check-draw {
     animation: none !important;
     stroke-dasharray: none !important;
     stroke-dashoffset: 0 !important;
@@ -420,9 +526,14 @@ html[data-inkwell-theme] body {
   .ink-frame,
   .ink-card,
   .ink-btn,
-  .ink-ripple-dot {
+  .ink-ripple-dot,
+  .ink-fold,
+  .ink-status-pulse {
     transition: none !important;
     animation: none !important;
     transform: none !important;
+  }
+  .ink-status-pulse {
+    display: none;
   }
 }

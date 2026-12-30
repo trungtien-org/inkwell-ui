@@ -1,8 +1,8 @@
-# `@trungtien-org/inkwell-ui-cli` (`v2.3.0`)
+# `@trungtien-org/inkwell-ui-cli` (`v2.4.0`)
 
 Standalone CLI, shadcn-compatible registry installer, modular AI skills manager, and built-in JSON-RPC 2.0 stdio **MCP Server** for [Inkwell UI](https://trungtien-org.github.io/inkwell-ui/).
 
-> **Distribution Notice (`v2.3.0`):** Currently distributed via GitHub / local tarball (`npm pack`), bundling all **102 registry JSON items** (`103` files including `registry.json`), `llms.txt`, and **8 modular AI skills** directly inside `dist/assets/` so it runs **100% standalone outside the monorepo** (with automatic fallback to `https://trungtien-org.github.io/inkwell-ui/r/`). Not yet published to `npmjs.org`.
+> **Distribution Notice (`v2.4.0`):** Currently distributed via GitHub / local tarball (`npm pack`), bundling all **114 registry JSON items** (`115` files including `registry.json`), `llms.txt`, and **8 modular AI skills** directly inside `dist/assets/` so it runs **100% standalone outside the monorepo** (with automatic fallback to `https://trungtien-org.github.io/inkwell-ui/r/`). Not yet published to `npmjs.org`.
 
 ---
 
@@ -12,7 +12,7 @@ Standalone CLI, shadcn-compatible registry installer, modular AI skills manager,
 # Initialize components.json and inkwell.css in your React 19 + Tailwind v4 project
 inkwell-ui init
 
-# List all 102 registry items (style, UI primitives, blocks, studios, templates)
+# List all 114 registry items (style, UI primitives, blocks, studios, templates)
 inkwell-ui list
 
 # Install one or more items with automatic dependency resolution
@@ -42,7 +42,7 @@ node packages/cli/dist/index.js mcp
 
 When started via `inkwell-ui mcp`, the server exposes stdio MCP tools for AI coding agents:
 
-- `list_components` — browse all 102 registry items by type (`style`, `ui`, `block`)
+- `list_components` — browse all 114 registry items by type (`style`, `ui`, `block`)
 - `search_components` — search components, blocks, studios, and templates by keyword
 - `get_component` — fetch complete shadcn registry JSON payload, dependencies, and source files
 - `list_themes_and_tokens` — retrieve all 5 art mediums (`ink`, `draft`, `watercolor`, `woodblock`, `chalk`) × Light/Dark `--ink-*` tokens

@@ -1,11 +1,8 @@
 import * as React from "react";
 import {
   ArrowRightIcon,
-  Badge,
-  Button,
-  CheckIcon,
   CodeBlock,
-  CopyIcon,
+  CopyField,
   TerminalIcon,
 } from "inkwell-ui";
 import type { Locale } from "../i18n";
@@ -37,31 +34,20 @@ export function ShowcaseCard({
 }) {
   const vi = locale === "vi";
   const [showCode, setShowCode] = React.useState(false);
-  const [copiedCmd, setCopiedCmd] = React.useState(false);
   const shadcnCmd = `npx shadcn@latest add ${REGISTRY_BASE_URL}/${item.slug}.json`;
-
-  const copyInstall = async () => {
-    try {
-      await navigator.clipboard?.writeText(shadcnCmd);
-    } catch {
-      // ignore clipboard errors
-    }
-    setCopiedCmd(true);
-    window.setTimeout(() => setCopiedCmd(false), 1500);
-  };
 
   return (
     <article
       id={`item-${item.slug}`}
       data-registry-slug={item.slug}
-      className={`ink-frame flex flex-col justify-between gap-4 p-4 sm:p-5 ${
+      className={`ink-frame flex flex-col justify-between gap-4 p-5 sm:p-6 ${
         item.span === "full" ? "lg:col-span-2" : ""
       }`}
     >
-      {/* Uniform Card Header */}
-      <div className="flex flex-col gap-3 border-b border-dashed border-[var(--ink-border-subtle)] pb-3 sm:flex-row sm:items-start sm:justify-between">
+      {/* Clean Low-Border Card Header */}
+      <div className="flex flex-col gap-3 border-b border-dashed border-[var(--ink-border-subtle)] pb-3.5 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 flex-1 space-y-1">
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
             {onOpenDetail ? (
               <button
                 type="button"
@@ -75,65 +61,66 @@ export function ShowcaseCard({
                 {vi ? item.titleVi : item.title}
               </h3>
             )}
-            <Badge variant="wash" className="ink-font-mono py-0 text-[11px]">
+            <span className="ink-font-mono text-[11px] text-[var(--ink-muted)]">
               {item.slug}
-            </Badge>
-            <Badge variant="default" className="py-0 text-[11px]">
+            </span>
+            <span className="ink-well px-2 py-0.5 text-[11px] font-medium text-[var(--ink-muted)]">
               {vi ? item.categoryVi : item.category}
-            </Badge>
+            </span>
           </div>
           <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
             {vi ? item.descriptionVi : item.description}
           </p>
         </div>
 
-        <div className="flex shrink-0 flex-wrap items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1.5">
           {onOpenDetail ? (
-            <Button
-              size="sm"
-              variant="secondary"
+            <button
+              type="button"
               onClick={() => onOpenDetail(item.slug)}
-              className="h-7 px-2 text-[11px]"
+              className="ink-touch inline-flex h-8 cursor-pointer items-center gap-1 border border-[var(--ink-border-subtle)] bg-[var(--ink-surface-alt)] px-2.5 text-xs font-medium text-[var(--ink-fg)] [border-radius:var(--ink-radius-sm)] hover:bg-[var(--ink-accent)] hover:text-[var(--ink-accent-fg)]"
             >
               <span>{vi ? "Chi tiết" : "Docs"}</span>
-              <ArrowRightIcon size={12} />
-            </Button>
+              <ArrowRightIcon size={12} aria-hidden="true" />
+            </button>
           ) : null}
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={copyInstall}
-            title={shadcnCmd}
-            className="h-7 px-2 text-[11px]"
-          >
-            {copiedCmd ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
-            <span>{copiedCmd ? (vi ? "Đã chép" : "Copied") : "shadcn"}</span>
-          </Button>
-          <Button
-            size="sm"
-            variant={showCode ? "primary" : "ghost"}
+          <button
+            type="button"
+            aria-expanded={showCode}
             onClick={() => setShowCode((s) => !s)}
-            className="h-7 px-2 text-[11px]"
+            className={`ink-touch inline-flex h-8 cursor-pointer items-center gap-1 border px-2.5 text-xs font-medium [border-radius:var(--ink-radius-sm)] ${
+              showCode
+                ? "border-[var(--ink-border)] bg-[var(--ink-accent)] text-[var(--ink-accent-fg)]"
+                : "border-transparent text-[var(--ink-muted)] hover:bg-[var(--ink-paper-tint)] hover:text-[var(--ink-fg)]"
+            }`}
           >
-            <TerminalIcon size={12} />
+            <TerminalIcon size={12} aria-hidden="true" />
             <span>{showCode ? (vi ? "Ẩn" : "Hide") : "JSX"}</span>
-          </Button>
+          </button>
         </div>
       </div>
 
       {/* Live Demo Stage */}
-      <div className="min-w-0 flex-1">{item.render(locale)}</div>
+      <div className="min-w-0 flex-1 py-1">{item.render(locale)}</div>
 
-      {/* Collapsible JSX & shadcn Registry Snippet */}
-      {showCode ? (
-        <div className="space-y-2 border-t border-dashed border-[var(--ink-border-subtle)] pt-3">
-          <div className="ink-surface ink-font-mono flex flex-wrap items-center justify-between gap-2 overflow-x-auto px-3 py-1.5 text-[11px] text-[var(--ink-muted)]">
-            <span className="break-all">{shadcnCmd}</span>
-            <span className="shrink-0 opacity-75">/r/{item.slug}.json</span>
+      {/* Smooth grid-template-rows folding JSX & Registry Snippet */}
+      <div className="ink-fold" data-open={showCode ? "true" : "false"} aria-hidden={!showCode}>
+        <div className="ink-fold-inner">
+          <div className="space-y-2.5 border-t border-dashed border-[var(--ink-border-subtle)] pt-3.5">
+            <CopyField
+              prefix="$"
+              value={shadcnCmd}
+              copyLabel={vi ? "Chép" : "Copy"}
+              copiedLabel={vi ? "Đã chép" : "Copied"}
+            />
+            <CodeBlock
+              filename={`${item.slug}.tsx`}
+              code={item.code}
+              className="border border-[var(--ink-border-subtle)] shadow-none"
+            />
           </div>
-          <CodeBlock filename={`${item.slug}.tsx`} code={item.code} />
         </div>
-      ) : null}
+      </div>
     </article>
   );
 }

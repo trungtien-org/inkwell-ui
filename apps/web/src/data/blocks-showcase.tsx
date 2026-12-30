@@ -125,19 +125,19 @@ export const BLOCKS_SHOWCASE_ITEMS: ShowcaseItemDef[] = [
     description: "KPI strip with AnimatedNumber counters, delta badges, and organic SVG ink sparklines.",
     descriptionVi: "Dải chỉ số KPI kèm số chạy mượt, nhãn biến động và biểu đồ đường nét tay.",
     span: "full",
-    code: `<StatBar metrics={[{ id: "1", label: "Registry Items", value: 102, delta: "+49", sparkline: [20, 42, 53, 88, 102] }]} />`,
+    code: `<StatBar metrics={[{ id: "1", label: "Registry Items", value: 114, delta: "+12", sparkline: [24, 53, 79, 102, 114] }]} />`,
     render: (locale) => (
       <StatBar
         metrics={
           locale === "vi"
             ? [
-                { id: "m1", label: "Mục Registry", value: 102, delta: "+49 mới", positive: true, sparkline: [24, 38, 53, 79, 102] },
+                { id: "m1", label: "Mục Registry", value: 114, delta: "+12 mới", positive: true, sparkline: [24, 53, 79, 102, 114] },
                 { id: "m2", label: "Chất Liệu", value: 10, suffix: " chế độ", delta: "5×2", positive: true, sparkline: [2, 4, 6, 8, 10] },
                 { id: "m3", label: "Icon Vẽ Tay", value: 65, delta: "+20", positive: true, sparkline: [20, 32, 45, 55, 65] },
                 { id: "m4", label: "Pixel Art", value: 0, suffix: "%", delta: "nghiêm ngặt", positive: true, sparkline: [0, 0, 0, 0, 0] },
               ]
             : [
-                { id: "m1", label: "Registry Items", value: 102, delta: "+49 new", positive: true, sparkline: [24, 38, 53, 79, 102] },
+                { id: "m1", label: "Registry Items", value: 114, delta: "+12 new", positive: true, sparkline: [24, 53, 79, 102, 114] },
                 { id: "m2", label: "Art Mediums", value: 10, suffix: " modes", delta: "5×2", positive: true, sparkline: [2, 4, 6, 8, 10] },
                 { id: "m3", label: "Organic Icons", value: 65, delta: "+20", positive: true, sparkline: [20, 32, 45, 55, 65] },
                 { id: "m4", label: "Pixel Art", value: 0, suffix: "%", delta: "strict", positive: true, sparkline: [0, 0, 0, 0, 0] },
@@ -611,15 +611,15 @@ export const BLOCKS_SHOWCASE_ITEMS: ShowcaseItemDef[] = [
     titleVi: "Gạch Chân Vẽ Tay, Khoanh Tròn, Bút Dạ & Ghi Chú Lề",
     description: "Wavy/chalk-double/highlighter/brush underlines, organic hand-circled emphasis loops, translucent highlighter sweeps, and handwritten margin notes.",
     descriptionVi: "Đường gạch chân sóng/phấn đôi/bút dạ, vòng khoanh tay hữu cơ, nét bút dạ quang và ghi chú lề sổ.",
-    code: `<DoodleUnderline variant="chalk-double">living ink</DoodleUnderline>\n<DoodleCircle seed="peak">102/102</DoodleCircle>\n<HighlighterMark tone="butter">giấy điệp</HighlighterMark>`,
+    code: `<DoodleUnderline variant="chalk-double">living ink</DoodleUnderline>\n<DoodleCircle seed="peak">114/114</DoodleCircle>\n<HighlighterMark tone="butter">giấy điệp</HighlighterMark>`,
     render: (locale) => (
       <div className="space-y-3 text-sm">
         <p className="leading-relaxed">
           {locale === "vi" ? "Kết hợp " : "Combine "}
           <DoodleUnderline variant="wavy">{locale === "vi" ? "gạch lượn sóng" : "wavy underline"}</DoodleUnderline>,{" "}
           <DoodleUnderline variant="chalk-double">{locale === "vi" ? "phấn đôi" : "chalk-double"}</DoodleUnderline>,{" "}
-          <DoodleCircle seed="demo-circle" className="ink-font-mono text-xs font-bold">
-            102/102
+          <DoodleCircle seed="demo-circle" className="ink-font-mono ink-tabular text-xs font-bold">
+            114/114
           </DoodleCircle>{" "}
           {locale === "vi" ? "và " : "and "}
           <HighlighterMark tone="butter">{locale === "vi" ? "bút dạ bơ" : "butter wash"}</HighlighterMark>.

@@ -29,6 +29,12 @@
   --ink-seal: #d45d4a;
   --ink-seal-fg: #fff9f6;
 
+  /* Soft wet-wash bleeding tempo */
+  --ink-dur-fast: 140ms;
+  --ink-dur: 210ms;
+  --ink-dur-slow: 300ms;
+  --ink-dur-glide: 420ms;
+
   /* Pillowy organic hand-painted watercolor curves */
   --ink-radius-sm: 18px 11px 16px 12px / 12px 16px 11px 18px;
   --ink-radius-md: 28px 16px 26px 18px / 18px 26px 16px 28px;

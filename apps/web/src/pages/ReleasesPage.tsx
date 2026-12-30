@@ -13,9 +13,30 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
+    version: "v2.4.0",
+    date: "2026-12-30",
+    tag: "Latest",
+    titleEn: "12 Hand-Crafted Micro-Components, Motion & Surface Craft Overhaul, 7/7 Strict Checkers Clean",
+    titleVi: "12 Micro-Components Thủ Công, Đại Tu Nền Tảng CSS/Chuyển Động & 7/7 Checkers Sạch 0 Lỗi",
+    highlightsEn: [
+      "Added 12 new zero-dependency hand-drawn micro-components: SegmentedControl, NumberStepper, InkStatusDot, CopyField, InlineEdit, AvatarGroup, BrushRating, SketchSparkline, PigmentMeter, SealHoldConfirm, PigmentSwatchPicker, and EmptyState — bringing the registry to 114 items (113/113 live).",
+      "Upgraded tokens.css and all medium themes with per-medium timing tokens (--ink-dur-*), borderless .ink-well recessed surfaces, .ink-values-scroll, .ink-touch coarse-pointer targets, .ink-fold grid-template-rows disclosures, and 1-frame [data-inkwell-switching] transition suppression.",
+      "Upgraded keyboard :focus-visible rings with a crisp background halo across all 10 medium × mode pairs, wrapped hover transforms in @media (hover: hover) and (pointer: fine), and ensured mobile form controls >= 16px.",
+      "Overhauled the sticky header on mobile 390px to a compact single-line medium strip (<=136px), fixed Hero orphan/underline wrapping with CopyField, reduced box-in-box borders across ShowcaseCard, Sumi IDE, Docs, Icons, and Skills.",
+      "Reached 0 issues across all 7 strict UI quality checkers (surface-theming, alignment, accessibility, data-presentation, motion-choreography, responsive, loading-states) on both packages/ui/src and apps/web/src.",
+    ],
+    highlightsVi: [
+      "Bổ sung đủ 12 micro-components vẽ tay mới (0 dependency ngoài): SegmentedControl, NumberStepper, InkStatusDot, CopyField, InlineEdit, AvatarGroup, BrushRating, SketchSparkline, PigmentMeter, SealHoldConfirm, PigmentSwatchPicker và EmptyState — nâng registry lên 114 mục (113/113 live).",
+      "Nâng cấp tokens.css và các chủ đề với hệ token thời lượng riêng (--ink-dur-*), mặt lồng không viền .ink-well, .ink-values-scroll, .ink-touch (>=44px cảm ứng), .ink-fold (grid-template-rows) và lớp chống bão transition [data-inkwell-switching] khi đổi theme.",
+      "Nâng cấp khung :focus-visible kèm vầng cách nền rõ nét trên đủ 10 thế giới chất liệu × sáng/tối, bọc hover transform sau @media (hover: hover) and (pointer: fine) và đảm bảo input di động >= 16px.",
+      "Đại tu thanh đầu trang sticky gọn <= 136px trên mobile 390px, sửa lỗi ngắt dòng/gạch chân Hero kèm CopyField, cắt giảm hộp lồng hộp trên ShowcaseCard, Sumi IDE, Docs, Icons và Skills.",
+      "Đạt 0 lỗi trên cả 7 bộ kiểm định strict (surface-theming, alignment, accessibility, data-presentation, motion-choreography, responsive, loading-states) cho cả packages/ui/src và apps/web/src.",
+    ],
+  },
+  {
     version: "v2.3.0",
     date: "2026-12-29",
-    tag: "Latest",
+    tag: "Craft & Docs",
     titleEn: "Direct Competitor Study, Organic Sketch Engine Polish, Sumi Ink Depth & Flagship README",
     titleVi: "Nghiên Cứu Đối Thủ Trực Tiếp, Tinh Chỉnh Nét Vẽ Hữu Cơ, Chiều Sâu Thủy Mặc Sumi & README Chuẩn Chỉnh",
     highlightsEn: [
@@ -119,24 +140,31 @@ export function ReleasesPage({ locale }: { locale: Locale }) {
           </h1>
           <p className="text-sm text-[var(--ink-muted)]">
             {vi
-              ? "Theo dõi từng mốc nâng cấp từ phiên bản khởi tạo đến bản tinh chỉnh chuẩn production v2.3.0."
-              : "Every milestone from initial foundation to the v2.3.0 organic craft & documentation release."}
+              ? "Theo dõi từng mốc nâng cấp từ phiên bản khởi tạo đến bản v2.4.0 với 12 micro-components thủ công."
+              : "Every milestone from initial foundation to the v2.4.0 hand-crafted micro-components & polish release."}
           </p>
         </div>
-        <WoodblockSeal text={"V2.3\nSEAL"} size={56} />
+        <WoodblockSeal text={"V2.4\nSEAL"} size={56} />
       </header>
 
-      <div className="space-y-6">
+      <div className="space-y-5">
         {RELEASES.map((rel) => (
-          <article key={rel.version} className="ink-frame space-y-3 p-5 sm:p-6">
+          <article
+            key={rel.version}
+            className={`space-y-3 p-5 sm:p-6 ${
+              rel.version === "v2.4.0"
+                ? "ink-frame"
+                : "ink-surface border border-[var(--ink-border-subtle)] shadow-none"
+            }`}
+          >
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-[var(--ink-border-subtle)] pb-3">
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="ink-font-display text-2xl font-bold text-[var(--ink-fg)]">
                   {rel.version}
                 </h2>
-                <Badge variant={rel.version === "v2.3.0" ? "seal" : "wash"}>{rel.tag}</Badge>
+                <Badge variant={rel.version === "v2.4.0" ? "seal" : "wash"}>{rel.tag}</Badge>
               </div>
-              <time className="ink-font-mono text-xs text-[var(--ink-muted)]">{rel.date}</time>
+              <time className="ink-font-mono ink-tabular text-xs text-[var(--ink-muted)]">{rel.date}</time>
             </div>
             <h3 className="ink-font-serif text-base font-semibold text-[var(--ink-fg)]">
               {vi ? rel.titleVi : rel.titleEn}

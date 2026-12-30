@@ -28,8 +28,8 @@ export function DocsSection({
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="seal">v2.3.0</Badge>
-            <Badge variant="wash">102 Registry Items · 0 ../ Imports</Badge>
+            <Badge variant="seal" className="ink-tabular">v2.4.0</Badge>
+            <Badge variant="wash" className="ink-tabular">114 Registry Items · 0 ../ Imports</Badge>
           </div>
           <h1 className="ink-font-display text-3xl font-bold">
             {vi ? "Tài Liệu Kỹ Thuật, Registry & Hệ Sinh Thái AI" : "Documentation, shadcn Registry & AI Ecosystem"}
@@ -91,8 +91,8 @@ import "./styles/inkwell.css";
           <CardContent className="space-y-3">
             <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
               {vi
-                ? "@trungtien-org/inkwell-ui-cli đóng gói sẵn toàn bộ 102 mục registry & 8 skill trong dist/assets/ nên chạy độc lập ngoài monorepo (phân phối qua GitHub / tarball, chưa lên npmjs.org)."
-                : "@trungtien-org/inkwell-ui-cli bundles all 102 registry items & 8 skills inside dist/assets/ so it runs 100% standalone outside the monorepo (via GitHub / local tarball, not yet on npmjs.org)."}
+                ? "@trungtien-org/inkwell-ui-cli đóng gói sẵn toàn bộ 114 mục registry & 8 skill trong dist/assets/ nên chạy độc lập ngoài monorepo (phân phối qua GitHub / tarball, chưa lên npmjs.org)."
+                : "@trungtien-org/inkwell-ui-cli bundles all 114 registry items & 8 skills inside dist/assets/ so it runs 100% standalone outside the monorepo (via GitHub / local tarball, not yet on npmjs.org)."}
             </p>
             <CodeBlock
               language="json"
@@ -105,7 +105,7 @@ import "./styles/inkwell.css";
     }
   }
 }
-// Tools: list_components (102), search_components, get_component,
+// Tools: list_components (114), search_components, get_component,
 // list_themes_and_tokens, generate_sketch_spec,
 // get_illustration_guide, list_skills (8), get_skill`}
             />
@@ -148,7 +148,7 @@ import "./styles/inkwell.css";
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {SKILLS.map((s) => (
-            <div key={s.id} className="ink-surface p-3.5">
+            <div key={s.id} className="ink-well border-t-2 border-t-[var(--ink-accent)]/60 p-3.5">
               <div className="ink-font-mono text-xs font-semibold text-[var(--ink-accent)]">
                 {s.id}
               </div>

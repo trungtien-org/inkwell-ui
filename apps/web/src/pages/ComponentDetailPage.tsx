@@ -11,6 +11,7 @@ import {
   INKWELL_THEME_META,
   InkwellProvider,
   MoonIcon,
+  SegmentedControl,
   SunIcon,
   Tabs,
   TabsContent,
@@ -110,8 +111,8 @@ export function ComponentDetailPage({
         </nav>
 
         {/* Title Header */}
-        <header className="flex flex-col gap-4 border-b border-dashed border-[var(--ink-border-subtle)] pb-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="space-y-2">
+        <header className="flex flex-col gap-4 border-b border-dashed border-[var(--ink-border-subtle)] pb-6 lg:flex-row lg:items-start lg:justify-between">
+          <div className="min-w-0 space-y-2">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="seal" className="ink-font-mono text-[11px]">
                 registry:{item.kind}
@@ -119,8 +120,8 @@ export function ComponentDetailPage({
               <Badge variant="wash" className="text-[11px]">
                 {vi ? item.categoryVi : item.category}
               </Badge>
-              <Badge variant="default" className="ink-font-mono text-[11px]">
-                v2.3.0
+              <Badge variant="default" className="ink-font-mono ink-tabular text-[11px]">
+                v2.4.0
               </Badge>
             </div>
             <h1 className="ink-font-display text-3xl font-bold text-[var(--ink-fg)] sm:text-4xl">
@@ -131,8 +132,8 @@ export function ComponentDetailPage({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <Button size="sm" variant="primary" onClick={copyShadcn}>
+          <div className="flex shrink-0 flex-wrap items-center gap-2 sm:flex-nowrap lg:self-start">
+            <Button size="sm" variant="primary" onClick={copyShadcn} className="h-8 whitespace-nowrap">
               {copiedUrl ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
               <span>{copiedUrl ? (vi ? "Đã chép lệnh shadcn!" : "Copied shadcn cmd!") : vi ? "Chép lệnh shadcn add" : "Copy shadcn add"}</span>
             </Button>
@@ -140,7 +141,7 @@ export function ComponentDetailPage({
               href={jsonUrl}
               target="_blank"
               rel="noreferrer"
-              className="ink-btn ink-interactive inline-flex h-8 items-center gap-1.5 border-[length:var(--ink-stroke-width)] border-[var(--ink-border)] bg-[var(--ink-surface)] px-3 text-xs text-[var(--ink-fg)]"
+              className="ink-btn ink-interactive inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap border-[length:var(--ink-stroke-width)] border-[var(--ink-border)] bg-[var(--ink-surface)] px-3 text-xs text-[var(--ink-fg)]"
             >
               <span>/r/{item.slug}.json</span>
             </a>
@@ -149,39 +150,32 @@ export function ComponentDetailPage({
 
         {/* Live Interactive Preview with Local 5-Medium × Light/Dark Switcher */}
         <section className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
             <h2 className="ink-font-display text-xl font-bold">
               {vi ? "Xem Trước Trực Tiếp Trên 5 Chất Liệu × Sáng/Tối" : "Live Interactive Preview · 5 Mediums × Light/Dark"}
             </h2>
-            <div className="flex flex-wrap items-center gap-1.5">
-              {INKWELL_THEMES.map((id) => {
-                const meta = INKWELL_THEME_META[id];
-                const active = previewTheme === id;
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setPreviewTheme(id)}
-                    className={`cursor-pointer border px-2.5 py-1 text-xs font-medium transition-[background-color,color,border-color] [border-radius:var(--ink-radius-pill)] ${
-                      active
-                        ? "border-[var(--ink-border)] bg-[var(--ink-accent)] text-[var(--ink-accent-fg)]"
-                        : "border-[var(--ink-border-subtle)] bg-[var(--ink-surface)] text-[var(--ink-muted)] hover:text-[var(--ink-fg)]"
-                    }`}
-                  >
-                    {vi ? meta.nameVi : meta.name}
-                  </button>
-                );
-              })}
-              <Button
-                size="sm"
-                variant="outline"
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="max-w-full overflow-x-auto">
+                <SegmentedControl
+                  size="sm"
+                  aria-label={vi ? "Chọn chất liệu xem trước" : "Select preview medium"}
+                  value={previewTheme}
+                  onValueChange={setPreviewTheme}
+                  options={INKWELL_THEMES.map((id) => ({
+                    value: id,
+                    label: vi ? INKWELL_THEME_META[id].nameVi : INKWELL_THEME_META[id].name,
+                  }))}
+                />
+              </div>
+              <button
+                type="button"
                 aria-pressed={previewMode === "dark"}
                 onClick={() => setPreviewMode((m) => (m === "light" ? "dark" : "light"))}
+                className="ink-touch inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 border border-[var(--ink-border-subtle)] bg-[var(--ink-surface)] px-3 text-xs font-medium text-[var(--ink-fg)] [border-radius:var(--ink-radius-sm)] hover:bg-[var(--ink-surface-alt)]"
               >
-                {previewMode === "light" ? <MoonIcon size={14} /> : <SunIcon size={14} />}
+                {previewMode === "light" ? <MoonIcon size={14} aria-hidden="true" /> : <SunIcon size={14} aria-hidden="true" />}
                 <span>{previewMode === "light" ? (vi ? "Tối" : "Dark") : vi ? "Sáng" : "Light"}</span>
-              </Button>
+              </button>
             </div>
           </div>
 
@@ -189,9 +183,9 @@ export function ComponentDetailPage({
             target="self"
             theme={previewTheme}
             mode={previewMode}
-            className="ink-frame p-5 sm:p-8"
+            className="ink-frame p-6 sm:p-10"
           >
-            <div className="mb-4 flex items-center justify-between border-b border-dashed border-[var(--ink-border-subtle)] pb-2 text-xs text-[var(--ink-muted)]">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-[var(--ink-border-subtle)] pb-2.5 text-xs text-[var(--ink-muted)]">
               <span className="ink-font-mono">
                 medium="{previewTheme}" · mode="{previewMode}"
               </span>
@@ -209,7 +203,7 @@ export function ComponentDetailPage({
             {vi ? "Cài Đặt & Mã Mẫu JSX" : "Installation & JSX Usage"}
           </h2>
           <Tabs defaultValue="shadcn">
-            <TabsList>
+            <TabsList className="w-fit max-w-full overflow-x-auto">
               <TabsTrigger value="shadcn">shadcn Registry ({vi ? "Khuyên dùng" : "Recommended"})</TabsTrigger>
               <TabsTrigger value="jsx">{vi ? "Mã JSX" : "JSX Snippet"}</TabsTrigger>
               <TabsTrigger value="cli">Standalone CLI</TabsTrigger>
@@ -240,7 +234,7 @@ export function ComponentDetailPage({
             <h2 className="ink-font-display text-xl font-bold">
               {vi ? "Bảng Thuộc Tính TypeScript (Props API)" : "TypeScript Props API"}
             </h2>
-            <Badge variant="wash" className="ink-font-mono text-[11px]">
+            <Badge variant="wash" className="ink-font-mono ink-tabular text-[11px]">
               {propsList.length} {vi ? "thuộc tính" : "props"}
             </Badge>
           </div>
@@ -252,31 +246,31 @@ export function ComponentDetailPage({
                 : "This item extends standard HTML / @base-ui/react element props (className, children, aria-*, event handlers)."}
             </div>
           ) : (
-            <div className="ink-surface overflow-x-auto">
-              <table className="w-full min-w-[560px] border-collapse text-left text-xs">
+            <div className="ink-surface ink-values-scroll">
+              <table className="w-full max-w-full border-collapse text-left text-xs">
                 <thead>
                   <tr className="border-b border-dashed border-[var(--ink-border-subtle)] bg-[var(--ink-surface-alt)]">
-                    <th className="px-3.5 py-2.5 font-semibold">{vi ? "Thuộc tính" : "Prop"}</th>
+                    <th className="whitespace-nowrap px-3.5 py-2.5 font-semibold">{vi ? "Thuộc tính" : "Prop"}</th>
                     <th className="px-3.5 py-2.5 font-semibold">{vi ? "Kiểu TypeScript" : "Type"}</th>
-                    <th className="px-3.5 py-2.5 font-semibold">{vi ? "Bắt buộc" : "Required"}</th>
+                    <th className="whitespace-nowrap px-3.5 py-2.5 font-semibold">{vi ? "Bắt buộc" : "Required"}</th>
                     <th className="px-3.5 py-2.5 font-semibold">{vi ? "Interface / Mô tả" : "Interface / Note"}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-dashed divide-[var(--ink-border-subtle)]">
                   {propsList.map((prop) => (
                     <tr key={`${prop.interfaceName}-${prop.name}`}>
-                      <td className="ink-font-mono px-3.5 py-2.5 font-semibold text-[var(--ink-accent)]">
+                      <td className="ink-font-mono whitespace-nowrap px-3.5 py-2.5 font-semibold text-[var(--ink-accent)]">
                         {prop.name}
                       </td>
-                      <td className="ink-font-mono px-3.5 py-2.5 text-[var(--ink-fg)]">
+                      <td className="ink-font-mono break-words px-3.5 py-2.5 text-[var(--ink-fg)]">
                         {prop.type}
                       </td>
-                      <td className="px-3.5 py-2.5">
+                      <td className="whitespace-nowrap px-3.5 py-2.5">
                         <Badge variant={prop.required ? "seal" : "default"} className="py-0 text-[11px]">
                           {prop.required ? (vi ? "Có" : "Yes") : vi ? "Tùy chọn" : "Optional"}
                         </Badge>
                       </td>
-                      <td className="px-3.5 py-2.5 text-[var(--ink-muted)]">
+                      <td className="break-words px-3.5 py-2.5 text-[var(--ink-muted)]">
                         <span className="ink-font-mono text-[11px] opacity-80">{prop.interfaceName}</span>
                         {prop.description ? ` — ${prop.description}` : ""}
                       </td>

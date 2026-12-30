@@ -29,6 +29,12 @@
   --ink-seal: #c2572a;
   --ink-seal-fg: #fff9f5;
 
+  /* Crisp T-square drafting tempo */
+  --ink-dur-fast: 90ms;
+  --ink-dur: 140ms;
+  --ink-dur-slow: 220ms;
+  --ink-dur-glide: 320ms;
+
   /* Crisp T-square architectural corners */
   --ink-radius-sm: 2px;
   --ink-radius-md: 2px;

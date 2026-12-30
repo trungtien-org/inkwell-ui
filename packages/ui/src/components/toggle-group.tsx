@@ -37,7 +37,7 @@ export function ToggleGroupItem({
       className={cn(
         "inline-flex cursor-pointer items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[var(--ink-muted)] transition-[color,background-color,border-color] [border-radius:var(--ink-radius-sm)]",
         "hover:text-[var(--ink-fg)]",
-        "data-[pressed]:bg-[var(--ink-accent)] data-[pressed]:text-[var(--ink-accent-fg)] data-[pressed]:shadow-[1.5px_1.5px_0_var(--ink-shadow-color)]",
+        "data-[pressed]:bg-[var(--ink-accent)] data-[pressed]:text-[var(--ink-accent-fg)] data-[pressed]:shadow-[2px_2px_0_var(--ink-shadow-color)]",
         className,
       )}
       {...props}

@@ -17,8 +17,10 @@ import {
   AnnouncementBar,
   AspectRatio,
   Avatar,
+  AvatarGroup,
   Badge,
   Breadcrumb,
+  BrushRating,
   Button,
   Calendar,
   Card,
@@ -34,7 +36,9 @@ import {
   CollapsibleTrigger,
   Combobox,
   ContextMenu,
+  CopyField,
   Countdown,
+  DEFAULT_INKWELL_PIGMENTS,
   DatePicker,
   Dialog,
   DialogClose,
@@ -50,6 +54,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  EmptyState,
   FileDropzone,
   FormField,
   FountainPenIcon,
@@ -59,7 +64,9 @@ import {
   InkIcon,
   InkMarker,
   InkRippleButton,
+  InkStatusDot,
   InkwellProvider,
+  InlineEdit,
   Input,
   InputGroup,
   InputGroupAddon,
@@ -69,10 +76,13 @@ import {
   LotusIcon,
   Menubar,
   NumberInput,
+  NumberStepper,
   OtpInput,
   Pagination,
   PaperDivider,
   PasswordInput,
+  PigmentMeter,
+  PigmentSwatchPicker,
   Popover,
   PopoverContent,
   PopoverTrigger,
@@ -81,8 +91,10 @@ import {
   RadioItem,
   ResizablePanelGroup,
   ScrollArea,
+  SealHoldConfirm,
   SearchInput,
   SecretField,
+  SegmentedControl,
   Select,
   SelectContent,
   SelectItem,
@@ -93,6 +105,7 @@ import {
   SheetContent,
   SheetTrigger,
   Skeleton,
+  SketchSparkline,
   Slider,
   Spinner,
   Switch,
@@ -116,6 +129,194 @@ import {
   useInkwellToast,
 } from "inkwell-ui";
 import type { ShowcaseItemDef } from "../components/ShowcaseCard";
+
+function SegmentedControlDemo({ vi }: { vi: boolean }) {
+  const [nib, setNib] = React.useState<"fine" | "brush" | "woodcut">("fine");
+  const strokeW = nib === "fine" ? 1.5 : nib === "brush" ? 4.5 : 3.2;
+  return (
+    <div className="space-y-3">
+      <SegmentedControl
+        size="sm"
+        aria-label={vi ? "Chọn ngòi bút" : "Select nib style"}
+        value={nib}
+        onValueChange={setNib}
+        options={[
+          { value: "fine", label: vi ? "Mực 0.3mm" : "Fine 0.3mm" },
+          { value: "brush", label: vi ? "Cọ 1.0mm" : "Brush 1.0mm" },
+          { value: "woodcut", label: vi ? "Khắc Gỗ" : "Woodcut" },
+        ]}
+      />
+      <div className="ink-well flex items-center justify-between px-3 py-2">
+        <svg viewBox="0 0 180 28" className="h-7 w-44" aria-hidden="true">
+          <path
+            d="M4 18 C36 6, 72 24, 112 12 C138 5, 158 18, 176 14"
+            fill="none"
+            stroke="var(--ink-accent)"
+            strokeWidth={strokeW}
+            strokeLinecap="round"
+            strokeDasharray={nib === "woodcut" ? "8 3" : undefined}
+          />
+        </svg>
+        <span className="ink-font-mono ink-tabular text-[11px] text-[var(--ink-muted)]">
+          {strokeW.toFixed(1)}px
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function NumberStepperDemo({ vi }: { vi: boolean }) {
+  const [nibSize, setNibSize] = React.useState(2.5);
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <NumberStepper
+        value={nibSize}
+        onValueChange={setNibSize}
+        min={0.5}
+        max={8}
+        step={0.5}
+        unit="mm"
+        label={vi ? "Cỡ ngòi cọ" : "Brush nib size"}
+        decreaseLabel={vi ? "Giảm" : "Decrease"}
+        increaseLabel={vi ? "Tăng" : "Increase"}
+      />
+      <svg viewBox="0 0 120 30" className="h-8 w-28" aria-hidden="true">
+        <path
+          d="M6 18 Q60 6, 114 18"
+          fill="none"
+          stroke="var(--ink-fg)"
+          strokeWidth={nibSize * 1.4}
+          strokeLinecap="round"
+        />
+      </svg>
+    </div>
+  );
+}
+
+function InlineEditDemo({ vi }: { vi: boolean }) {
+  const [title, setTitle] = React.useState(
+    vi ? "Hồ Sen Giấy Điệp — Bản Phác 04" : "Lotus Pond on Giấy Điệp — Draft 04",
+  );
+  return (
+    <InlineEdit
+      label={vi ? "Tên bản phác (bấm để sửa)" : "Artwork title (click to edit)"}
+      value={title}
+      onSave={setTitle}
+      editLabel={vi ? "Sửa" : "Edit"}
+      saveLabel={vi ? "Lưu" : "Save"}
+      cancelLabel={vi ? "Hủy" : "Cancel"}
+    />
+  );
+}
+
+function AvatarGroupDemo({ vi }: { vi: boolean }) {
+  const [max, setMax] = React.useState(4);
+  const artists = [
+    { id: "1", name: "Minh Khôi", fallback: "MK", tone: "seal" as const },
+    { id: "2", name: "Lan Anh", fallback: "LA", tone: "accent" as const },
+    { id: "3", name: "Đông Hồ", fallback: "ĐH", tone: "secondary" as const },
+    { id: "4", name: "Trúc Mai", fallback: "TM", tone: "wash" as const },
+    { id: "5", name: "Hoàng Sơn", fallback: "HS", tone: "seal" as const },
+    { id: "6", name: "Thu Cúc", fallback: "TC", tone: "accent" as const },
+    { id: "7", name: "Gia Bảo", fallback: "GB", tone: "secondary" as const },
+  ];
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <AvatarGroup
+        items={artists}
+        max={max}
+        onOverflowClick={() => setMax((m) => (m >= artists.length ? 4 : artists.length))}
+        overflowLabel={(n) => (vi ? `Hiện thêm ${n} họa sĩ` : `Show ${n} more artists`)}
+      />
+      <Button size="sm" variant="ghost" onClick={() => setMax((m) => (m === 4 ? 7 : 4))}>
+        {max === 4 ? (vi ? "Hiện tất cả" : "Expand all") : vi ? "Thu gọn" : "Collapse"}
+      </Button>
+    </div>
+  );
+}
+
+function BrushRatingDemo({ vi }: { vi: boolean }) {
+  const [rating, setRating] = React.useState(4);
+  const [shape, setShape] = React.useState<"star" | "seal" | "lotus">("seal");
+  return (
+    <div className="space-y-3">
+      <SegmentedControl
+        size="sm"
+        aria-label={vi ? "Dáng đánh giá" : "Rating shape"}
+        value={shape}
+        onValueChange={setShape}
+        options={[
+          { value: "star", label: vi ? "Sao" : "Star" },
+          { value: "seal", label: vi ? "Triện son" : "Seal" },
+          { value: "lotus", label: vi ? "Hoa sen" : "Lotus" },
+        ]}
+      />
+      <BrushRating
+        value={rating}
+        onValueChange={setRating}
+        shape={shape}
+        label={vi ? "Độ mịn giấy dó" : "Dó paper texture"}
+      />
+    </div>
+  );
+}
+
+function PigmentMeterDemo({ vi }: { vi: boolean }) {
+  const [level, setLevel] = React.useState(78);
+  return (
+    <div className="space-y-3">
+      <PigmentMeter
+        value={level}
+        label={vi ? "Mực bình thủy mặc" : "Sumi ink reservoir"}
+        fillStyle="hatch"
+        zoneLabels={
+          vi
+            ? { good: "Ổn định", warn: "Chú ý", high: "Gần đầy" }
+            : { good: "Optimum", warn: "Caution", high: "Limit" }
+        }
+      />
+      <PigmentMeter
+        value={42}
+        label={vi ? "Hộp màu khoáng" : "Mineral pigment pan"}
+        fillStyle="wash"
+        zoneLabels={
+          vi
+            ? { good: "Ổn định", warn: "Chú ý", high: "Gần đầy" }
+            : { good: "Optimum", warn: "Caution", high: "Limit" }
+        }
+      />
+      <div className="flex items-center gap-2">
+        <Button size="sm" variant="outline" onClick={() => setLevel((v) => Math.max(5, v - 20))}>
+          −20%
+        </Button>
+        <Button size="sm" variant="outline" onClick={() => setLevel((v) => Math.min(100, v + 15))}>
+          +15%
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+function PigmentSwatchPickerDemo({ vi }: { vi: boolean }) {
+  const [color, setColor] = React.useState(DEFAULT_INKWELL_PIGMENTS[0].value);
+  return (
+    <div className="space-y-3">
+      <PigmentSwatchPicker
+        value={color}
+        onValueChange={(next) => setColor(next)}
+        label={vi ? "Chọn sắc tố khoáng Đông Hồ" : "Select Đông Hồ pigment"}
+      />
+      <div className="flex items-center gap-2 text-xs text-[var(--ink-muted)]">
+        <span
+          className="h-3.5 w-16 rounded-full"
+          style={{ backgroundColor: color }}
+          aria-hidden="true"
+        />
+        <span>{vi ? "Nét cọ đang chấm" : "Active brush swatch"}</span>
+      </div>
+    </div>
+  );
+}
 
 function ActionButtonDemo({ vi }: { vi: boolean }) {
   return (
@@ -1459,5 +1660,244 @@ export const UI_SHOWCASE_ITEMS: ShowcaseItemDef[] = [
         code={`<SketchBox seed="hero" fillStyle="hachure">\n  <WoodblockSeal text={"ĐÔNG\\nHỒ"} />\n</SketchBox>`}
       />
     ),
+  },
+  {
+    slug: "segmented-control",
+    kind: "ui",
+    category: "Micro-Controls",
+    categoryVi: "Điều Khiển Tinh Gọn",
+    title: "SegmentedControl",
+    titleVi: "SegmentedControl (Thanh Chọn Trượt)",
+    description: "GPU-transformed hand-drawn sliding segmented control with ResizeObserver font-load sync and full roving keyboard nav.",
+    descriptionVi: "Thanh chọn phân đoạn có viên trượt GPU mượt mà, tự căn lại khi đổi font/ngôn ngữ và hỗ trợ điều hướng phím mũi tên.",
+    code: `<SegmentedControl value={nib} onValueChange={setNib} options={[{ value: "fine", label: "Fine 0.3mm" }, { value: "brush", label: "Brush 1.0mm" }]} />`,
+    render: (locale) => <SegmentedControlDemo vi={locale === "vi"} />,
+  },
+  {
+    slug: "number-stepper",
+    kind: "ui",
+    category: "Micro-Controls",
+    categoryVi: "Điều Khiển Tinh Gọn",
+    title: "NumberStepper",
+    titleVi: "NumberStepper (Nút Tăng Giảm Số)",
+    description: "Unified tactile numeric stepper with tabular numerals, unit display, min/max clamping, and spinbutton keyboard shortcuts.",
+    descriptionVi: "Bộ chỉnh số liền khối dùng tabular-nums, hỗ trợ đơn vị đo, khóa ngưỡng min/max và phím mũi tên / PageUp / Home / End.",
+    code: `<NumberStepper value={nibSize} onValueChange={setNibSize} min={0.5} max={8} step={0.5} unit="mm" />`,
+    render: (locale) => <NumberStepperDemo vi={locale === "vi"} />,
+  },
+  {
+    slug: "status-dot",
+    kind: "ui",
+    category: "Micro-Controls",
+    categoryVi: "Điều Khiển Tinh Gọn",
+    title: "InkStatusDot",
+    titleVi: "InkStatusDot (Giọt Mực Trạng Thái)",
+    description: "Organic ink-drop status indicator across 5 semantic tones with reduced-motion-safe pulse.",
+    descriptionVi: "Chấm trạng thái dáng giọt mực hữu cơ với 5 sắc thái ngữ nghĩa và vòng loang an toàn với reduced-motion.",
+    code: `<InkStatusDot tone="success" pulse label="Live studio" />`,
+    render: (locale) => {
+      const vi = locale === "vi";
+      return (
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
+          <InkStatusDot tone="success" pulse label={vi ? "Đang vẽ trực tiếp" : "Live studio"} />
+          <InkStatusDot tone="warning" label={vi ? "Chờ hong khô" : "Drying"} />
+          <InkStatusDot tone="danger" label={vi ? "Mực cạn" : "Low ink"} />
+          <InkStatusDot tone="info" label={vi ? "Đã đồng bộ" : "Synced"} />
+          <InkStatusDot tone="neutral" label={vi ? "Bản nháp" : "Draft"} />
+        </div>
+      );
+    },
+  },
+  {
+    slug: "copy-field",
+    kind: "ui",
+    category: "Micro-Controls",
+    categoryVi: "Điều Khiển Tinh Gọn",
+    title: "CopyField",
+    titleVi: "CopyField (Ô Sao Chép 1 Chạm)",
+    description: "Compact single-line copyable command/ID field with drawn checkmark feedback and polite aria-live announcements.",
+    descriptionVi: "Ô sao chép lệnh cài đặt hoặc mã tác phẩm 1 dòng gọn gàng, kèm nét tick vẽ tay và thông báo aria-live.",
+    code: `<CopyField prefix="$" value="npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/woodblock-seal.json" />`,
+    render: (locale) => {
+      const vi = locale === "vi";
+      return (
+        <div className="space-y-2.5">
+          <CopyField
+            prefix="$"
+            value="npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/woodblock-seal.json"
+            copyLabel={vi ? "Chép" : "Copy"}
+            copiedLabel={vi ? "Đã chép" : "Copied"}
+          />
+          <CopyField
+            label={vi ? "Mã tác phẩm" : "Artwork ID"}
+            value="INK-DONGHO-2026"
+            copyLabel={vi ? "Chép" : "Copy"}
+            copiedLabel={vi ? "Đã chép" : "Copied"}
+          />
+        </div>
+      );
+    },
+  },
+  {
+    slug: "inline-edit",
+    kind: "ui",
+    category: "Micro-Controls",
+    categoryVi: "Điều Khiển Tinh Gọn",
+    title: "InlineEdit",
+    titleVi: "InlineEdit (Sửa Văn Bản Tại Chỗ)",
+    description: "Click-to-edit inline sketchbook text with ruled underline, zero layout shift, Enter commit, and Escape cancel.",
+    descriptionVi: "Sửa chữ trực tiếp trên mặt giấy với gạch chân nét đứt, không nhảy dòng, lưu bằng Enter và hủy bằng Escape.",
+    code: `<InlineEdit label="Artwork title" value={title} onSave={setTitle} />`,
+    render: (locale) => <InlineEditDemo vi={locale === "vi"} />,
+  },
+  {
+    slug: "avatar-group",
+    kind: "ui",
+    category: "Micro-Controls",
+    categoryVi: "Điều Khiển Tinh Gọn",
+    title: "AvatarGroup",
+    titleVi: "AvatarGroup (Nhóm Chân Dung Họa Sĩ)",
+    description: "Overlapping hand-ringed artist avatars and mineral seal monograms with interactive tabular +N overflow counter.",
+    descriptionVi: "Cụm ảnh đại diện xếp chồng kèm vòng cách nền và ô đếm tràn +N tương tác dùng tabular-nums.",
+    code: `<AvatarGroup items={artists} max={4} />`,
+    render: (locale) => <AvatarGroupDemo vi={locale === "vi"} />,
+  },
+  {
+    slug: "rating",
+    kind: "ui",
+    category: "Micro-Controls",
+    categoryVi: "Điều Khiển Tinh Gọn",
+    title: "BrushRating",
+    titleVi: "BrushRating (Đánh Giá Nét Bút)",
+    description: "Accessible 1-5 hand-drawn rating with star, vermilion seal, and lotus shapes plus keyboard arrow navigation.",
+    descriptionVi: "Đánh giá 1–5 với 3 dáng vẽ tay (Sao, Triện son, Hoa sen), nhãn số tabular-nums và điều hướng phím mũi tên.",
+    code: `<BrushRating value={4} shape="seal" onValueChange={setRating} />`,
+    render: (locale) => <BrushRatingDemo vi={locale === "vi"} />,
+  },
+  {
+    slug: "sparkline",
+    kind: "ui",
+    category: "Micro-Controls",
+    categoryVi: "Điều Khiển Tinh Gọn",
+    title: "SketchSparkline",
+    titleVi: "SketchSparkline (Biểu Đồ Đường Vẽ Tay)",
+    description: "Zero-dependency deterministic bowed SVG sparkline with subtle wash fill and interactive pointer/keyboard readout.",
+    descriptionVi: "Biểu đồ đường mini vẽ tay 0 dependency ngoài, có nền loang nhẹ và đọc số tabular-nums khi hover hoặc dùng phím.",
+    code: `<SketchSparkline data={[24, 38, 53, 79, 114]} tone="seal" />`,
+    render: (locale) => {
+      const vi = locale === "vi";
+      return (
+        <div className="flex flex-wrap items-start gap-6">
+          <SketchSparkline
+            data={[24, 38, 53, 79, 96, 102, 114]}
+            tone="accent"
+            seed="spark-registry"
+            width={156}
+            height={44}
+            aria-label={vi ? "Mục registry" : "Registry items"}
+          />
+          <SketchSparkline
+            data={[18, 22, 15, 29, 34, 28, 41]}
+            tone="seal"
+            seed="spark-seals"
+            width={156}
+            height={44}
+            formatValue={(v) => `${v}ms`}
+            aria-label={vi ? "Thời gian vẽ" : "Draw latency"}
+          />
+        </div>
+      );
+    },
+  },
+  {
+    slug: "meter",
+    kind: "ui",
+    category: "Micro-Controls",
+    categoryVi: "Điều Khiển Tinh Gọn",
+    title: "PigmentMeter",
+    titleVi: "PigmentMeter (Đồng Hồ Sắc Tố)",
+    description: "Accessible role='meter' bar with low/optimum/high threshold ticks, text status label, hatch/wash fill, and tabular readout.",
+    descriptionVi: "Thanh đo mức dung lượng role='meter' có vạch 3 ngưỡng an toàn/chú ý/giới hạn, nhãn chữ rõ ràng và nền gạch chéo/loang.",
+    code: `<PigmentMeter value={78} label="Sumi ink reservoir" fillStyle="hatch" />`,
+    render: (locale) => <PigmentMeterDemo vi={locale === "vi"} />,
+  },
+  {
+    slug: "hold-to-confirm",
+    kind: "ui",
+    category: "Micro-Controls",
+    categoryVi: "Điều Khiển Tinh Gọn",
+    title: "SealHoldConfirm",
+    titleVi: "SealHoldConfirm (Giữ Để Đóng Triện)",
+    description: "Vermilion seal press-and-hold confirmation with linear GPU wash, early-release snapback, and 2-tap keyboard fallback.",
+    descriptionVi: "Nút xác nhận hành động quan trọng kiểu đóng ấn son: giữ tuyến tính, nhả sớm rút về ngay và hỗ trợ bấm 2 lần bằng bàn phím.",
+    code: `<SealHoldConfirm label="Hold to Seal" onConfirm={() => publish()} />`,
+    render: (locale) => {
+      const vi = locale === "vi";
+      return (
+        <div className="flex flex-wrap items-center gap-3">
+          <SealHoldConfirm
+            tone="seal"
+            label={vi ? "Giữ để đóng triện" : "Hold to Seal"}
+            holdingLabel={vi ? "Tiếp tục giữ..." : "Keep holding..."}
+            confirmedLabel={vi ? "Đã đóng ấn!" : "Sealed!"}
+            keyboardFallbackLabel={vi ? "Nhấn lần nữa để xác nhận" : "Press again to confirm"}
+          />
+          <SealHoldConfirm
+            tone="danger"
+            label={vi ? "Giữ để xóa nháp" : "Hold to Delete"}
+            holdingLabel={vi ? "Đang xóa..." : "Removing..."}
+            confirmedLabel={vi ? "Đã xóa!" : "Deleted!"}
+            keyboardFallbackLabel={vi ? "Nhấn lần nữa để xóa" : "Press again to delete"}
+          />
+        </div>
+      );
+    },
+  },
+  {
+    slug: "color-swatch-picker",
+    kind: "ui",
+    category: "Micro-Controls",
+    categoryVi: "Điều Khiển Tinh Gọn",
+    title: "PigmentSwatchPicker",
+    titleVi: "PigmentSwatchPicker (Chọn Sắc Tố Khoáng)",
+    description: "Compact accessible mineral pigment picker with hand-dabbed shapes, automatic contrast checkmarks, and arrow-key navigation.",
+    descriptionVi: "Bộ chọn màu sắc tố khoáng Đông Hồ gọn nhẹ, tự đổi màu dấu tick theo độ sáng nền và hỗ trợ điều hướng phím mũi tên.",
+    code: `<PigmentSwatchPicker value={color} onValueChange={setColor} />`,
+    render: (locale) => <PigmentSwatchPickerDemo vi={locale === "vi"} />,
+  },
+  {
+    slug: "empty-state",
+    kind: "ui",
+    category: "Micro-Controls",
+    categoryVi: "Điều Khiển Tinh Gọn",
+    title: "EmptyState",
+    titleVi: "EmptyState (Trang Giấy Trống)",
+    description: "Quiet hand-drawn blank sheet empty state with role='status', organic nib illustration, and primary/secondary actions.",
+    descriptionVi: "Trạng thái rỗng như tờ giấy dó còn trắng, gắn role='status', tranh minh họa ngòi bút tối giản và cụm nút hành động.",
+    code: `<EmptyState title="A fresh sheet of paper" description="Create your first sketch." action={<Button>New sketch</Button>} />`,
+    render: (locale) => {
+      const vi = locale === "vi";
+      return (
+        <EmptyState
+          size="sm"
+          title={vi ? "Trang giấy còn trắng" : "A fresh sheet of paper"}
+          description={
+            vi
+              ? "Chưa có bản phác thảo nào trong ngăn này."
+              : "No sketches live in this folder yet."
+          }
+          action={
+            <Button size="sm" variant="primary">
+              {vi ? "Tạo bản phác mới" : "New sketch"}
+            </Button>
+          }
+          secondaryAction={
+            <Button size="sm" variant="outline">
+              {vi ? "Xóa bộ lọc" : "Clear filters"}
+            </Button>
+          }
+        />
+      );
+    },
   },
 ];

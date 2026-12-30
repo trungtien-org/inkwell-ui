@@ -13,7 +13,7 @@ export type NavRouteKey =
 
 export const COPY = {
   en: {
-    brandSubtitle: "Hand-Drawn Craft UI · v2.3",
+    brandSubtitle: "Hand-Drawn Craft UI · v2.4",
     skipToContent: "Skip to main content",
     nav: {
       home: "Overview",
@@ -26,12 +26,13 @@ export const COPY = {
       docs: "Docs",
       releases: "Releases",
     },
-    heroBadge: "v2.3.0 · React 19 · Tailwind v4 · Zero Pixel Art",
+    heroBadge: "v2.4.0 · React 19 · Tailwind v4 · Zero Pixel Art",
     heroTitlePrefix: "Interfaces sketched with",
-    heroTitleUnderline: "living ink & pigment",
+    heroTitleUnderline: "living ink",
+    heroTitleSuffix: "& pigment",
     heroSubtitle:
       "One unified accessible React 19 component API that transforms across 5 organic art mediums — Fountain Ink, Architect Draft, Cold-Press Watercolor, Vietnamese Đông Hồ Woodblock, and Atelier Chalk (Limestone Light & Moss Dark) — installable immediately via shadcn registry.",
-    ctaComponents: "Explore 102 Registry Items",
+    ctaComponents: "Explore 114 Registry Items",
     ctaStudios: "Open Art Studios",
     mediumsTitle: "Five Tactile Art Mediums, One Unified API",
     mediumsDesc:
@@ -59,11 +60,11 @@ export const COPY = {
     vietTypeQuote:
       "Nghệ thuật vẽ tay hữu cơ trên giấy điệp — Đậm nhạt nét mực tàu, phác thảo chì kiến trúc, màu nước loang dịu và mộc bản Đông Hồ.",
     quickInstallTitle: "Install Immediately via shadcn Registry",
-    footerNote: "Crafted with organic SVG paths, mineral pigments & React 19. Strictly non-pixel · v2.3.0.",
+    footerNote: "Crafted with organic SVG paths, mineral pigments & React 19. Strictly non-pixel · v2.4.0.",
     roughnessLabels: { subtle: "Subtle", hand: "Hand", expressive: "Expressive" },
   },
   vi: {
-    brandSubtitle: "Thư Viện UI Vẽ Tay · v2.3",
+    brandSubtitle: "Thư Viện UI Vẽ Tay · v2.4",
     skipToContent: "Chuyển tới nội dung chính",
     nav: {
       home: "Tổng Quan",
@@ -76,12 +77,13 @@ export const COPY = {
       docs: "Tài Liệu",
       releases: "Phát Hành",
     },
-    heroBadge: "v2.3.0 · React 19 · Tailwind v4 · Không Pixel Art",
+    heroBadge: "v2.4.0 · React 19 · Tailwind v4 · Không Pixel Art",
     heroTitlePrefix: "Giao diện vẽ bằng",
-    heroTitleUnderline: "mực sống & sắc màu thủ công",
+    heroTitleUnderline: "mực sống",
+    heroTitleSuffix: "& sắc màu thủ công",
     heroSubtitle:
       "Một bộ API React 19 thống nhất chuyển hóa tức thì qua 5 chất liệu hội họa hữu cơ — Mực Sắt, Phác Thảo Kiến Trúc, Màu Nước Giấy Lạnh, Tranh Khắc Gỗ Đông Hồ và Phấn & Đá Vôi (Sáng & Tối tách biệt) — cài trực tiếp ngay qua shadcn registry.",
-    ctaComponents: "Khám Phá 102 Mục Registry",
+    ctaComponents: "Khám Phá 114 Mục Registry",
     ctaStudios: "Mở Xưởng Vẽ",
     mediumsTitle: "Năm Chất Liệu Hội Họa, Một Bộ API Thống Nhất",
     mediumsDesc:
@@ -109,7 +111,7 @@ export const COPY = {
     vietTypeQuote:
       "Nghệ thuật vẽ tay hữu cơ trên giấy điệp — Đậm nhạt nét mực tàu, phác thảo chì kiến trúc, màu nước loang dịu và mộc bản Đông Hồ.",
     quickInstallTitle: "Cài Chạy Thật Ngay Qua shadcn Registry",
-    footerNote: "Chế tác bằng đường vẽ SVG hữu cơ, sắc tố khoáng tự nhiên & React 19. Tuyệt đối không dùng pixel art · v2.3.0.",
+    footerNote: "Chế tác bằng đường vẽ SVG hữu cơ, sắc tố khoáng tự nhiên & React 19. Tuyệt đối không dùng pixel art · v2.4.0.",
     roughnessLabels: { subtle: "Mảnh", hand: "Vẽ tay", expressive: "Phóng khoáng" },
   },
 } as const;

@@ -7,10 +7,10 @@
 *Thư viện giao diện vẽ tay & minh họa thủ công cho React 19 và Tailwind CSS v4 — một API thống nhất chuyển hóa tức thì qua 5 chất liệu hội họa × Sáng/Tối, tôn vinh giấy điệp Mộc bản Đông Hồ và chuẩn typography tiếng Việt.*
 
 <p>
-  <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/version-v2.3.0-b83324?style=flat-square" alt="Version v2.3.0" /></a>
+  <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/version-v2.4.0-b83324?style=flat-square" alt="Version v2.4.0" /></a>
   <a href="https://github.com/trungtien-org/inkwell-ui/actions/workflows/ci.yml"><img src="https://github.com/trungtien-org/inkwell-ui/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
   <a href="https://github.com/trungtien-org/inkwell-ui/actions/workflows/pages.yml"><img src="https://github.com/trungtien-org/inkwell-ui/actions/workflows/pages.yml/badge.svg" alt="Deploy Pages" /></a>
-  <a href="https://trungtien-org.github.io/inkwell-ui/r/registry.json"><img src="https://img.shields.io/badge/shadcn_registry-102_items-161310?style=flat-square" alt="102 Registry Items" /></a>
+  <a href="https://trungtien-org.github.io/inkwell-ui/r/registry.json"><img src="https://img.shields.io/badge/shadcn_registry-114_items-161310?style=flat-square" alt="114 Registry Items" /></a>
   <a href="https://trungtien-org.github.io/inkwell-ui/icons"><img src="https://img.shields.io/badge/hand--drawn_icons-65_SVGs-1c5c58?style=flat-square" alt="65 Hand-Drawn SVG Icons" /></a>
   <a href="https://react.dev"><img src="https://img.shields.io/badge/React-19-161310?style=flat-square&logo=react&logoColor=61dafb" alt="React 19" /></a>
   <a href="https://tailwindcss.com"><img src="https://img.shields.io/badge/Tailwind_CSS-v4-0f4c5c?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" /></a>
@@ -37,7 +37,7 @@
 
 Strictly **non-pixel**: zero pixel art, zero stepped corners, zero CRT scanlines. Built on a zero-dependency deterministic Mulberry32 sketchy Bézier engine (`sketch-engine.ts`), SVG watercolor & woodblock filters, zero-asset Web Audio paper foley, `@base-ui/react` accessible primitives, and verified Vietnamese diacritic typography.
 
-## Visual Showcase (`v2.3.0`)
+## Visual Showcase (`v2.4.0`)
 
 ### Hero — Vietnamese Đông Hồ Woodblock (`woodblock` · Light · VI) & Warm Sumi Ink (`ink` · Light · EN)
 
@@ -61,7 +61,7 @@ Strictly **non-pixel**: zero pixel art, zero stepped corners, zero CRT scanlines
 
 ## 5 Art Mediums × `<InkwellProvider>`
 
-Switch all 102 items across **10 distinct worlds** (`5 mediums × Light/Dark`) with a single prop or nested `<InkwellProvider target="self">` isolation stages (zero CSS cascade leakage):
+Switch all 114 items across **10 distinct worlds** (`5 mediums × Light/Dark`) with a single prop or nested `<InkwellProvider target="self">` isolation stages (zero CSS cascade leakage):
 
 | # | `theme` | Light Mode (`mode="light"`) | Dark Mode (`mode="dark"`) | Craft Signature |
 |---|---|---|---|---|
@@ -113,7 +113,7 @@ export function App() {
           <DoodleUnderline variant="chalk-double">Inkwell Atelier</DoodleUnderline>
         </h1>
         <p className="text-sm text-[var(--ink-muted)]">
-          All <DoodleCircle seed="total">102/102</DoodleCircle> items switch across 5 art mediums.
+          All <DoodleCircle seed="total">114/114</DoodleCircle> items switch across 5 art mediums.
         </p>
         <WoodblockSeal text={"ĐÔNG\nHỒ"} />
       </SketchBox>
@@ -124,7 +124,7 @@ export function App() {
 
 ### Package & Tarball Distribution Notice
 
-> **`@trungtien-org/inkwell-ui` (`v2.3.0`)** and **`@trungtien-org/inkwell-ui-cli` (`v2.3.0`)** are currently distributed via **GitHub / local tarball (`npm pack`)** and are **not yet published to `npmjs.org`**. For immediate external installation into any Vite 6 / Next.js / React 19 + Tailwind v4 project, use the live `npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/<slug>.json` commands above.
+> **`@trungtien-org/inkwell-ui` (`v2.4.0`)** and **`@trungtien-org/inkwell-ui-cli` (`v2.4.0`)** are currently distributed via **GitHub / local tarball (`npm pack`)** and are **not yet published to `npmjs.org`**. For immediate external installation into any Vite 6 / Next.js / React 19 + Tailwind v4 project, use the live `npx shadcn@latest add https://trungtien-org.github.io/inkwell-ui/r/<slug>.json` commands above.
 
 When consuming `@trungtien-org/inkwell-ui` from a local tarball or monorepo workspace:
 - `@trungtien-org/inkwell-ui/theme.css` — tokens & 5 art mediums **without Tailwind preflight** (`6.1 KB` gzip, recommended for Tailwind v4 host apps).
@@ -144,14 +144,28 @@ Inkwell UI never makes automatic network font requests. Add these Google Fonts t
 
 ---
 
-## Complete Catalog — All 102 Registry Items
+## Complete Catalog — All 114 Registry Items
 
-Every item below has a live interactive preview across all 5 art mediums × Light/Dark, auto-extracted TypeScript Props API, and one-click `shadcn` install command on the Live Docs site (`101/101` UI + Block items live + `1` base style):
+Every item below has a live interactive preview across all 5 art mediums × Light/Dark, auto-extracted TypeScript Props API, and one-click `shadcn` install command on the Live Docs site (`113/113` UI + Block items live + `1` base style):
 
 ### Base Style & Foundation (`3`)
 - [`inkwell-styles`](https://trungtien-org.github.io/inkwell-ui/r/inkwell-styles.json) — Self-contained `--ink-*` tokens & 5 Art Mediums CSS (no preflight)
 - [`inkwell-provider`](https://trungtien-org.github.io/inkwell-ui/docs/inkwell-provider) — `<InkwellProvider>`, deterministic Sketch Engine, SVG filters & Web Audio foley
 - [`ink-icons`](https://trungtien-org.github.io/inkwell-ui/docs/ink-icons) — 65 hand-drawn organic SVG icons ([browse `/icons`](https://trungtien-org.github.io/inkwell-ui/icons))
+
+### Micro-Controls (`12` — New in `v2.4.0`)
+[`segmented-control`](https://trungtien-org.github.io/inkwell-ui/docs/segmented-control) ·
+[`number-stepper`](https://trungtien-org.github.io/inkwell-ui/docs/number-stepper) ·
+[`status-dot`](https://trungtien-org.github.io/inkwell-ui/docs/status-dot) ·
+[`copy-field`](https://trungtien-org.github.io/inkwell-ui/docs/copy-field) ·
+[`inline-edit`](https://trungtien-org.github.io/inkwell-ui/docs/inline-edit) ·
+[`avatar-group`](https://trungtien-org.github.io/inkwell-ui/docs/avatar-group) ·
+[`rating`](https://trungtien-org.github.io/inkwell-ui/docs/rating) ·
+[`sparkline`](https://trungtien-org.github.io/inkwell-ui/docs/sparkline) ·
+[`meter`](https://trungtien-org.github.io/inkwell-ui/docs/meter) ·
+[`hold-to-confirm`](https://trungtien-org.github.io/inkwell-ui/docs/hold-to-confirm) ·
+[`color-swatch-picker`](https://trungtien-org.github.io/inkwell-ui/docs/color-swatch-picker) ·
+[`empty-state`](https://trungtien-org.github.io/inkwell-ui/docs/empty-state)
 
 ### Actions (`3`)
 [`button`](https://trungtien-org.github.io/inkwell-ui/docs/button) ·
@@ -280,7 +294,7 @@ Every item below has a live interactive preview across all 5 art mediums × Ligh
 
 ## AI-Native Tooling — Standalone CLI, stdio MCP Server, 8 `ink-*` Skills & `llms.txt`
 
-`@trungtien-org/inkwell-ui-cli` bundles all 102 registry JSON items (`103` files with `registry.json`), `llms.txt`, and all 8 modular AI skills inside `packages/cli/dist/assets/` (with remote GitHub Pages fallback), running 100% standalone outside the monorepo:
+`@trungtien-org/inkwell-ui-cli` bundles all 114 registry JSON items (`115` files with `registry.json`), `llms.txt`, and all 8 modular AI skills inside `packages/cli/dist/assets/` (with remote GitHub Pages fallback), running 100% standalone outside the monorepo:
 
 ```bash
 node packages/cli/dist/index.js init
@@ -316,7 +330,7 @@ node packages/cli/dist/index.js mcp
 - **Accessible Primitives:** Interactive overlays, tabs, accordions, comboboxes, dialogs, drawers, sliders, and menus are powered by `@base-ui/react` with full keyboard navigation & ARIA roles.
 - **WCAG AA Contrast:** Verified across all 10 medium × mode pairs — including **Chalk Light** (`#F3EFE6` limestone plaster / `#1D2824` charcoal chalk) cleanly separated from **Chalk Dark** (`#162921` moss blackboard).
 - **Universal Focus & Reduced Motion:** Crisp dashed `--ink-ring` `:focus-visible` outlines, skip-to-content link, `>= 11px` minimum typography ladder, live `<html lang="en|vi">`, and strict `prefers-reduced-motion: reduce` reflection (`data-inkwell-animated="false"`, pausing all SVG draw-ins, hover settles, and botanical canvas animation).
-- **Knowns UI Automated Audit:** `0` issues (`--strict`) across all 5 checkers (`surface-theming`, `alignment`, `accessibility`, `data-presentation`, `motion-choreography`) on both `packages/ui/src` and `apps/web/src`.
+- **Automated UI Quality Audit:** `0` issues (`--strict`) across all 7 checkers (`surface-theming`, `alignment`, `accessibility`, `data-presentation`, `motion-choreography`, `responsive`, `loading-states`) on both `packages/ui/src` and `apps/web/src`.
 
 ### Deterministic Sketch Engine Benchmarks (Node 22 · Zero Dependencies)
 
@@ -341,7 +355,7 @@ npm run dev              # Launch bilingual showcase at http://localhost:5174
 npm run typecheck        # Type-check packages/ui, packages/cli, apps/web
 npm run build            # Build UI (ESM/CJS/DTS/CSS), Registry, CLI assets & Web app
 npm test                 # Vitest UI suite + out-of-repo CLI/MCP tests + registry integrity + 100% live coverage
-npm run build:registry   # Regenerate 102 /r/*.json, props-manifest.json, sitemap.xml, llms.txt
+npm run build:registry   # Regenerate 114 /r/*.json, props-manifest.json, sitemap.xml, llms.txt
 ```
 
 ## Contributing

@@ -18,6 +18,12 @@ const SIZE_CLS = {
   lg: "h-14 w-14 text-base",
 };
 
+const SIZE_PX = {
+  sm: 32,
+  md: 44,
+  lg: 56,
+};
+
 export function Avatar({
   src,
   alt,
@@ -39,7 +45,7 @@ export function Avatar({
         )}
       >
         {src && !failed ? (
-          <img
+          <img width={SIZE_PX[size]} height={SIZE_PX[size]} decoding="async"
             src={src}
             alt={alt ?? fallback}
             onError={() => setFailed(true)}

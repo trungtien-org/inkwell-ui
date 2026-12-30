@@ -384,6 +384,43 @@
       "description": ""
     }
   ],
+  "avatar-group": [
+    {
+      "interfaceName": "AvatarGroupProps",
+      "name": "items",
+      "required": true,
+      "type": "AvatarGroupItem[]",
+      "description": ""
+    },
+    {
+      "interfaceName": "AvatarGroupProps",
+      "name": "max",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "AvatarGroupProps",
+      "name": "size",
+      "required": false,
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "AvatarGroupProps",
+      "name": "onOverflowClick",
+      "required": false,
+      "type": "() => void",
+      "description": ""
+    },
+    {
+      "interfaceName": "AvatarGroupProps",
+      "name": "overflowLabel",
+      "required": false,
+      "type": "(count: number) => string",
+      "description": ""
+    }
+  ],
   "avatar": [
     {
       "interfaceName": "AvatarProps",
@@ -563,6 +600,71 @@
     }
   ],
   "collapsible": [],
+  "color-swatch-picker": [
+    {
+      "interfaceName": "PigmentSwatchPickerProps",
+      "name": "options",
+      "required": false,
+      "type": "PigmentSwatchOption[]",
+      "description": ""
+    },
+    {
+      "interfaceName": "PigmentSwatchPickerProps",
+      "name": "value",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "PigmentSwatchPickerProps",
+      "name": "defaultValue",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "PigmentSwatchPickerProps",
+      "name": "onValueChange",
+      "required": false,
+      "type": "(value: string, option: PigmentSwatchOption) => void",
+      "description": ""
+    },
+    {
+      "interfaceName": "PigmentSwatchPickerProps",
+      "name": "size",
+      "required": false,
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "PigmentSwatchPickerProps",
+      "name": "showLabel",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "PigmentSwatchPickerProps",
+      "name": "showHex",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "PigmentSwatchPickerProps",
+      "name": "label",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "PigmentSwatchPickerProps",
+      "name": "className",
+      "required": false,
+      "type": "string",
+      "description": ""
+    }
+  ],
   "combobox": [
     {
       "interfaceName": "ComboboxProps",
@@ -648,6 +750,64 @@
       "name": "menus",
       "required": true,
       "type": "MenubarMenu[]",
+      "description": ""
+    }
+  ],
+  "copy-field": [
+    {
+      "interfaceName": "CopyFieldProps",
+      "name": "value",
+      "required": true,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "CopyFieldProps",
+      "name": "label",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "CopyFieldProps",
+      "name": "prefix",
+      "required": false,
+      "type": "React.ReactNode",
+      "description": ""
+    },
+    {
+      "interfaceName": "CopyFieldProps",
+      "name": "copyLabel",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "CopyFieldProps",
+      "name": "copiedLabel",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "CopyFieldProps",
+      "name": "onCopy",
+      "required": false,
+      "type": "(value: string) => void",
+      "description": ""
+    },
+    {
+      "interfaceName": "CopyFieldProps",
+      "name": "truncate",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "CopyFieldProps",
+      "name": "className",
+      "required": false,
+      "type": "string",
       "description": ""
     }
   ],
@@ -741,6 +901,57 @@
     }
   ],
   "dropdown-menu": [],
+  "empty-state": [
+    {
+      "interfaceName": "EmptyStateProps",
+      "name": "title",
+      "required": true,
+      "type": "React.ReactNode",
+      "description": ""
+    },
+    {
+      "interfaceName": "EmptyStateProps",
+      "name": "description",
+      "required": false,
+      "type": "React.ReactNode",
+      "description": ""
+    },
+    {
+      "interfaceName": "EmptyStateProps",
+      "name": "icon",
+      "required": false,
+      "type": "React.ReactNode",
+      "description": ""
+    },
+    {
+      "interfaceName": "EmptyStateProps",
+      "name": "action",
+      "required": false,
+      "type": "React.ReactNode",
+      "description": ""
+    },
+    {
+      "interfaceName": "EmptyStateProps",
+      "name": "secondaryAction",
+      "required": false,
+      "type": "React.ReactNode",
+      "description": ""
+    },
+    {
+      "interfaceName": "EmptyStateProps",
+      "name": "variant",
+      "required": false,
+      "type": "\"paper\" | \"bare\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "EmptyStateProps",
+      "name": "size",
+      "required": false,
+      "type": "\"sm\" | \"md\"",
+      "description": ""
+    }
+  ],
   "file-dropzone": [
     {
       "interfaceName": "FileDropzoneProps",
@@ -913,6 +1124,78 @@
       "description": ""
     }
   ],
+  "hold-to-confirm": [
+    {
+      "interfaceName": "SealHoldConfirmProps",
+      "name": "label",
+      "required": false,
+      "type": "React.ReactNode",
+      "description": ""
+    },
+    {
+      "interfaceName": "SealHoldConfirmProps",
+      "name": "holdingLabel",
+      "required": false,
+      "type": "React.ReactNode",
+      "description": ""
+    },
+    {
+      "interfaceName": "SealHoldConfirmProps",
+      "name": "confirmedLabel",
+      "required": false,
+      "type": "React.ReactNode",
+      "description": ""
+    },
+    {
+      "interfaceName": "SealHoldConfirmProps",
+      "name": "keyboardFallbackLabel",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "SealHoldConfirmProps",
+      "name": "durationMs",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "SealHoldConfirmProps",
+      "name": "tone",
+      "required": false,
+      "type": "\"seal\" | \"danger\" | \"accent\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "SealHoldConfirmProps",
+      "name": "onConfirm",
+      "required": false,
+      "type": "() => void",
+      "description": ""
+    },
+    {
+      "interfaceName": "SealHoldConfirmProps",
+      "name": "resetAfterMs",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "SealHoldConfirmProps",
+      "name": "disabled",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "SealHoldConfirmProps",
+      "name": "className",
+      "required": false,
+      "type": "string",
+      "description": ""
+    }
+  ],
   "hover-card": [
     {
       "interfaceName": "HoverCardProps",
@@ -951,6 +1234,92 @@
     },
     {
       "interfaceName": "HoverCardProps",
+      "name": "className",
+      "required": false,
+      "type": "string",
+      "description": ""
+    }
+  ],
+  "inline-edit": [
+    {
+      "interfaceName": "InlineEditProps",
+      "name": "value",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "InlineEditProps",
+      "name": "defaultValue",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "InlineEditProps",
+      "name": "onSave",
+      "required": false,
+      "type": "(nextValue: string) => void",
+      "description": ""
+    },
+    {
+      "interfaceName": "InlineEditProps",
+      "name": "placeholder",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "InlineEditProps",
+      "name": "label",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "InlineEditProps",
+      "name": "editLabel",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "InlineEditProps",
+      "name": "saveLabel",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "InlineEditProps",
+      "name": "cancelLabel",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "InlineEditProps",
+      "name": "allowEmpty",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "InlineEditProps",
+      "name": "disabled",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "InlineEditProps",
+      "name": "saveOnBlur",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "InlineEditProps",
       "name": "className",
       "required": false,
       "type": "string",
@@ -1011,6 +1380,213 @@
       "name": "tone",
       "required": false,
       "type": "\"accent\" | \"seal\" | \"secondary\"",
+      "description": ""
+    }
+  ],
+  "meter": [
+    {
+      "interfaceName": "PigmentMeterProps",
+      "name": "value",
+      "required": true,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "PigmentMeterProps",
+      "name": "min",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "PigmentMeterProps",
+      "name": "max",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "PigmentMeterProps",
+      "name": "low",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "PigmentMeterProps",
+      "name": "high",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "PigmentMeterProps",
+      "name": "optimum",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "PigmentMeterProps",
+      "name": "label",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "PigmentMeterProps",
+      "name": "unit",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "PigmentMeterProps",
+      "name": "showValue",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "PigmentMeterProps",
+      "name": "showZones",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "PigmentMeterProps",
+      "name": "fillStyle",
+      "required": false,
+      "type": "\"solid\" | \"hatch\" | \"wash\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "PigmentMeterProps",
+      "name": "zoneLabels",
+      "required": false,
+      "type": "{",
+      "description": ""
+    },
+    {
+      "interfaceName": "PigmentMeterProps",
+      "name": "good",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "PigmentMeterProps",
+      "name": "warn",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "PigmentMeterProps",
+      "name": "className",
+      "required": false,
+      "type": "string",
+      "description": ""
+    }
+  ],
+  "number-stepper": [
+    {
+      "interfaceName": "NumberStepperProps",
+      "name": "value",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "NumberStepperProps",
+      "name": "defaultValue",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "NumberStepperProps",
+      "name": "onValueChange",
+      "required": false,
+      "type": "(value: number) => void",
+      "description": ""
+    },
+    {
+      "interfaceName": "NumberStepperProps",
+      "name": "min",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "NumberStepperProps",
+      "name": "max",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "NumberStepperProps",
+      "name": "step",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "NumberStepperProps",
+      "name": "unit",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "NumberStepperProps",
+      "name": "label",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "NumberStepperProps",
+      "name": "size",
+      "required": false,
+      "type": "\"sm\" | \"md\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "NumberStepperProps",
+      "name": "disabled",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "NumberStepperProps",
+      "name": "formatValue",
+      "required": false,
+      "type": "(n: number) => string",
+      "description": ""
+    },
+    {
+      "interfaceName": "NumberStepperProps",
+      "name": "decreaseLabel",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "NumberStepperProps",
+      "name": "increaseLabel",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "NumberStepperProps",
+      "name": "className",
+      "required": false,
+      "type": "string",
       "description": ""
     }
   ],
@@ -1121,6 +1697,78 @@
       "description": ""
     }
   ],
+  "rating": [
+    {
+      "interfaceName": "BrushRatingProps",
+      "name": "value",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "BrushRatingProps",
+      "name": "defaultValue",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "BrushRatingProps",
+      "name": "onValueChange",
+      "required": false,
+      "type": "(value: number) => void",
+      "description": ""
+    },
+    {
+      "interfaceName": "BrushRatingProps",
+      "name": "max",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "BrushRatingProps",
+      "name": "shape",
+      "required": false,
+      "type": "\"star\" | \"seal\" | \"lotus\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "BrushRatingProps",
+      "name": "size",
+      "required": false,
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "BrushRatingProps",
+      "name": "readOnly",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "BrushRatingProps",
+      "name": "showValue",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "BrushRatingProps",
+      "name": "label",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "BrushRatingProps",
+      "name": "className",
+      "required": false,
+      "type": "string",
+      "description": ""
+    }
+  ],
   "resizable": [
     {
       "interfaceName": "ResizablePanelGroupProps",
@@ -1197,6 +1845,7 @@
       "description": ""
     }
   ],
+  "segmented-control": [],
   "select": [],
   "separator": [
     {
@@ -1224,6 +1873,71 @@
   "sheet": [],
   "skeleton": [],
   "slider": [],
+  "sparkline": [
+    {
+      "interfaceName": "SketchSparklineProps",
+      "name": "data",
+      "required": true,
+      "type": "SparklinePoint[]",
+      "description": ""
+    },
+    {
+      "interfaceName": "SketchSparklineProps",
+      "name": "width",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "SketchSparklineProps",
+      "name": "height",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "SketchSparklineProps",
+      "name": "tone",
+      "required": false,
+      "type": "\"accent\" | \"secondary\" | \"success\" | \"danger\" | \"seal\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "SketchSparklineProps",
+      "name": "showArea",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "SketchSparklineProps",
+      "name": "interactive",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "SketchSparklineProps",
+      "name": "seed",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "SketchSparklineProps",
+      "name": "formatValue",
+      "required": false,
+      "type": "(val: number) => string",
+      "description": ""
+    },
+    {
+      "interfaceName": "SketchSparklineProps",
+      "name": "className",
+      "required": false,
+      "type": "string",
+      "description": ""
+    }
+  ],
   "spinner": [
     {
       "interfaceName": "SpinnerProps",
@@ -1237,6 +1951,36 @@
       "name": "label",
       "required": false,
       "type": "string",
+      "description": ""
+    }
+  ],
+  "status-dot": [
+    {
+      "interfaceName": "InkStatusDotProps",
+      "name": "tone",
+      "required": false,
+      "type": "InkStatusTone",
+      "description": ""
+    },
+    {
+      "interfaceName": "InkStatusDotProps",
+      "name": "label",
+      "required": false,
+      "type": "React.ReactNode",
+      "description": ""
+    },
+    {
+      "interfaceName": "InkStatusDotProps",
+      "name": "pulse",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "InkStatusDotProps",
+      "name": "size",
+      "required": false,
+      "type": "\"sm\" | \"md\" | \"lg\"",
       "description": ""
     }
   ],

@@ -3,6 +3,7 @@ import {
   Badge,
   Button,
   CodeBlock,
+  CopyField,
   DoodleUnderline,
   FountainPenIcon,
   HighlighterMark,
@@ -103,7 +104,7 @@ function MediumArtVignette({
   if (id === "watercolor") {
     return (
       <div
-        className="relative flex h-[76px] items-center justify-between overflow-hidden border border-[var(--ink-border)] px-3 py-2 [border-radius:20px_10px_18px_12px/12px_18px_10px_20px]"
+        className="relative flex h-[76px] items-center justify-between overflow-hidden border border-[var(--ink-border)] px-3 py-2 [border-radius:12px_6px_10px_8px/8px_10px_6px_12px]"
         style={{
           background:
             mode === "dark"
@@ -138,7 +139,7 @@ function MediumArtVignette({
 
   if (id === "woodblock") {
     return (
-      <div className="relative flex h-[76px] items-center justify-between border-2 border-[var(--ink-border)] bg-[var(--ink-bg)] px-2.5 py-2 shadow-[inset_0_0_0_2px_var(--ink-surface),inset_0_0_0_4px_var(--ink-accent)]">
+      <div className="ink-well relative flex h-[76px] items-center justify-between border border-[var(--ink-accent)]/55 bg-[var(--ink-bg)] px-2.5 py-2">
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center gap-1">
             <span
@@ -211,32 +212,34 @@ export function OverviewSection({
   const { theme, mode, setTheme, setMode } = useInkwell();
 
   return (
-    <div className="space-y-14">
+    <div className="space-y-16 sm:space-y-20">
       {/* Split Hero */}
       <section className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-        <div className="space-y-5 lg:col-span-7">
+        <div className="min-w-0 space-y-5 lg:col-span-7">
           <Badge variant="wash" className="py-1 text-xs">
             <FountainPenIcon size={13} />
             {t.heroBadge}
           </Badge>
 
-          <h1 className="ink-font-display text-4xl font-bold leading-tight tracking-tight text-[var(--ink-fg)] sm:text-5xl">
+          <h1 className="ink-font-display text-4xl font-bold leading-tight tracking-tight text-[var(--ink-fg)] [text-wrap:balance] sm:text-5xl">
             {t.heroTitlePrefix}{" "}
-            <DoodleUnderline variant="wavy" seed="hero-underline">
+            <DoodleUnderline variant="wavy" seed="hero-underline" className="whitespace-nowrap">
               {t.heroTitleUnderline}
-            </DoodleUnderline>
+            </DoodleUnderline>{" "}
+            {t.heroTitleSuffix}
           </h1>
 
           <p className="max-w-2xl text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
             {t.heroSubtitle}
           </p>
 
-          {/* Working Install Command right in Hero */}
-          <div className="max-w-2xl">
-            <CodeBlock
-              language="bash"
-              filename={vi ? "Cài chạy thật ngay với shadcn CLI" : "Install immediately via shadcn CLI"}
-              code={`npx shadcn@latest add ${REGISTRY_BASE_URL}/inkwell-provider.json`}
+          {/* Compact 1-line CopyField right in Hero */}
+          <div className="max-w-xl">
+            <CopyField
+              prefix="$"
+              value={`npx shadcn@latest add ${REGISTRY_BASE_URL}/inkwell-provider.json`}
+              copyLabel={vi ? "Chép lệnh" : "Copy"}
+              copiedLabel={vi ? "Đã chép" : "Copied"}
             />
           </div>
 
@@ -254,21 +257,21 @@ export function OverviewSection({
             </Button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 pt-2 text-xs text-[var(--ink-muted)]">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2 text-xs text-[var(--ink-muted)]">
             <span>
-              <strong className="text-[var(--ink-fg)]">5</strong> {vi ? "Chất liệu × Sáng/Tối" : "Mediums × Light/Dark"}
+              <strong className="ink-tabular text-[var(--ink-fg)]">5</strong> {vi ? "Chất liệu × Sáng/Tối" : "Mediums × Light/Dark"}
             </span>
-            <span>·</span>
+            <span aria-hidden="true">·</span>
             <span>
-              <strong className="text-[var(--ink-fg)]">102</strong> {vi ? "Mục Registry (100% Live)" : "Registry Items (100% Live)"}
+              <strong className="ink-tabular text-[var(--ink-fg)]">114</strong> {vi ? "Mục Registry (100% Live)" : "Registry Items (100% Live)"}
             </span>
-            <span>·</span>
+            <span aria-hidden="true">·</span>
             <span>
-              <strong className="text-[var(--ink-fg)]">65</strong> {vi ? "Icon SVG Vẽ Tay" : "Hand-Drawn Icons"}
+              <strong className="ink-tabular text-[var(--ink-fg)]">65</strong> {vi ? "Icon SVG Vẽ Tay" : "Hand-Drawn Icons"}
             </span>
-            <span>·</span>
+            <span aria-hidden="true">·</span>
             <span>
-              <strong className="text-[var(--ink-fg)]">MCP + 8</strong> {vi ? "Kỹ năng AI" : "AI Skills"}
+              <strong className="ink-tabular text-[var(--ink-fg)]">MCP + 8</strong> {vi ? "Kỹ năng AI" : "AI Skills"}
             </span>
           </div>
         </div>
@@ -364,8 +367,8 @@ export function OverviewSection({
                     </div>
                   </div>
 
-                  <div className="flex w-full flex-wrap items-center justify-between gap-1.5 border-t border-dashed border-[var(--ink-border-subtle)] pt-2.5">
-                    <span className="ink-font-hand text-xs leading-tight text-[var(--ink-muted)]">
+                  <div className="flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-dashed border-[var(--ink-border-subtle)] pt-2.5">
+                    <span className="ink-font-hand min-w-0 truncate text-xs leading-tight text-[var(--ink-muted)]">
                       {vi ? meta.mediumVi : meta.medium}
                     </span>
                     <span className="ink-font-display shrink-0 whitespace-nowrap text-xs font-bold text-[var(--ink-accent)]">
@@ -381,8 +384,8 @@ export function OverviewSection({
         {/* Dedicated Chalk Light vs Chalk Dark Side-by-Side Proof */}
         <div className="grid grid-cols-1 gap-5 pt-2 md:grid-cols-2">
           <InkwellProvider target="self" theme="chalk" mode="light" className="ink-frame p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="space-y-1">
+            <div className="flex flex-col items-start justify-between gap-3 sm:flex-row">
+              <div className="min-w-0 space-y-1">
                 <Badge variant="accent" className="text-[11px]">CHALK · LIGHT</Badge>
                 <h3 className="ink-font-display text-lg font-bold">
                   {vi ? "Phấn Sáng — Tường Đá Vôi Ấm" : "Chalk Light — Sunlit Limestone Plaster"}
@@ -396,6 +399,7 @@ export function OverviewSection({
               <Button
                 size="sm"
                 variant="primary"
+                className="shrink-0 self-start"
                 onClick={() => {
                   setTheme("chalk");
                   setMode("light");
@@ -407,8 +411,8 @@ export function OverviewSection({
           </InkwellProvider>
 
           <InkwellProvider target="self" theme="chalk" mode="dark" className="ink-frame p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="space-y-1">
+            <div className="flex flex-col items-start justify-between gap-3 sm:flex-row">
+              <div className="min-w-0 space-y-1">
                 <Badge variant="accent" className="text-[11px]">CHALK · DARK</Badge>
                 <h3 className="ink-font-display text-lg font-bold">
                   {vi ? "Phấn Tối — Bảng Xanh Rêu Cổ Điển" : "Chalk Dark — Classic Moss Blackboard"}
@@ -422,6 +426,7 @@ export function OverviewSection({
               <Button
                 size="sm"
                 variant="primary"
+                className="shrink-0 self-start"
                 onClick={() => {
                   setTheme("chalk");
                   setMode("dark");
@@ -432,6 +437,27 @@ export function OverviewSection({
             </div>
           </InkwellProvider>
         </div>
+      </section>
+
+      {/* New v2.4 Micro-Controls Spotlight (border-light editorial strip) */}
+      <section className="ink-well flex flex-col items-start justify-between gap-4 border border-dashed border-[var(--ink-border-subtle)] p-5 sm:flex-row sm:items-center sm:p-6">
+        <div className="min-w-0 space-y-1.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge variant="seal" className="ink-tabular text-[11px]">v2.4.0 · NEW</Badge>
+            <h2 className="ink-font-display text-xl font-bold text-[var(--ink-fg)]">
+              {vi ? "12 Micro-Components Thủ Công Mới" : "12 New Hand-Crafted Micro-Controls"}
+            </h2>
+          </div>
+          <p className="max-w-2xl text-xs leading-relaxed text-[var(--ink-muted)] sm:text-sm">
+            {vi
+              ? "SegmentedControl, NumberStepper, InkStatusDot, CopyField, InlineEdit, AvatarGroup, BrushRating, SketchSparkline, PigmentMeter, SealHoldConfirm, PigmentSwatchPicker và EmptyState."
+              : "SegmentedControl, NumberStepper, InkStatusDot, CopyField, InlineEdit, AvatarGroup, BrushRating, SketchSparkline, PigmentMeter, SealHoldConfirm, PigmentSwatchPicker, and EmptyState."}
+          </p>
+        </div>
+        <Button size="sm" variant="primary" className="shrink-0" onClick={() => onNavigate("/components")}>
+          <span>{vi ? "Xem 12 Component" : "Browse Micro-Controls"}</span>
+          <ArrowRightIcon size={14} />
+        </Button>
       </section>
 
       {/* Craft Pillars + Vietnamese Diacritics Proof */}
@@ -497,7 +523,7 @@ npx shadcn@latest add ${REGISTRY_BASE_URL}/woodblock-seal.json
             <CodeBlock
               language="bash"
               filename="@trungtien-org/inkwell-ui-cli (GitHub / local tarball — not yet on npmjs.org)"
-              code={`# Distributed via GitHub / local tarball (bundles 102 registry items & 8 AI skills offline)
+              code={`# Distributed via GitHub / local tarball (bundles 114 registry items & 8 AI skills offline)
 node packages/cli/dist/index.js init
 node packages/cli/dist/index.js list
 node packages/cli/dist/index.js add inkwell-provider sketch-box woodblock-seal
@@ -523,7 +549,7 @@ node packages/cli/dist/index.js skill install --all`}
             <CodeBlock
               language="tsx"
               filename="@trungtien-org/inkwell-ui (GitHub / local tarball — not yet published on npmjs.org)"
-              code={`// Currently distributed via GitHub or local npm pack tarball (v2.3.0)
+              code={`// Currently distributed via GitHub or local npm pack tarball (v2.4.0)
 import { InkwellProvider, SketchBox, WoodblockSeal, Button } from "@trungtien-org/inkwell-ui";
 // Use theme.css (no preflight) if your host app already imports Tailwind CSS v4:
 import "@trungtien-org/inkwell-ui/theme.css";`}

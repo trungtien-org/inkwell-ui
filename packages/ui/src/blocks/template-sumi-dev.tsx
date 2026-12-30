@@ -4,6 +4,7 @@
 import * as React from "react";
 import { Badge } from "../components/badge";
 import { Button } from "../components/button";
+import { SegmentedControl } from "../components/segmented-control";
 import { CheckIcon, FolderIcon, FountainPenIcon, PlayIcon, SparkleIcon, TerminalIcon } from "../icons";
 import { cn } from "../lib/cn";
 import { useInkwell } from "../provider/InkwellProvider";
@@ -77,8 +78,8 @@ const SUMI_FILES: SumiFile[] = [
     status: "new",
     pigmentLabelEn: "Pine · Sealed",
     pigmentLabelVi: "Tùng · Đã đóng ấn",
-    promptEn: "Verify zero relative ../ imports across all 102 shadcn registry JSON entries.",
-    promptVi: "Kiểm chứng 0 đường dẫn tương đối ../ trên toàn bộ 102 mục shadcn registry JSON.",
+    promptEn: "Verify zero relative ../ imports across all 114 shadcn registry JSON entries.",
+    promptVi: "Kiểm chứng 0 đường dẫn tương đối ../ trên toàn bộ 114 mục shadcn registry JSON.",
     noteEn: "All relative imports are rewritten to @/lib/inkwell/* during registry generation with 100% full HTTPS registryDependencies.",
     noteVi: "Mọi đường dẫn tương đối đều tự động chuyển sang @/lib/inkwell/* khi sinh registry cùng 100% URL HTTPS đầy đủ.",
     lines: [
@@ -121,7 +122,7 @@ export function TemplateSumiDevStudio({
             {vi ? "Xưởng Mã Thủy Mặc (Sumi Dev Studio)" : "Sumi Ink Dev Studio"}
           </span>
           <Badge variant="wash" className="ink-font-mono py-0 text-[11px]">
-            feat/v2.3-sumi
+            feat/v2.4-sumi
           </Badge>
           <Badge variant="default" className="ink-font-mono py-0 text-[11px]">
             {theme} · {mode}
@@ -129,26 +130,19 @@ export function TemplateSumiDevStudio({
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          <Button
+          <SegmentedControl
             size="sm"
-            variant={viewMode === "code" ? "primary" : "outline"}
-            onClick={() => {
+            aria-label={vi ? "Chế độ xem mã" : "Code view mode"}
+            value={viewMode}
+            onValueChange={(next) => {
               playSound("page");
-              setViewMode("code");
+              setViewMode(next);
             }}
-          >
-            {vi ? "Mã nguồn" : "Editor"}
-          </Button>
-          <Button
-            size="sm"
-            variant={viewMode === "diff" ? "primary" : "outline"}
-            onClick={() => {
-              playSound("page");
-              setViewMode("diff");
-            }}
-          >
-            {vi ? "So sánh Diff" : "Ink Diff"}
-          </Button>
+            options={[
+              { value: "code", label: vi ? "Mã nguồn" : "Editor" },
+              { value: "diff", label: vi ? "So sánh Diff" : "Ink Diff" },
+            ]}
+          />
           <Button
             size="sm"
             variant={zenMode ? "secondary" : "ghost"}
@@ -199,8 +193,8 @@ export function TemplateSumiDevStudio({
                       className={cn(
                         "relative flex w-full cursor-pointer items-center justify-between gap-2 px-2.5 py-2 text-left text-xs transition-[background-color,color,border-color] [border-radius:var(--ink-radius-sm)]",
                         active
-                          ? "border border-[var(--ink-border)] bg-[var(--ink-surface)] pl-3.5 font-semibold text-[var(--ink-fg)]"
-                          : "border border-transparent text-[var(--ink-muted)] hover:bg-[var(--ink-paper-tint)] hover:text-[var(--ink-fg)]",
+                          ? "bg-[var(--ink-surface)] pl-3.5 font-semibold text-[var(--ink-fg)]"
+                          : "text-[var(--ink-muted)] hover:bg-[var(--ink-paper-tint)] hover:text-[var(--ink-fg)]",
                       )}
                     >
                       {active ? (
@@ -253,8 +247,8 @@ export function TemplateSumiDevStudio({
             <span>{vi ? activeFile.promptVi : activeFile.promptEn}</span>
           </div>
 
-          {/* Toned Paper Code Sheet with Left Vertical Brush Accent */}
-          <div className="ink-surface overflow-x-auto border-l-[3px] border-l-[var(--ink-border-strong)] bg-[var(--ink-surface-alt)]/55 p-3 ink-font-mono text-xs leading-6">
+          {/* Toned Paper Code Sheet with Left Vertical Brush Accent (no 4-side border stacking) */}
+          <div className="ink-well overflow-x-auto border-l-[3px] border-l-[var(--ink-border-strong)] p-3 ink-font-mono text-xs leading-6">
             {activeFile.lines
               .filter((line) => (viewMode === "diff" ? true : line.kind !== "del"))
               .map((line) => (
@@ -293,8 +287,8 @@ export function TemplateSumiDevStudio({
           <div className="mt-4 space-y-2.5 border-t border-dashed border-[var(--ink-border-subtle)] pt-3 text-xs">
             <div className="flex items-center justify-between">
               <span className="text-[var(--ink-muted)]">{vi ? "Registry Items" : "Registry Items"}</span>
-              <DoodleCircle seed="sumi-score" className="ink-font-mono text-[11px] font-bold text-[var(--ink-fg)]">
-                102/102
+              <DoodleCircle seed="sumi-score" className="ink-font-mono ink-tabular text-[11px] font-bold text-[var(--ink-fg)]">
+                114/114
               </DoodleCircle>
             </div>
             <div className="flex items-center justify-between">

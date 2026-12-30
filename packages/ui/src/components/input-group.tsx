@@ -45,7 +45,7 @@ export const InputGroupInput = React.forwardRef<
   <input
     ref={ref}
     className={cn(
-      "h-full w-full flex-1 bg-transparent px-3 text-sm text-[var(--ink-fg)] placeholder:text-[var(--ink-muted)] focus-visible:outline-2 focus-visible:outline-dashed focus-visible:outline-[var(--ink-ring)] disabled:cursor-not-allowed disabled:opacity-50",
+      "h-full w-full flex-1 bg-transparent px-3 text-base sm:text-sm text-[var(--ink-fg)] placeholder:text-[var(--ink-muted)] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-[var(--ink-ring)] focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
       className,
     )}
     {...props}

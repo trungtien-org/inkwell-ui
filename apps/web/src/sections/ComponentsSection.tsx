@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Badge, SearchInput, TooltipProvider } from "inkwell-ui";
+import { Badge, Button, EmptyState, SearchInput, TooltipProvider } from "inkwell-ui";
 import { ShowcaseCard } from "../components/ShowcaseCard";
 import { BLOCKS_SHOWCASE_ITEMS } from "../data/blocks-showcase";
 import { UI_SHOWCASE_ITEMS } from "../data/ui-showcase";
@@ -23,7 +23,9 @@ export function ComponentsSection({
       if (existing) existing.count += 1;
       else map.set(item.category, { label: item.category, labelVi: item.categoryVi, count: 1 });
     }
-    return Array.from(map.entries());
+    const entries = Array.from(map.entries());
+    entries.sort((a, b) => (a[0] === "Micro-Controls" ? -1 : b[0] === "Micro-Controls" ? 1 : 0));
+    return entries;
   }, []);
 
   const filtered = React.useMemo(() => {
@@ -48,15 +50,15 @@ export function ComponentsSection({
       <div className="space-y-7">
         {/* Header + Live Coverage Counter */}
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="space-y-1.5">
+          <div className="min-w-0 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="ink-font-display text-3xl font-bold">
-                {UI_SHOWCASE_ITEMS.length} Base UI Components (100% Live)
+                <span className="ink-tabular">{UI_SHOWCASE_ITEMS.length}</span> Base UI Components (100% Live)
               </h1>
-              <Badge variant="seal">
+              <Badge variant="seal" className="ink-tabular">
                 {UI_SHOWCASE_ITEMS.length} / {UI_SHOWCASE_ITEMS.length} {vi ? "UI đang chạy" : "UI live"}
               </Badge>
-              <Badge variant="wash">
+              <Badge variant="wash" className="ink-tabular">
                 {totalLive} / {totalLive} {vi ? "tổng mục live" : "total items live"}
               </Badge>
             </div>
@@ -73,7 +75,7 @@ export function ComponentsSection({
               onChange={(e) => setQuery(e.target.value)}
               onClear={() => setQuery("")}
               placeholder={vi ? "Tìm component..." : "Search components..."}
-              className="h-9 w-full"
+              className="h-9 w-full text-base sm:text-sm"
             />
           </div>
         </div>
@@ -84,7 +86,7 @@ export function ComponentsSection({
             type="button"
             aria-pressed={category === "All"}
             onClick={() => setCategory("All")}
-            className={`cursor-pointer border px-3 py-1 text-xs font-medium [border-radius:var(--ink-radius-pill)] ${
+            className={`ink-tabular ink-touch cursor-pointer border px-3 py-1 text-xs font-medium [border-radius:var(--ink-radius-pill)] ${
               category === "All"
                 ? "border-[var(--ink-border)] bg-[var(--ink-accent)] text-[var(--ink-accent-fg)]"
                 : "border-[var(--ink-border-subtle)] bg-[var(--ink-surface)] text-[var(--ink-muted)] hover:text-[var(--ink-fg)]"
@@ -98,7 +100,7 @@ export function ComponentsSection({
               type="button"
               aria-pressed={category === key}
               onClick={() => setCategory(key)}
-              className={`cursor-pointer border px-3 py-1 text-xs font-medium [border-radius:var(--ink-radius-pill)] ${
+              className={`ink-tabular ink-touch cursor-pointer border px-3 py-1 text-xs font-medium [border-radius:var(--ink-radius-pill)] ${
                 category === key
                   ? "border-[var(--ink-border)] bg-[var(--ink-accent)] text-[var(--ink-accent-fg)]"
                   : "border-[var(--ink-border-subtle)] bg-[var(--ink-surface)] text-[var(--ink-muted)] hover:text-[var(--ink-fg)]"
@@ -111,9 +113,26 @@ export function ComponentsSection({
 
         {/* Live Grid */}
         {filtered.length === 0 ? (
-          <div className="ink-frame p-8 text-center text-sm text-[var(--ink-muted)]">
-            {vi ? "Không tìm thấy component phù hợp." : "No matching components found."}
-          </div>
+          <EmptyState
+            title={vi ? "Trang giấy còn trắng" : "A fresh sheet of paper"}
+            description={
+              vi
+                ? "Không tìm thấy component khớp với bộ lọc hiện tại. Thử xóa từ khóa để xem lại đầy đủ."
+                : "No components match your current filter. Clear the search query to browse all items."
+            }
+            action={
+              <Button
+                size="sm"
+                variant="primary"
+                onClick={() => {
+                  setQuery("");
+                  setCategory("All");
+                }}
+              >
+                {vi ? "Xóa bộ lọc" : "Clear filters"}
+              </Button>
+            }
+          />
         ) : (
           <div className="grid grid-flow-dense grid-cols-1 gap-7 lg:grid-cols-2">
             {filtered.map((item) => (

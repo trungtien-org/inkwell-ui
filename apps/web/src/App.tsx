@@ -11,6 +11,7 @@ import {
   Kbd,
   MoonIcon,
   SearchIcon,
+  SegmentedControl,
   SoundOffIcon,
   SunIcon,
   ToastProvider,
@@ -45,6 +46,17 @@ const NAV_ITEMS: { key: NavRouteKey; path: string }[] = [
   { key: "docs", path: "/docs" },
   { key: "releases", path: "/releases" },
 ];
+
+const SHORT_MEDIUM_LABELS: Record<
+  "ink" | "draft" | "watercolor" | "woodblock" | "chalk",
+  { en: string; vi: string }
+> = {
+  ink: { en: "Ink", vi: "Mực" },
+  draft: { en: "Draft", vi: "Phác thảo" },
+  watercolor: { en: "Wash", vi: "Màu nước" },
+  woodblock: { en: "Woodcut", vi: "Đông Hồ" },
+  chalk: { en: "Chalk", vi: "Phấn" },
+};
 
 function isNavActive(route: AppRoute, key: NavRouteKey): boolean {
   if (route.name === key) return true;
@@ -164,7 +176,7 @@ function ShowcaseShell({
   );
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-[100svh] min-h-[100dvh] flex-col">
       {/* Skip-to-Content Link for Keyboard Accessibility */}
       <a
         href="#main-content"
@@ -173,10 +185,10 @@ function ShowcaseShell({
         {t.skipToContent}
       </a>
 
-      {/* Sticky Sketchbook Top Bar */}
+      {/* Sticky Sketchbook Top Bar — compact <=136px on mobile 390px */}
       <header className="sticky top-0 z-40 border-b-[length:var(--ink-stroke-width)] [border-bottom-style:var(--ink-frame-border-style)] border-[var(--ink-border)] bg-[var(--ink-bg)]/95 backdrop-blur-sm">
-        <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 xl:flex-nowrap">
+        <div className="mx-auto max-w-7xl px-3 py-2 sm:px-6 sm:py-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 xl:flex-nowrap">
             {/* Brand */}
             <button
               type="button"
@@ -184,16 +196,16 @@ function ShowcaseShell({
                 playSound("page");
                 navigate("/");
               }}
-              className="flex cursor-pointer items-center gap-2.5 text-left"
+              className="flex shrink-0 cursor-pointer items-center gap-2 text-left"
             >
-              <span className="inline-flex h-9 w-9 items-center justify-center border-[length:var(--ink-stroke-width)] border-[var(--ink-border)] bg-[var(--ink-accent)] text-[var(--ink-accent-fg)] [border-radius:var(--ink-radius-sm)] shadow-[2px_2px_0_var(--ink-shadow-color)]">
-                <FountainPenIcon size={18} />
+              <span className="inline-flex h-8 w-8 items-center justify-center border-[length:var(--ink-stroke-width)] border-[var(--ink-border)] bg-[var(--ink-accent)] text-[var(--ink-accent-fg)] [border-radius:var(--ink-radius-sm)] shadow-[2px_2px_0_var(--ink-shadow-color)] sm:h-9 sm:w-9">
+                <FountainPenIcon size={16} />
               </span>
               <div>
-                <div className="ink-font-display text-lg font-bold leading-none text-[var(--ink-fg)]">
+                <div className="ink-font-display text-base font-bold leading-none text-[var(--ink-fg)] sm:text-lg">
                   inkwell-ui
                 </div>
-                <div className="ink-font-hand text-xs text-[var(--ink-muted)]">
+                <div className="ink-font-hand hidden text-xs text-[var(--ink-muted)] sm:block">
                   {t.brandSubtitle}
                 </div>
               </div>
@@ -203,7 +215,7 @@ function ShowcaseShell({
             <div className="relative order-3 w-full min-w-0 xl:order-2 xl:w-auto">
               <nav
                 aria-label="Primary"
-                className="flex items-center gap-0.5 overflow-x-auto pb-1 pr-6 xl:overflow-visible xl:pb-0 xl:pr-0"
+                className="flex items-center gap-0.5 overflow-x-auto pr-6 xl:overflow-visible xl:pr-0"
               >
                 {NAV_ITEMS.map((item) => {
                   const active = isNavActive(route, item.key);
@@ -216,9 +228,9 @@ function ShowcaseShell({
                         playSound("page");
                         navigate(item.path);
                       }}
-                      className={`ink-font-display shrink-0 cursor-pointer px-2 py-1 text-xs font-medium transition-[background-color,color,border-color] [border-radius:var(--ink-radius-sm)] ${
+                      className={`ink-font-display ink-touch shrink-0 cursor-pointer px-2 py-1 text-xs font-medium leading-none transition-[background-color,color] duration-[var(--ink-dur-fast)] ease-[var(--ink-ease-out)] [border-radius:var(--ink-radius-sm)] min-h-[30px] sm:min-h-[32px] ${
                         active
-                          ? "border border-[var(--ink-border)] bg-[var(--ink-accent)] text-[var(--ink-accent-fg)] shadow-[2px_2px_0_var(--ink-shadow-color)]"
+                          ? "bg-[var(--ink-accent)] text-[var(--ink-accent-fg)]"
                           : "text-[var(--ink-muted)] hover:bg-[var(--ink-paper-tint)] hover:text-[var(--ink-fg)]"
                       }`}
                     >
@@ -229,47 +241,45 @@ function ShowcaseShell({
               </nav>
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-0 right-0 bottom-1 w-8 bg-gradient-to-l from-[var(--ink-bg)] to-transparent xl:hidden"
+                className="pointer-events-none absolute top-0 right-0 bottom-0 w-7 bg-gradient-to-l from-[var(--ink-bg)] to-transparent xl:hidden"
               />
             </div>
 
-            {/* Utility Controls (Search available on Mobile 390px too!) */}
-            <div className="order-2 flex items-center gap-1.5 xl:order-3">
-              <Button
-                size="sm"
-                variant="outline"
+            {/* Minimal Utility Controls (low border weight) */}
+            <div className="order-2 flex shrink-0 items-center gap-1 xl:order-3">
+              <button
+                type="button"
                 onClick={() => setCmdOpen(true)}
                 aria-label={vi ? "Mở tìm kiếm nhanh" : "Open quick search"}
                 title={vi ? "Tìm kiếm (⌘K)" : "Search (⌘K)"}
+                className="ink-touch inline-flex h-8 cursor-pointer items-center gap-1.5 border border-[var(--ink-border-subtle)] bg-[var(--ink-surface)] px-2.5 text-xs text-[var(--ink-fg)] [border-radius:var(--ink-radius-sm)] hover:bg-[var(--ink-surface-alt)]"
               >
-                <SearchIcon size={14} />
+                <SearchIcon size={14} aria-hidden="true" />
                 <Kbd className="hidden sm:inline-flex">⌘K</Kbd>
-              </Button>
+              </button>
 
-              <Button
-                size="sm"
-                variant="outline"
+              <button
+                type="button"
                 onClick={cycleRoughness}
                 title={vi ? "Đổi độ phóng khoáng nét vẽ" : "Cycle stroke roughness"}
-                className="hidden md:inline-flex"
+                className="hidden h-8 cursor-pointer items-center border border-transparent px-2 text-xs font-medium text-[var(--ink-muted)] [border-radius:var(--ink-radius-sm)] hover:border-[var(--ink-border-subtle)] hover:text-[var(--ink-fg)] md:inline-flex"
               >
                 {t.roughnessLabels[roughness]}
-              </Button>
+              </button>
 
-              <Button
-                size="icon"
-                variant="outline"
+              <button
+                type="button"
                 aria-pressed={sound}
                 onClick={() => setSound(!sound)}
                 aria-label={sound ? "Mute paper foley" : "Enable paper foley"}
                 title={sound ? "Sound On" : "Sound Off"}
+                className="hidden h-8 w-8 cursor-pointer items-center justify-center border border-transparent text-[var(--ink-muted)] [border-radius:var(--ink-radius-sm)] hover:border-[var(--ink-border-subtle)] hover:text-[var(--ink-fg)] sm:inline-flex"
               >
-                {sound ? <VolumeIcon size={16} /> : <SoundOffIcon size={16} />}
-              </Button>
+                {sound ? <VolumeIcon size={15} aria-hidden="true" /> : <SoundOffIcon size={15} aria-hidden="true" />}
+              </button>
 
-              <Button
-                size="icon"
-                variant="outline"
+              <button
+                type="button"
                 aria-pressed={mode === "dark"}
                 onClick={() => {
                   toggleMode();
@@ -277,9 +287,10 @@ function ShowcaseShell({
                 }}
                 aria-label={mode === "light" ? "Switch to dark mode" : "Switch to light mode"}
                 title={mode === "light" ? "Dark Mode" : "Light Mode"}
+                className="ink-touch inline-flex h-8 w-8 cursor-pointer items-center justify-center border border-[var(--ink-border-subtle)] bg-[var(--ink-surface)] text-[var(--ink-fg)] [border-radius:var(--ink-radius-sm)] hover:bg-[var(--ink-surface-alt)]"
               >
-                {mode === "light" ? <MoonIcon size={16} /> : <SunIcon size={16} />}
-              </Button>
+                {mode === "light" ? <MoonIcon size={15} aria-hidden="true" /> : <SunIcon size={15} aria-hidden="true" />}
+              </button>
 
               <Button
                 size="sm"
@@ -289,19 +300,31 @@ function ShowcaseShell({
                   playSound("page");
                 }}
                 aria-label="Toggle language"
+                className="h-8 px-2.5 text-xs"
               >
-                <GlobeIcon size={14} />
+                <GlobeIcon size={13} aria-hidden="true" />
                 <span>{locale === "en" ? "VI" : "EN"}</span>
               </Button>
             </div>
           </div>
 
-          {/* 5 Art Mediums Quick Switcher Strip */}
-          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-dashed border-[var(--ink-border-subtle)] pt-2">
-            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={vi ? "Chọn chất liệu hội họa" : "Select art medium"}>
+          {/* 5 Art Mediums Quick Switcher Strip: 1-line scroll on mobile, SegmentedControl on xl+ */}
+          <div className="mt-1.5 flex items-center justify-between gap-2 border-t border-dashed border-[var(--ink-border-subtle)] pt-1.5 sm:mt-2 sm:pt-2">
+            {/* Mobile & tablet: compact single-row horizontal scroll (never wraps to 3 rows!) */}
+            <div
+              className="flex flex-nowrap items-center gap-1 overflow-x-auto xl:hidden"
+              role="group"
+              aria-label={vi ? "Chọn chất liệu hội họa" : "Select art medium"}
+            >
               {INKWELL_THEMES.map((id) => {
                 const meta = INKWELL_THEME_META[id];
                 const active = theme === id;
+                const swatch =
+                  id === "chalk"
+                    ? mode === "dark"
+                      ? "#162921"
+                      : "#1c5c58"
+                    : meta.swatches.accent;
                 return (
                   <button
                     key={id}
@@ -311,28 +334,56 @@ function ShowcaseShell({
                       setTheme(id);
                       playSound();
                     }}
-                    className={`inline-flex cursor-pointer items-center gap-1.5 px-2.5 py-1 text-xs font-medium transition-[background-color,color,border-color] [border-radius:var(--ink-radius-pill)] ${
+                    className={`ink-touch inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap px-2.5 text-xs font-medium [border-radius:var(--ink-radius-pill)] ${
                       active
-                        ? "border border-[var(--ink-border)] bg-[var(--ink-surface)] font-semibold text-[var(--ink-fg)] shadow-[2px_2px_0_var(--ink-shadow-color)]"
-                        : "border border-transparent text-[var(--ink-muted)] hover:border-[var(--ink-border-subtle)] hover:text-[var(--ink-fg)]"
+                        ? "bg-[var(--ink-accent)] text-[var(--ink-accent-fg)]"
+                        : "text-[var(--ink-muted)] hover:bg-[var(--ink-paper-tint)] hover:text-[var(--ink-fg)]"
                     }`}
                   >
                     <span
-                      className="h-2.5 w-2.5 rounded-full border border-[var(--ink-border)]"
-                      style={{
-                        backgroundColor:
-                          id === "chalk"
-                            ? mode === "dark"
-                              ? "#162921"
-                              : "#1c5c58"
-                            : meta.swatches.accent,
-                      }}
+                      aria-hidden="true"
+                      className="h-2 w-2 rounded-full ring-1 ring-current/40"
+                      style={{ backgroundColor: swatch }}
                     />
-                    <span>{vi ? meta.nameVi : meta.name}</span>
+                    <span className="sm:hidden">{SHORT_MEDIUM_LABELS[id][locale]}</span>
+                    <span className="hidden sm:inline">{vi ? meta.nameVi : meta.name}</span>
                   </button>
                 );
               })}
             </div>
+
+            {/* Desktop: showcase Wave 6 sliding SegmentedControl */}
+            <div className="hidden xl:block">
+              <SegmentedControl
+                size="sm"
+                aria-label={vi ? "Chọn chất liệu hội họa" : "Select art medium"}
+                value={theme}
+                onValueChange={(next) => {
+                  setTheme(next);
+                  playSound();
+                }}
+                options={INKWELL_THEMES.map((id) => {
+                  const meta = INKWELL_THEME_META[id];
+                  const swatch =
+                    id === "chalk"
+                      ? mode === "dark"
+                        ? "#162921"
+                        : "#1c5c58"
+                      : meta.swatches.accent;
+                  return {
+                    value: id,
+                    label: vi ? meta.nameVi : meta.name,
+                    icon: (
+                      <span
+                        className="h-2.5 w-2.5 rounded-full ring-1 ring-current/40"
+                        style={{ backgroundColor: swatch }}
+                      />
+                    ),
+                  };
+                })}
+              />
+            </div>
+
             <span className="ink-font-mono hidden text-[11px] text-[var(--ink-muted)] xl:inline">
               data-inkwell-theme="{theme}" · mode="{mode}"
             </span>

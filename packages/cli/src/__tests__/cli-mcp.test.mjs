@@ -11,7 +11,7 @@ const ROOT = path.resolve(__dirname, "../../../..");
 const CLI_BIN = path.join(ROOT, "packages/cli/dist/index.js");
 
 describe("@trungtien-org/inkwell-ui-cli & standalone MCP server", () => {
-  it("lists 102+ registry items and 8 skills completely OUTSIDE the monorepo (cwd = os.tmpdir())", () => {
+  it("lists 114+ registry items and 8 skills completely OUTSIDE the monorepo (cwd = os.tmpdir())", () => {
     const outsideDir = fs.mkdtempSync(path.join(os.tmpdir(), "inkwell-outside-"));
     try {
       const listRes = spawnSync(process.execPath, [CLI_BIN, "list"], {
@@ -19,7 +19,7 @@ describe("@trungtien-org/inkwell-ui-cli & standalone MCP server", () => {
         encoding: "utf8",
       });
       assert.equal(listRes.status, 0, listRes.stderr);
-      assert.match(listRes.stdout, /Inkwell UI Registry v2\.3\.0/);
+      assert.match(listRes.stdout, /Inkwell UI Registry v2\.4\.0/);
       assert.match(listRes.stdout, /template-sumi-dev/);
       assert.match(listRes.stdout, /woodblock-seal/);
 
@@ -28,7 +28,7 @@ describe("@trungtien-org/inkwell-ui-cli & standalone MCP server", () => {
         encoding: "utf8",
       });
       assert.equal(skillRes.status, 0, skillRes.stderr);
-      assert.match(skillRes.stdout, /Inkwell UI AI Skills v2\.3\.0 \(8\)/);
+      assert.match(skillRes.stdout, /Inkwell UI AI Skills v2\.4\.0 \(8\)/);
       assert.match(skillRes.stdout, /ink-dong-ho-woodblock/);
     } finally {
       fs.rmSync(outsideDir, { recursive: true, force: true });
@@ -120,13 +120,13 @@ describe("@trungtien-org/inkwell-ui-cli & standalone MCP server", () => {
       const lines = res.stdout.trim().split("\n").map((l) => JSON.parse(l));
       assert.equal(lines.length, 6);
       assert.equal(lines[0].result.serverInfo.name, "inkwell-ui-mcp");
-      assert.equal(lines[0].result.serverInfo.version, "2.3.0");
+      assert.equal(lines[0].result.serverInfo.version, "2.4.0");
       assert.ok(lines[1].result.tools.length >= 8);
       assert.match(lines[2].result.content[0].text, /limestone/i);
       assert.match(lines[3].result.content[0].text, /template-sumi-dev/);
 
       const listed = JSON.parse(lines[4].result.content[0].text);
-      assert.ok(listed.count >= 102, `Expected >=102 registry items, got ${listed.count}`);
+      assert.ok(listed.count >= 114, `Expected >=114 registry items, got ${listed.count}`);
 
       const skills = JSON.parse(lines[5].result.content[0].text);
       assert.equal(skills.skills.length, 8, `Expected 8 skills outside repo, got ${skills.skills.length}`);

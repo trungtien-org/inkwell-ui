@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "inkwell-ui",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "homepage": "https://trungtien-org.github.io/inkwell-ui",
   "items": [
     {
@@ -223,6 +223,27 @@
       ]
     },
     {
+      "name": "avatar-group",
+      "type": "registry:ui",
+      "title": "AvatarGroup",
+      "description": "Overlapping hand-ringed artist portraits and seal monograms with accessible +N overflow pill.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/inkwell-ui/r/avatar.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
+      ],
+      "files": [
+        {
+          "path": "inkwell/avatar-group.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/avatar-group.tsx"
+        }
+      ]
+    },
+    {
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
@@ -431,6 +452,27 @@
       ]
     },
     {
+      "name": "color-swatch-picker",
+      "type": "registry:ui",
+      "title": "PigmentSwatchPicker",
+      "description": "Compact accessible mineral pigment & ink color swatch picker with hand-dabbed shapes, arrow-key navigation, and optional hex readout.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
+      ],
+      "files": [
+        {
+          "path": "inkwell/color-swatch-picker.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/color-swatch-picker.tsx"
+        }
+      ]
+    },
+    {
       "name": "combobox",
       "type": "registry:ui",
       "title": "Combobox",
@@ -469,6 +511,27 @@
           "path": "inkwell/context-menu.tsx",
           "type": "registry:ui",
           "target": "src/components/ui/inkwell/context-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "copy-field",
+      "type": "registry:ui",
+      "title": "CopyField",
+      "description": "One-tap hand-drawn copyable field for install commands or artwork IDs with calligraphic checkmark feedback.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
+      ],
+      "files": [
+        {
+          "path": "inkwell/copy-field.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/copy-field.tsx"
         }
       ]
     },
@@ -562,6 +625,26 @@
       ]
     },
     {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "EmptyState",
+      "description": "Quiet hand-drawn blank sheet empty state with optional organic illustration, guidance copy, and primary/secondary actions.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
+      ],
+      "files": [
+        {
+          "path": "inkwell/empty-state.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/empty-state.tsx"
+        }
+      ]
+    },
+    {
       "name": "file-dropzone",
       "type": "registry:ui",
       "title": "FileDropzone",
@@ -607,6 +690,27 @@
       ]
     },
     {
+      "name": "hold-to-confirm",
+      "type": "registry:ui",
+      "title": "SealHoldConfirm",
+      "description": "High-stakes vermilion seal press-and-hold confirmation control with linear progress wash, early-cancel snapback, and keyboard confirmation fallback.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
+      ],
+      "files": [
+        {
+          "path": "inkwell/hold-to-confirm.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/hold-to-confirm.tsx"
+        }
+      ]
+    },
+    {
       "name": "hover-card",
       "type": "registry:ui",
       "title": "HoverCard",
@@ -623,6 +727,27 @@
           "path": "inkwell/hover-card.tsx",
           "type": "registry:ui",
           "target": "src/components/ui/inkwell/hover-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "InlineEdit",
+      "description": "Click-to-edit inline sketchbook text field with ruled underline, Enter commit, and Escape cancel.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
+      ],
+      "files": [
+        {
+          "path": "inkwell/inline-edit.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/inline-edit.tsx"
         }
       ]
     },
@@ -723,6 +848,47 @@
           "path": "inkwell/layout-primitives.tsx",
           "type": "registry:ui",
           "target": "src/components/ui/inkwell/layout-primitives.tsx"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "PigmentMeter",
+      "description": "Accessible pigment & capacity meter with 3 threshold zones (low/optimum/high), hachure/wash fill, and tabular readout.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
+      ],
+      "files": [
+        {
+          "path": "inkwell/meter.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "number-stepper",
+      "type": "registry:ui",
+      "title": "NumberStepper",
+      "description": "Tactile hand-drawn numeric stepper for brush size, copies, or opacity with tabular numerals and min/max bounds.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
+      ],
+      "files": [
+        {
+          "path": "inkwell/number-stepper.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/number-stepper.tsx"
         }
       ]
     },
@@ -831,6 +997,26 @@
       ]
     },
     {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "BrushRating",
+      "description": "Accessible 1-5 hand-drawn star or seal rating control with keyboard arrow navigation and live value readout.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
+      ],
+      "files": [
+        {
+          "path": "inkwell/rating.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/rating.tsx"
+        }
+      ]
+    },
+    {
       "name": "resizable",
       "type": "registry:ui",
       "title": "Resizable",
@@ -889,6 +1075,26 @@
           "path": "inkwell/secret-field.tsx",
           "type": "registry:ui",
           "target": "src/components/ui/inkwell/secret-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "SegmentedControl",
+      "description": "Hand-drawn sliding segmented control with GPU transform brush indicator across all 5 art mediums.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
+      ],
+      "files": [
+        {
+          "path": "inkwell/segmented-control.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/segmented-control.tsx"
         }
       ]
     },
@@ -998,6 +1204,26 @@
       ]
     },
     {
+      "name": "sparkline",
+      "type": "registry:ui",
+      "title": "SketchSparkline",
+      "description": "Zero-dependency hand-drawn SVG mini sparkline chart with deterministic bowing, subtle wash fill, and interactive tabular hover readout.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
+      ],
+      "files": [
+        {
+          "path": "inkwell/sparkline.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/sparkline.tsx"
+        }
+      ]
+    },
+    {
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
@@ -1014,6 +1240,26 @@
           "path": "inkwell/spinner.tsx",
           "type": "registry:ui",
           "target": "src/components/ui/inkwell/spinner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status-dot",
+      "type": "registry:ui",
+      "title": "InkStatusDot",
+      "description": "Organic ink-drop and mineral seal status dot with 5 semantic tones and reduced-motion-safe pulse.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json"
+      ],
+      "files": [
+        {
+          "path": "inkwell/status-dot.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/inkwell/status-dot.tsx"
         }
       ]
     },
@@ -2100,6 +2346,7 @@
         "https://trungtien-org.github.io/inkwell-ui/r/doodle-annotations.json",
         "https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json",
         "https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json",
+        "https://trungtien-org.github.io/inkwell-ui/r/segmented-control.json",
         "https://trungtien-org.github.io/inkwell-ui/r/woodblock-seal.json"
       ],
       "files": [

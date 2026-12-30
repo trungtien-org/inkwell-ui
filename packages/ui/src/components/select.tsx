@@ -18,7 +18,7 @@ export function SelectTrigger({
   return (
     <BaseSelect.Trigger
       className={cn(
-        "ink-inset ink-interactive inline-flex h-10 w-full items-center justify-between gap-2 px-3.5 text-left text-sm text-[var(--ink-fg)]",
+        "ink-inset ink-interactive inline-flex h-10 w-full items-center justify-between gap-2 px-3.5 text-left text-base sm:text-sm text-[var(--ink-fg)]",
         "data-[popup-open]:border-[var(--ink-accent)] data-[disabled]:opacity-50",
         className,
       )}

@@ -30,7 +30,7 @@ export function TemplatesSection({ locale }: { locale: Locale }) {
       </div>
 
       <Tabs defaultValue="sumi">
-        <TabsList>
+        <TabsList className="w-fit max-w-full overflow-x-auto">
           <TabsTrigger value="sumi">
             {vi ? "1. Xưởng Mã Thủy Mặc (Sumi Dev)" : "1. Sumi Ink Dev Studio"}
           </TabsTrigger>

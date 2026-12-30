@@ -1,4 +1,4 @@
-# Inkwell UI (v2.3.0)
+# Inkwell UI (v2.4.0)
 
 > Hand-drawn ink, architectural draft, watercolor, East Asian & Vietnamese Đông Hồ woodblock, and chalkboard UI library for React 19 & Tailwind CSS v4. Strictly non-pixel — built on deterministic sketchy SVG paths, SVG watercolor/woodblock filters, zero-asset foley Web Audio, and 65 hand-drawn organic icons.
 
@@ -46,13 +46,14 @@ Switch via `<InkwellProvider>` (`target="root"` or scoped `target="self"`):
 - **InkwellProvider, Sketch Engine & Foley Synth** (`inkwell-provider`): Context provider for switching 5 art mediums, light/dark modes, roughness (subtle/hand/expressive), reduced-motion aware animated strokes, deterministic sketchy geometry engine, SVG watercolor/woodblock filters, and zero-asset Web Audio foley. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/inkwell-provider.json`
 - **Hand-Drawn Ink Icons (65 organic SVG icons)** (`ink-icons`): 65 custom hand-drawn organic SVG icons (fountain pen, brush, lotus, bamboo, woodblock seal, compass, sketchbook, UI controls) with rounded calligraphic strokes. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/ink-icons.json`
 
-## Accessible Base UI Components (52)
+## Accessible Base UI Components (64)
 - **Accordion** (`accordion`): Folded notebook accordion powered by Base UI. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/accordion.json`
 - **ActionButton & HoldButton** (`action-button`): Stateful ink action button (idle -> loading -> success/error) and tactile press-and-hold HoldButton that fills its organic frame with ink or watercolor wash. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/action-button.json`
 - **AlertDialog** (`alert-dialog`): Accessible confirmation alert dialog powered by Base UI. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/alert-dialog.json`
 - **Alert** (`alert`): Illustrated paper callout alert with pigment wash and left calligraphic bar. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/alert.json`
 - **AnimatedNumber & Countdown** (`animated-number`): Smooth hand-drawn tabular number ticker and 4-frame sketchbook countdown display. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/animated-number.json`
 - **AnnouncementBar** (`announcement-bar`): Hand-drawn wavy-bordered announcement banner with tone washes, countdown pill, CTA, and dismiss control. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/announcement-bar.json`
+- **AvatarGroup** (`avatar-group`): Overlapping hand-ringed artist portraits and seal monograms with accessible +N overflow pill. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/avatar-group.json`
 - **Avatar** (`avatar`): Organic hand-ringed avatar portrait with optional wax-seal status indicator. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/avatar.json`
 - **Badge** (`badge`): Hand-stamped badge and watercolor tag pill. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/badge.json`
 - **Breadcrumb** (`breadcrumb`): Hand-drawn breadcrumb trail with organic chevron separators. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/breadcrumb.json`
@@ -63,34 +64,45 @@ Switch via `<InkwellProvider>` (`target="root"` or scoped `target="self"`):
 - **Checkbox** (`checkbox`): Accessible hand-drawn checkbox powered by Base UI with an animated calligraphic checkmark. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/checkbox.json`
 - **CodeBlock** (`code-block`): Editorial sketchbook code snippet block with one-click copy and ruled left margin. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/code-block.json`
 - **Collapsible** (`collapsible`): Hand-folded collapsible sketchbook section powered by Base UI. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/collapsible.json`
+- **PigmentSwatchPicker** (`color-swatch-picker`): Compact accessible mineral pigment & ink color swatch picker with hand-dabbed shapes, arrow-key navigation, and optional hex readout. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/color-swatch-picker.json`
 - **Combobox** (`combobox`): Searchable single or multi-select sketchbook combobox with grouped options, watercolor tag chips, clear button, and keyboard navigation. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/combobox.json`
 - **ContextMenu & Menubar** (`context-menu`): Right-click ink-framed context menu and classic sketchbook studio Menubar with keyboard shortcuts, checkable items, and destructive actions. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/context-menu.json`
+- **CopyField** (`copy-field`): One-tap hand-drawn copyable field for install commands or artwork IDs with calligraphic checkmark feedback. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/copy-field.json`
 - **DatePicker** (`date-picker`): Hand-drawn date picker combining a sketchbook trigger, Base UI popover, and interactive Calendar with Today & Clear shortcuts. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/date-picker.json`
 - **Dialog** (`dialog`): Accessible hand-framed modal dialog powered by Base UI. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/dialog.json`
 - **Drawer** (`drawer`): Pull-up bottom or slide-in side sketchbook paper drawer with hand-stitched handle, backdrop, and keyboard Escape dismiss. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/drawer.json`
 - **DropdownMenu** (`dropdown-menu`): Hand-framed context and action dropdown menu powered by Base UI. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/dropdown-menu.json`
+- **EmptyState** (`empty-state`): Quiet hand-drawn blank sheet empty state with optional organic illustration, guidance copy, and primary/secondary actions. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/empty-state.json`
 - **FileDropzone** (`file-dropzone`): Hand-drawn dashed SVG artwork & file dropzone with drag states, size/format validation, file chips, and removal. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/file-dropzone.json`
 - **FormField, PasswordInput, SearchInput & NumberInput** (`form-field`): Accessible form field wrapper with hand-drawn error notes, plus PasswordInput, SearchInput, and tactile stepper NumberInput. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/form-field.json`
+- **SealHoldConfirm** (`hold-to-confirm`): High-stakes vermilion seal press-and-hold confirmation control with linear progress wash, early-cancel snapback, and keyboard confirmation fallback. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/hold-to-confirm.json`
 - **HoverCard** (`hover-card`): Floating sketchbook margin-note preview card shown on hover or keyboard focus. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/hover-card.json`
+- **InlineEdit** (`inline-edit`): Click-to-edit inline sketchbook text field with ruled underline, Enter commit, and Escape cancel. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/inline-edit.json`
 - **InputGroup** (`input-group`): Unified hand-drawn input frame combining leading/trailing organic icons, text prefixes, units, and action buttons. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/input-group.json`
 - **Input** (`input`): Hand-drawn text input with sketchbook frame or ruled notebook underline variants. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/input.json`
 - **Kbd** (`kbd`): Letterpress stamped keyboard shortcut keycap. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/kbd.json`
 - **Label** (`label`): Form label styled in clean Vietnamese-ready editorial typography. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/label.json`
 - **Layout & Marker Primitives** (`layout-primitives`): AspectRatio frame, ornamental hand-drawn PaperDivider, and circled/boxed InkMarker emphasis primitives. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/layout-primitives.json`
+- **PigmentMeter** (`meter`): Accessible pigment & capacity meter with 3 threshold zones (low/optimum/high), hachure/wash fill, and tabular readout. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/meter.json`
+- **NumberStepper** (`number-stepper`): Tactile hand-drawn numeric stepper for brush size, copies, or opacity with tabular numerals and min/max bounds. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/number-stepper.json`
 - **OtpInput** (`otp-input`): 6-slot hand-ruled verification code input with paste distribution, auto-advance, arrow navigation, and optional masking. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/otp-input.json`
 - **Pagination** (`pagination`): Sketchbook page-number navigator with hand-circled active page. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/pagination.json`
 - **Popover** (`popover`): Hand-drawn floating paper popover powered by Base UI. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/popover.json`
 - **Progress** (`progress`): Hand-drawn progress bar with diagonal hachure or watercolor pigment fill powered by Base UI. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/progress.json`
 - **RadioGroup** (`radio-group`): Accessible hand-circled radio buttons powered by Base UI. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/radio-group.json`
+- **BrushRating** (`rating`): Accessible 1-5 hand-drawn star or seal rating control with keyboard arrow navigation and live value readout. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/rating.json`
 - **Resizable** (`resizable`): Interactive notebook-spine resizable split panels with pointer drag and keyboard arrow adjustment. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/resizable.json`
 - **ScrollArea** (`scroll-area`): Sketchbook paper scroll container with subtle hand-inked scrollbar styling and optional top/bottom fade. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/scroll-area.json`
 - **SecretField** (`secret-field`): Masked sketchbook secret / API key field with ink reveal toggle and one-click copy confirmation. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/secret-field.json`
+- **SegmentedControl** (`segmented-control`): Hand-drawn sliding segmented control with GPU transform brush indicator across all 5 art mediums. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/segmented-control.json`
 - **Select** (`select`): Accessible sketchbook dropdown select built with Base UI. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/select.json`
 - **Separator** (`separator`): Deterministic hand-drawn SVG divider line. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/separator.json`
 - **Sheet** (`sheet`): Slide-over sketchbook drawer built on Base UI Dialog. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/sheet.json`
 - **Skeleton** (`skeleton`): Soft hatched sketchbook loading placeholder. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/skeleton.json`
 - **Slider** (`slider`): Hand-drawn track slider with ink-pebble thumb powered by Base UI. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/slider.json`
+- **SketchSparkline** (`sparkline`): Zero-dependency hand-drawn SVG mini sparkline chart with deterministic bowing, subtle wash fill, and interactive tabular hover readout. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/sparkline.json`
 - **Spinner** (`spinner`): Calligraphic ink-brush circle spinner respecting reduced motion. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/spinner.json`
+- **InkStatusDot** (`status-dot`): Organic ink-drop and mineral seal status dot with 5 semantic tones and reduced-motion-safe pulse. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/status-dot.json`
 - **Switch** (`switch`): Hand-drawn toggle switch with organic pebble thumb powered by Base UI. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/switch.json`
 - **Table** (`table`): Hand-ruled sketchbook ledger table primitives (Table, Header, Body, Footer, Row, Head, Cell, Caption). — Registry: `https://trungtien-org.github.io/inkwell-ui/r/table.json`
 - **Tabs** (`tabs`): Accessible sketchbook tabs powered by Base UI with hand-drawn active tab accents. — Registry: `https://trungtien-org.github.io/inkwell-ui/r/tabs.json`

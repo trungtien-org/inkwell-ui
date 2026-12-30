@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Badge, SearchInput, TooltipProvider } from "inkwell-ui";
+import { Badge, Button, EmptyState, SearchInput, TooltipProvider } from "inkwell-ui";
 import { ShowcaseCard } from "../components/ShowcaseCard";
 import { BLOCKS_SHOWCASE_ITEMS } from "../data/blocks-showcase";
 import { UI_SHOWCASE_ITEMS } from "../data/ui-showcase";
@@ -55,11 +55,11 @@ export function BlocksSection({
                   ? `${BLOCKS_SHOWCASE_ITEMS.length} Khối Minh Họa, App, AI & Studios`
                   : `${BLOCKS_SHOWCASE_ITEMS.length} Illustrated App, Data, AI & Studio Blocks`}
               </h1>
-              <Badge variant="seal">
+              <Badge variant="seal" className="ink-tabular">
                 {BLOCKS_SHOWCASE_ITEMS.length} / {BLOCKS_SHOWCASE_ITEMS.length}{" "}
                 {vi ? "blocks đang chạy" : "blocks live"}
               </Badge>
-              <Badge variant="wash">
+              <Badge variant="wash" className="ink-tabular">
                 {totalLive} / {totalLive} {vi ? "tổng mục live" : "total items live"}
               </Badge>
             </div>
@@ -76,7 +76,7 @@ export function BlocksSection({
               onChange={(e) => setQuery(e.target.value)}
               onClear={() => setQuery("")}
               placeholder={vi ? "Tìm khối minh họa..." : "Search blocks..."}
-              className="h-9 w-full"
+              className="h-9 w-full text-base sm:text-sm"
             />
           </div>
         </div>
@@ -114,9 +114,26 @@ export function BlocksSection({
 
         {/* Live Grid */}
         {filtered.length === 0 ? (
-          <div className="ink-frame p-8 text-center text-sm text-[var(--ink-muted)]">
-            {vi ? "Không tìm thấy khối minh họa phù hợp." : "No matching blocks found."}
-          </div>
+          <EmptyState
+            title={vi ? "Trang giấy còn trắng" : "A fresh sheet of paper"}
+            description={
+              vi
+                ? "Không tìm thấy khối minh họa phù hợp. Hãy xóa bộ lọc để xem lại tất cả."
+                : "No blocks match your current filter. Clear the filter to browse all blocks."
+            }
+            action={
+              <Button
+                size="sm"
+                variant="primary"
+                onClick={() => {
+                  setQuery("");
+                  setCategory("All");
+                }}
+              >
+                {vi ? "Xóa bộ lọc" : "Clear filters"}
+              </Button>
+            }
+          />
         ) : (
           <div className="grid grid-flow-dense grid-cols-1 gap-7 lg:grid-cols-2">
             {filtered.map((item) => (

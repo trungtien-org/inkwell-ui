@@ -178,13 +178,40 @@ export function InkwellProvider({
     [sound, theme],
   );
 
+  const prevAppearanceRef = React.useRef<{ theme: InkwellTheme; mode: InkwellMode } | null>(null);
+
   React.useEffect(() => {
     if (target !== "root" || typeof document === "undefined") return;
     const root = document.documentElement;
+    const prev = prevAppearanceRef.current;
+    const appearanceChanged = prev !== null && (prev.theme !== theme || prev.mode !== mode);
+    prevAppearanceRef.current = { theme, mode };
+
+    let raf1 = 0;
+    let raf2 = 0;
+    if (appearanceChanged) {
+      root.setAttribute("data-inkwell-switching", "true");
+    }
+
     root.setAttribute("data-inkwell-theme", theme);
     root.setAttribute("data-inkwell-mode", mode);
     root.setAttribute("data-inkwell-roughness", roughness);
     root.setAttribute("data-inkwell-animated", animatedStrokes ? "true" : "false");
+
+    if (appearanceChanged && typeof window !== "undefined" && typeof window.requestAnimationFrame === "function") {
+      raf1 = window.requestAnimationFrame(() => {
+        raf2 = window.requestAnimationFrame(() => {
+          root.removeAttribute("data-inkwell-switching");
+        });
+      });
+    } else if (appearanceChanged) {
+      root.removeAttribute("data-inkwell-switching");
+    }
+
+    return () => {
+      if (raf1) window.cancelAnimationFrame(raf1);
+      if (raf2) window.cancelAnimationFrame(raf2);
+    };
   }, [target, theme, mode, roughness, animatedStrokes]);
 
   const value = React.useMemo<InkwellContextValue>(

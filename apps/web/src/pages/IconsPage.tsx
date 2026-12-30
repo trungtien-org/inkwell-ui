@@ -4,9 +4,11 @@ import {
   Button,
   CheckIcon,
   CodeBlock,
+  EmptyState,
   INK_ICON_NAMES,
   InkIcon,
   SearchInput,
+  SegmentedControl,
   type InkIconName,
 } from "inkwell-ui";
 import { REGISTRY_BASE_URL } from "../components/ShowcaseCard";
@@ -40,12 +42,11 @@ export function IconsPage({ locale }: { locale: Locale }) {
   return (
     <div className="space-y-7">
       <header className="flex flex-wrap items-end justify-between gap-4">
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="ink-font-display text-3xl font-bold">
-              {vi
-                ? `${INK_ICON_NAMES.length} Biểu Tượng SVG Vẽ Tay Hữu Cơ`
-                : `${INK_ICON_NAMES.length} Hand-Drawn Organic SVG Icons`}
+              <span className="ink-tabular">{INK_ICON_NAMES.length}</span>{" "}
+              {vi ? "Biểu Tượng SVG Vẽ Tay Hữu Cơ" : "Hand-Drawn Organic SVG Icons"}
             </h1>
             <Badge variant="seal">0 Pixel Art</Badge>
           </div>
@@ -56,26 +57,23 @@ export function IconsPage({ locale }: { locale: Locale }) {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1">
-            {SIZES.map((s) => (
-              <Button
-                key={s}
-                size="sm"
-                variant={size === s ? "primary" : "outline"}
-                aria-pressed={size === s}
-                onClick={() => setSize(s)}
-              >
-                {s}px
-              </Button>
-            ))}
-          </div>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <SegmentedControl
+            size="sm"
+            aria-label={vi ? "Chọn kích thước biểu tượng" : "Icon size"}
+            value={String(size)}
+            onValueChange={(v) => setSize(Number(v) as (typeof SIZES)[number])}
+            options={SIZES.map((s) => ({
+              value: String(s),
+              label: <span className="ink-tabular">{s}px</span>,
+            }))}
+          />
           <SearchInput
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onClear={() => setQuery("")}
             placeholder={vi ? "Tìm biểu tượng (Lotus, Pen, Seal...)" : "Search icons (Lotus, Pen, Seal...)"}
-            className="h-9 w-60"
+            className="h-9 w-full text-base sm:w-60 sm:text-sm"
           />
         </div>
       </header>
@@ -87,9 +85,19 @@ export function IconsPage({ locale }: { locale: Locale }) {
       />
 
       {filtered.length === 0 ? (
-        <div className="ink-frame p-8 text-center text-sm text-[var(--ink-muted)]">
-          {vi ? "Không tìm thấy biểu tượng phù hợp." : "No matching icons found."}
-        </div>
+        <EmptyState
+          title={vi ? "Không tìm thấy biểu tượng" : "No matching icons"}
+          description={
+            vi
+              ? "Thử tìm bằng từ khóa khác như Lotus, Pen, Seal hoặc xóa bộ lọc."
+              : "Try searching for Lotus, Pen, or Seal, or clear your search filter."
+          }
+          action={
+            <Button size="sm" variant="primary" onClick={() => setQuery("")}>
+              {vi ? "Xóa tìm kiếm" : "Clear search"}
+            </Button>
+          }
+        />
       ) : (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
           {filtered.map((name) => {
@@ -100,10 +108,14 @@ export function IconsPage({ locale }: { locale: Locale }) {
                 type="button"
                 onClick={() => copyIconJsx(name)}
                 aria-label={`Copy ${name} JSX`}
-                className="ink-frame ink-interactive flex flex-col items-center justify-center gap-2 p-3 text-center"
+                className="ink-surface ink-interactive flex flex-col items-center justify-center gap-2 border border-[var(--ink-border-subtle)] p-3 text-center shadow-none hover:border-[var(--ink-accent)] hover:bg-[var(--ink-surface-alt)]"
               >
                 <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--ink-wash-a)] text-[var(--ink-fg)]">
-                  {copied ? <CheckIcon size={size} className="text-[var(--ink-success)]" /> : <InkIcon name={name} size={size} />}
+                  {copied ? (
+                    <CheckIcon size={size} className="text-[var(--ink-success)]" />
+                  ) : (
+                    <InkIcon name={name} size={size} />
+                  )}
                 </span>
                 <span className="ink-font-mono w-full truncate text-[11px] text-[var(--ink-muted)]">
                   {copied ? (vi ? "Đã chép!" : "Copied!") : name.replace(/Icon$/, "")}

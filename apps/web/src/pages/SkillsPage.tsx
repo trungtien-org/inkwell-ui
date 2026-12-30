@@ -81,7 +81,7 @@ const SKILLS: SkillCardItem[] = [
     titleEn: "Standalone CLI, Registry & stdio MCP",
     titleVi: "CLI Độc Lập, Registry & MCP Server",
     descEn: "Bundled offline registry + 8 skills inside @trungtien-org/inkwell-ui-cli for Claude Code, Cursor, Codex, and Antigravity.",
-    descVi: "Đóng gói sẵn toàn bộ 102 mục registry và 8 skill trong CLI để chạy độc lập ngoài monorepo.",
+    descVi: "Đóng gói sẵn toàn bộ 114 mục registry và 8 skill trong CLI để chạy độc lập ngoài monorepo.",
     tags: ["cli", "mcp", "shadcn"],
     snippet: `node packages/cli/dist/index.js mcp`,
   },
@@ -96,9 +96,9 @@ export function SkillsPage({ locale }: { locale: Locale }) {
     <div className="space-y-8">
       <header className="space-y-2">
         <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="seal">
+          <Badge variant="seal" className="ink-tabular">
             <SparkleIcon size={12} />
-            8 AI Skills · v2.3.0
+            8 AI Skills · v2.4.0
           </Badge>
           <Badge variant="wash">Knowns UI Audited · 0 Issues</Badge>
         </div>
@@ -121,8 +121,10 @@ export function SkillsPage({ locale }: { locale: Locale }) {
               type="button"
               aria-pressed={isSelected}
               onClick={() => setSelectedId(skill.id)}
-              className={`ink-frame ink-interactive flex flex-col justify-between gap-3 p-4 text-left ${
-                isSelected ? "ink-wash ring-2 ring-[var(--ink-ring)]" : ""
+              className={`ink-surface ink-interactive flex flex-col justify-between gap-3 border p-4 text-left shadow-none ${
+                isSelected
+                  ? "ink-wash border-[var(--ink-accent)] ring-2 ring-[var(--ink-ring)]"
+                  : "border-[var(--ink-border-subtle)] hover:border-[var(--ink-border)]"
               }`}
             >
               <div className="space-y-1.5">

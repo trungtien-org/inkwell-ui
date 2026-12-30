@@ -10,6 +10,7 @@ import {
   ControlCenter,
   DataTable,
   DoodleCircle,
+  DoodleConnector,
   DoodleUnderline,
   ExecutionTrace,
   ExportPanel,
@@ -28,6 +29,7 @@ import {
   MarketingShowcase,
   NotificationCenter,
   PalettePicker,
+  PaperTape,
   PricingTable,
   ProjectChecklist,
   PromptLibrary,
@@ -43,6 +45,7 @@ import {
   SketchTerminal,
   SpeechBubble,
   StatBar,
+  StickyNote,
   StorybookCallout,
   TemplateBrainstormWorkspace,
   TemplateEdTechLesson,
@@ -607,13 +610,13 @@ export const BLOCKS_SHOWCASE_ITEMS: ShowcaseItemDef[] = [
     kind: "block",
     category: "Signature Craft",
     categoryVi: "Thủ Công Đặc Trưng",
-    title: "DoodleUnderline, DoodleCircle, HighlighterMark & MarginNote",
-    titleVi: "Gạch Chân Vẽ Tay, Khoanh Tròn, Bút Dạ & Ghi Chú Lề",
-    description: "Wavy/chalk-double/highlighter/brush underlines, organic hand-circled emphasis loops, translucent highlighter sweeps, and handwritten margin notes.",
-    descriptionVi: "Đường gạch chân sóng/phấn đôi/bút dạ, vòng khoanh tay hữu cơ, nét bút dạ quang và ghi chú lề sổ.",
-    code: `<DoodleUnderline variant="chalk-double">living ink</DoodleUnderline>\n<DoodleCircle seed="peak">114/114</DoodleCircle>\n<HighlighterMark tone="butter">giấy điệp</HighlighterMark>`,
+    title: "DoodleUnderline, DoodleCircle, StickyNote, PaperTape & MarginNote",
+    titleVi: "Gạch Chân, Khoanh Tròn, Ghi Chú Dán Băng Keo & Ghi Chú Lề",
+    description: "Hand-drawn underlines, organic hand-circled emphasis loops, translucent highlighters, taped StickyNote field cards, PaperTape strips, and curved DoodleConnector callouts.",
+    descriptionVi: "Đường gạch chân vẽ tay, vòng khoanh hữu cơ, bút dạ quang, thẻ ghi chú dán băng keo giấy StickyNote, PaperTape và nét nối DoodleConnector.",
+    code: `<DoodleUnderline variant="chalk-double">living ink</DoodleUnderline>\n<StickyNote title="Field study" tag="Lotus" tone="butter">Dilute vermilion 1:3.</StickyNote>`,
     render: (locale) => (
-      <div className="space-y-3 text-sm">
+      <div className="space-y-4 text-sm">
         <p className="leading-relaxed">
           {locale === "vi" ? "Kết hợp " : "Combine "}
           <DoodleUnderline variant="wavy">{locale === "vi" ? "gạch lượn sóng" : "wavy underline"}</DoodleUnderline>,{" "}
@@ -624,9 +627,28 @@ export const BLOCKS_SHOWCASE_ITEMS: ShowcaseItemDef[] = [
           {locale === "vi" ? "và " : "and "}
           <HighlighterMark tone="butter">{locale === "vi" ? "bút dạ bơ" : "butter wash"}</HighlighterMark>.
         </p>
-        <MarginNote author="Inkwell Atelier">
-          {locale === "vi" ? "100% đường SVG nhẹ, hỗ trợ dấu tiếng Việt rõ nét." : "100% vector SVG — crisp Vietnamese diacritics everywhere."}
-        </MarginNote>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <StickyNote
+            title={locale === "vi" ? "Ghi chú màu sen" : "Lotus wash note"}
+            tag={locale === "vi" ? "Sổ thực địa" : "Field note"}
+            date="06:30"
+            tone="butter"
+          >
+            {locale === "vi"
+              ? "Thẻ ghi chú dán bằng PaperTape giữ chữ thân bài rõ nét trên nền giấy."
+              : "Taped field note using PaperTape with calm legible body copy."}
+          </StickyNote>
+          <div className="flex flex-col justify-between gap-2">
+            <MarginNote author="Inkwell Atelier">
+              {locale === "vi" ? "100% đường SVG nhẹ, hỗ trợ dấu tiếng Việt rõ nét." : "100% vector SVG — crisp Vietnamese diacritics everywhere."}
+            </MarginNote>
+            <div className="flex items-center gap-2 text-xs text-[var(--ink-muted)]">
+              <PaperTape tone="sage" angle={-2} className="w-12" />
+              <DoodleConnector x1={4} y1={10} x2={56} y2={10} active className="h-5 w-16" />
+              <span>DoodleConnector</span>
+            </div>
+          </div>
+        </div>
       </div>
     ),
   },

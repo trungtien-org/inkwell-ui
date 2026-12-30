@@ -1,5 +1,7 @@
-import { ArrowRightIcon, Badge, Button, Card, CardContent, CardHeader, CardTitle, CodeBlock } from "inkwell-ui";
+import { ArrowRightIcon, Button, CodeBlock } from "inkwell-ui";
 import { REGISTRY_BASE_URL } from "../components/ShowcaseCard";
+import { BLOCKS_SHOWCASE_ITEMS } from "../data/blocks-showcase";
+import { UI_SHOWCASE_ITEMS } from "../data/ui-showcase";
 import type { Locale } from "../i18n";
 import { withBase } from "../lib/router";
 
@@ -9,7 +11,7 @@ const SKILLS = [
   { id: "ink-sketch-engine", descEn: "Deterministic seeded Bézier & hachure geometry", descVi: "Động cơ nét vẽ SVG deterministic & hachure" },
   { id: "ink-watercolor-craft", descEn: "SVG feTurbulence pigment bloom & paper grain", descVi: "Bộ lọc SVG màu nước loang & vân giấy lạnh" },
   { id: "ink-dong-ho-woodblock", descEn: "Vietnamese giấy điệp palette & WoodblockSeal", descVi: "Bảng màu giấy điệp Đông Hồ & dấu triện mộc bản" },
-  { id: "ink-bilingual-vietnamese", descEn: "Verified Vietnamese handwritten & serif pairings", descVi: "Phối font tiếng Việt có dấu hoàn hảo" },
+  { id: "ink-bilingual-vietnamese", descEn: "Verified Vietnamese handwritten & serif pairings", descVi: "Phối font tiếng Việt có dấu hài hòa" },
   { id: "ink-illustrated-blocks", descEn: "Flowcharts, Flashcards, Sumi IDE & Studios", descVi: "Cách ghép các khối minh họa & Sumi Dev Studio" },
   { id: "ink-mcp-registry", descEn: "Standalone CLI, /r/*.json registry & stdio MCP", descVi: "CLI độc lập, Registry JSON & MCP Server" },
 ];
@@ -22,82 +24,108 @@ export function DocsSection({
   onNavigate: (path: string) => void;
 }) {
   const vi = locale === "vi";
+  const uiControls = UI_SHOWCASE_ITEMS.length - 2;
 
   return (
     <div className="space-y-8">
-      <header className="flex flex-wrap items-end justify-between gap-4">
+      <header className="flex flex-col gap-4 border-b border-dashed border-[var(--ink-border-subtle)] pb-5 lg:flex-row lg:items-end lg:justify-between">
         <div className="space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="seal" className="ink-tabular">v2.4.0</Badge>
-            <Badge variant="wash" className="ink-tabular">114 Registry Items · 0 ../ Imports</Badge>
-          </div>
-          <h1 className="ink-font-display text-3xl font-bold">
-            {vi ? "Tài Liệu Kỹ Thuật, Registry & Hệ Sinh Thái AI" : "Documentation, shadcn Registry & AI Ecosystem"}
+          <h1 className="ink-font-serif text-3xl font-bold text-[var(--ink-fg)]">
+            {vi ? "Tài liệu, Cài đặt & Registry" : "Documentation, Install & Registry"}
           </h1>
-          <p className="max-w-3xl text-sm text-[var(--ink-muted)]">
+          <p className="max-w-2xl text-sm leading-relaxed text-[var(--ink-muted)]">
             {vi
-              ? "Đường cài số 1 chạy thật 100% ngay lập tức qua shadcn Registry JSON. Gói @trungtien-org/inkwell-ui & @trungtien-org/inkwell-ui-cli hiện phân phối qua GitHub / tarball nội bộ (chưa publish lên npmjs.org)."
-              : "Primary 100%-working installation via live shadcn Registry JSON. @trungtien-org/inkwell-ui & @trungtien-org/inkwell-ui-cli are currently distributed via GitHub / local tarball (not yet published to npmjs.org)."}
+              ? "Hướng dẫn đọc gọn trên nền giấy tĩnh. Cách cài chạy ngay là qua shadcn Registry JSON; gói CLI & thư viện hiện phân phối qua GitHub hoặc tarball nội bộ."
+              : "Calm, readable setup reference. The fastest working path is the live shadcn Registry JSON; scoped packages and CLI are distributed via GitHub or local tarball."}
           </p>
         </div>
 
         <div className="flex flex-wrap gap-2">
-          <Button size="sm" variant="primary" onClick={() => onNavigate("/docs/woodblock-seal")}>
-            <span>{vi ? "Xem trang /docs/woodblock-seal" : "View /docs/woodblock-seal"}</span>
+          <Button size="sm" variant="primary" onClick={() => onNavigate("/docs/button")}>
+            <span>/docs/button</span>
             <ArrowRightIcon size={13} />
+          </Button>
+          <Button size="sm" variant="outline" onClick={() => onNavigate("/docs/inkwell-styles")}>
+            {vi ? "Token 5 Chất Liệu" : "Theme Tokens"}
           </Button>
           <Button size="sm" variant="outline" onClick={() => onNavigate("/icons")}>
             {vi ? "65 Biểu Tượng" : "65 Icons"}
           </Button>
+          <Button size="sm" variant="outline" onClick={() => onNavigate("/skills")}>
+            {vi ? "8 AI Skills" : "8 AI Skills"}
+          </Button>
           <Button size="sm" variant="outline" onClick={() => onNavigate("/releases")}>
-            {vi ? "Lịch Sử Phát Hành" : "Releases"}
+            {vi ? "Phát Hành" : "Releases"}
           </Button>
         </div>
       </header>
 
+      {/* Honest Inventory Breakdown */}
+      <section className="ink-reading-surface space-y-3 border border-[var(--ink-border-subtle)] p-5 [border-radius:var(--ink-radius-md)]">
+        <h2 className="ink-font-serif text-lg font-bold text-[var(--ink-fg)]">
+          {vi ? "Cấu trúc 114 mục trong Registry" : "What makes up the 114 Registry Items"}
+        </h2>
+        <div className="grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
+          <div className="space-y-0.5">
+            <div className="ink-tabular ink-font-serif text-2xl font-bold text-[var(--ink-fg)]">{uiControls}</div>
+            <div className="text-xs text-[var(--ink-muted)]">{vi ? "Thành phần UI tương tác" : "Interactive UI controls"}</div>
+          </div>
+          <div className="space-y-0.5">
+            <div className="ink-tabular ink-font-serif text-2xl font-bold text-[var(--ink-fg)]">3</div>
+            <div className="text-xs text-[var(--ink-muted)]">
+              {vi ? "Nền tảng (Styles, Provider, 65 Icon)" : "Foundation (Styles, Provider, 65 Icons)"}
+            </div>
+          </div>
+          <div className="space-y-0.5">
+            <div className="ink-tabular ink-font-serif text-2xl font-bold text-[var(--ink-fg)]">{BLOCKS_SHOWCASE_ITEMS.length}</div>
+            <div className="text-xs text-[var(--ink-muted)]">
+              {vi ? "Khối minh họa, 3 Xưởng & 4 Mẫu App" : "Illustrated blocks, 3 Studios & 4 Templates"}
+            </div>
+          </div>
+          <div className="space-y-0.5">
+            <div className="ink-tabular ink-font-serif text-2xl font-bold text-[var(--ink-fg)]">8</div>
+            <div className="text-xs text-[var(--ink-muted)]">{vi ? "Kỹ năng AI mô-đun" : "Modular AI skills"}</div>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Guides on Calm Reading Surfaces */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <Card className="min-w-0">
-          <CardHeader>
-            <CardTitle>
-              {vi ? "1. Cài đặt ngay qua shadcn Registry (Khuyên dùng)" : "1. Install via shadcn Registry (Works Immediately)"}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <CodeBlock
-              language="bash"
-              filename="Terminal (Vite 6 + React 19 + Tailwind CSS v4)"
-              code={`npx shadcn@latest add ${REGISTRY_BASE_URL}/inkwell-provider.json
-npx shadcn@latest add ${REGISTRY_BASE_URL}/sketch-box.json
+        <section className="ink-reading-surface min-w-0 space-y-3 border border-[var(--ink-border-subtle)] p-5 [border-radius:var(--ink-radius-md)]">
+          <h2 className="ink-font-serif text-lg font-bold text-[var(--ink-fg)]">
+            {vi ? "1. Cài qua shadcn Registry (Khuyên dùng)" : "1. Install via shadcn Registry"}
+          </h2>
+          <CodeBlock
+            language="bash"
+            filename="Vite 6 + React 19 + Tailwind CSS v4"
+            code={`npx shadcn@latest add ${REGISTRY_BASE_URL}/inkwell-provider.json
+npx shadcn@latest add ${REGISTRY_BASE_URL}/button.json
 npx shadcn@latest add ${REGISTRY_BASE_URL}/woodblock-seal.json`}
-            />
-            <CodeBlock
-              filename="src/main.tsx"
-              code={`import { InkwellProvider } from "@/lib/inkwell/inkwell-provider";
+          />
+          <CodeBlock
+            filename="src/main.tsx"
+            code={`import { InkwellProvider } from "@/lib/inkwell/inkwell-provider";
 import "./styles/inkwell.css";
 
 <InkwellProvider defaultTheme="woodblock" defaultMode="light">
   <App />
 </InkwellProvider>`}
-            />
-          </CardContent>
-        </Card>
+          />
+        </section>
 
-        <Card className="min-w-0">
-          <CardHeader>
-            <CardTitle>
-              {vi ? "2. CLI Độc Lập & stdio MCP Server" : "2. Standalone CLI & stdio MCP Server"}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
-              {vi
-                ? "@trungtien-org/inkwell-ui-cli đóng gói sẵn toàn bộ 114 mục registry & 8 skill trong dist/assets/ nên chạy độc lập ngoài monorepo (phân phối qua GitHub / tarball, chưa lên npmjs.org)."
-                : "@trungtien-org/inkwell-ui-cli bundles all 114 registry items & 8 skills inside dist/assets/ so it runs 100% standalone outside the monorepo (via GitHub / local tarball, not yet on npmjs.org)."}
-            </p>
-            <CodeBlock
-              language="json"
-              filename="mcp.json"
-              code={`{
+        <section className="ink-reading-surface min-w-0 space-y-3 border border-[var(--ink-border-subtle)] p-5 [border-radius:var(--ink-radius-md)]">
+          <h2 className="ink-font-serif text-lg font-bold text-[var(--ink-fg)]">
+            {vi ? "2. CLI độc lập & máy chủ stdio MCP" : "2. Standalone CLI & stdio MCP Server"}
+          </h2>
+          <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
+            {vi
+              ? "@trungtien-org/inkwell-ui-cli đóng gói sẵn toàn bộ 114 mục registry & 8 skill trong dist/assets/ nên chạy độc lập ngoài monorepo."
+              : "@trungtien-org/inkwell-ui-cli bundles all 114 registry items & 8 skills inside dist/assets/ so it runs standalone outside the monorepo."}
+          </p>
+          <CodeBlock
+            language="json"
+            filename="mcp.json"
+            code={`{
   "mcpServers": {
     "inkwell-ui": {
       "command": "node",
@@ -105,44 +133,41 @@ import "./styles/inkwell.css";
     }
   }
 }
-// Tools: list_components (114), search_components, get_component,
+// Tools: list_components, search_components, get_component,
 // list_themes_and_tokens, generate_sketch_spec,
-// get_illustration_guide, list_skills (8), get_skill`}
-            />
-          </CardContent>
-        </Card>
+// get_illustration_guide, list_skills, get_skill`}
+          />
+        </section>
       </div>
 
-      {/* Fonts Setup Card (Fixes Review #12) */}
-      <Card className="min-w-0">
-        <CardHeader>
-          <CardTitle>{vi ? "3. Nạp Bộ Font Tiếng Việt Chuẩn Đẹp" : "3. Typography & Vietnamese Font Setup"}</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
-            {vi
-              ? "Thư viện không tự ép tải font ngoài. Dán thẻ Google Fonts dưới đây vào index.html để đủ 5 lớp font cho cả 5 chất liệu và hiển thị dấu tiếng Việt sắc nét:"
-              : "Inkwell UI never forces external network font loads. Add this link in your index.html for full Vietnamese diacritics across all 5 art mediums:"}
-          </p>
-          <CodeBlock
-            language="html"
-            filename="index.html"
-            code={`<link
+      {/* Fonts Setup */}
+      <section className="ink-reading-surface space-y-3 border border-[var(--ink-border-subtle)] p-5 [border-radius:var(--ink-radius-md)]">
+        <h2 className="ink-font-serif text-lg font-bold text-[var(--ink-fg)]">
+          {vi ? "3. Nạp bộ font tiếng Việt có dấu" : "3. Typography & Vietnamese Diacritic Fonts"}
+        </h2>
+        <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
+          {vi
+            ? "Thư viện không ép tải font ngoài. Dán đoạn link dưới vào index.html để giữ Be Vietnam Pro & Lora rõ nét cho thân bài, còn Shantell Sans / Patrick Hand chỉ dùng làm điểm nhấn."
+            : "Inkwell never forces external font requests. Include this stylesheet in index.html for crisp Be Vietnam Pro & Lora reading text, keeping Shantell Sans / Patrick Hand for selective handwritten accents."}
+        </p>
+        <CodeBlock
+          language="html"
+          filename="index.html"
+          code={`<link
   href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Patrick+Hand&family=Shantell+Sans:wght@400;500;600;700&display=swap"
   rel="stylesheet"
 />`}
-          />
-        </CardContent>
-      </Card>
+        />
+      </section>
 
-      {/* Modular AI Skills Panel (Fixed frame alignment — Review #17) */}
-      <section className="ink-frame ink-wash space-y-4 p-5 sm:p-6">
+      {/* Modular AI Skills */}
+      <section className="ink-reading-surface space-y-4 border border-[var(--ink-border-subtle)] p-5 [border-radius:var(--ink-radius-md)]">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="ink-font-display text-xl font-bold">
-            {vi ? "8 Kỹ Năng AI Mô-đun (skills/ink-*)" : "8 Modular AI Skills (skills/ink-*)"}
+          <h2 className="ink-font-serif text-lg font-bold text-[var(--ink-fg)]">
+            {vi ? "4. 8 Kỹ năng AI mô-đun (skills/ink-*)" : "4. 8 Modular AI Skills (skills/ink-*)"}
           </h2>
-          <Button size="sm" variant="primary" onClick={() => onNavigate("/skills")}>
-            <span>{vi ? "Mở trang Kỹ Năng AI" : "Open AI Skills Explorer"}</span>
+          <Button size="sm" variant="outline" onClick={() => onNavigate("/skills")}>
+            <span>{vi ? "Xem trang AI Skills" : "Open Skills Explorer"}</span>
             <ArrowRightIcon size={13} />
           </Button>
         </div>
@@ -160,46 +185,21 @@ import "./styles/inkwell.css";
         </div>
       </section>
 
-      {/* Endpoints & Architecture */}
-      <Card>
-        <CardHeader>
-          <CardTitle>{vi ? "4. Liên kết Registry, Sitemap & llms.txt" : "4. Static Registry, Sitemap & llms.txt Endpoints"}</CardTitle>
-        </CardHeader>
-        <CardContent className="flex flex-wrap items-center gap-6 text-sm">
-          <a
-            href={withBase("/r/registry.json")}
-            target="_blank"
-            rel="noreferrer"
-            className="ink-font-mono text-[var(--ink-accent)] underline underline-offset-4"
-          >
-            /r/registry.json
-          </a>
-          <a
-            href={withBase("/llms.txt")}
-            target="_blank"
-            rel="noreferrer"
-            className="ink-font-mono text-[var(--ink-accent)] underline underline-offset-4"
-          >
-            /llms.txt
-          </a>
-          <a
-            href={withBase("/sitemap.xml")}
-            target="_blank"
-            rel="noreferrer"
-            className="ink-font-mono text-[var(--ink-accent)] underline underline-offset-4"
-          >
-            /sitemap.xml
-          </a>
-          <a
-            href={withBase("/robots.txt")}
-            target="_blank"
-            rel="noreferrer"
-            className="ink-font-mono text-[var(--ink-accent)] underline underline-offset-4"
-          >
-            /robots.txt
-          </a>
-        </CardContent>
-      </Card>
+      {/* Static Endpoints */}
+      <section className="flex flex-wrap items-center gap-6 border-t border-dashed border-[var(--ink-border-subtle)] pt-4 text-sm">
+        <a href={withBase("/r/registry.json")} target="_blank" rel="noreferrer" className="ink-font-mono text-[var(--ink-accent)] underline underline-offset-4">
+          /r/registry.json
+        </a>
+        <a href={withBase("/llms.txt")} target="_blank" rel="noreferrer" className="ink-font-mono text-[var(--ink-accent)] underline underline-offset-4">
+          /llms.txt
+        </a>
+        <a href={withBase("/sitemap.xml")} target="_blank" rel="noreferrer" className="ink-font-mono text-[var(--ink-accent)] underline underline-offset-4">
+          /sitemap.xml
+        </a>
+        <a href={withBase("/robots.txt")} target="_blank" rel="noreferrer" className="ink-font-mono text-[var(--ink-accent)] underline underline-offset-4">
+          /robots.txt
+        </a>
+      </section>
     </div>
   );
 }

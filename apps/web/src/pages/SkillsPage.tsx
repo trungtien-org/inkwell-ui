@@ -94,21 +94,20 @@ export function SkillsPage({ locale }: { locale: Locale }) {
 
   return (
     <div className="space-y-8">
-      <header className="space-y-2">
+      <header className="space-y-2 border-b border-dashed border-[var(--ink-border-subtle)] pb-5">
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="seal" className="ink-tabular">
             <SparkleIcon size={12} />
             8 AI Skills · v2.4.0
           </Badge>
-          <Badge variant="wash">Knowns UI Audited · 0 Issues</Badge>
         </div>
-        <h1 className="ink-font-display text-3xl font-bold">
-          {vi ? "8 Kỹ Năng AI Mô-đun & Tích Hợp MCP" : "8 Modular AI Skills & Standalone MCP Server"}
+        <h1 className="ink-font-serif text-3xl font-bold text-[var(--ink-fg)]">
+          {vi ? "8 Kỹ năng AI mô-đun & tích hợp MCP" : "8 Modular AI Skills & Standalone MCP Server"}
         </h1>
         <p className="max-w-3xl text-sm text-[var(--ink-muted)]">
           {vi
-            ? "Toàn bộ 8 kỹ năng được đóng gói trực tiếp trong @trungtien-org/inkwell-ui-cli (dist/assets/skills) nên chạy độc lập 100% ngoài monorepo."
-            : "All 8 modular skills are bundled directly inside @trungtien-org/inkwell-ui-cli (dist/assets/skills) so they work 100% standalone outside the monorepo."}
+            ? "Toàn bộ 8 kỹ năng được đóng gói trực tiếp trong @trungtien-org/inkwell-ui-cli (dist/assets/skills) nên chạy độc lập ngoài monorepo."
+            : "All 8 modular skills are bundled directly inside @trungtien-org/inkwell-ui-cli (dist/assets/skills) so they work standalone outside the monorepo."}
         </p>
       </header>
 

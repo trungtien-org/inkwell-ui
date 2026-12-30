@@ -13,11 +13,11 @@ export type NavRouteKey =
 
 export const COPY = {
   en: {
-    brandSubtitle: "Hand-Drawn Craft UI · v2.4",
+    brandSubtitle: "Field Sketchbook UI",
     skipToContent: "Skip to main content",
     nav: {
-      home: "Overview",
-      components: "Components",
+      home: "Sketchbook",
+      components: "Catalog",
       blocks: "Blocks",
       studios: "Studios",
       templates: "Templates",
@@ -26,92 +26,52 @@ export const COPY = {
       docs: "Docs",
       releases: "Releases",
     },
-    heroBadge: "v2.4.0 · React 19 · Tailwind v4 · Zero Pixel Art",
-    heroTitlePrefix: "Interfaces sketched with",
-    heroTitleUnderline: "living ink",
-    heroTitleSuffix: "& pigment",
-    heroSubtitle:
-      "One unified accessible React 19 component API that transforms across 5 organic art mediums — Fountain Ink, Architect Draft, Cold-Press Watercolor, Vietnamese Đông Hồ Woodblock, and Atelier Chalk (Limestone Light & Moss Dark) — installable immediately via shadcn registry.",
-    ctaComponents: "Explore 114 Registry Items",
-    ctaStudios: "Open Art Studios",
-    mediumsTitle: "Five Tactile Art Mediums, One Unified API",
+    heroTitle: "A field sketchbook for React interfaces",
+    heroLead:
+      "Select a botanical detail, switch art medium or ink nib, and pin a real field note — every control on this page is built with Inkwell UI.",
+    ctaCatalog: "Open Catalog",
+    ctaDocs: "Docs & Install",
+    mediumsTitle: "Five art mediums, one shared API",
     mediumsDesc:
-      "Every tile below runs in an isolated <InkwellProvider target=\"self\"> stage. Toggle Light/Dark above to compare all 10 worlds — including Limestone Chalk Light vs Moss Blackboard Dark.",
-    craftTitle: "Built on Procedural Craft & Vietnamese Heritage",
-    craftCards: [
-      {
-        title: "Deterministic Sketch Engine",
-        body: "Zero-dependency Mulberry32 seeded Bézier bowing, double-stroke overlaps, and rotated scanline hachure shading — organic yet 100% jitter-free across React re-renders.",
-      },
-      {
-        title: "Đông Hồ Giấy Điệp & Woodblock",
-        body: "Inspired by Bắc Ninh's handmade scallop-shell paper, burnt bamboo-leaf black outlines, Thiên Thai vermilion seals, pagoda-tree ochre, and indigo leaf pigments.",
-      },
-      {
-        title: "Watercolor Edge Bloom & Foley",
-        body: "SVG feTurbulence displacement + alpha-boosted pigment edge rings, viewport-aware procedural Canvas paintings, and zero-asset Web Audio pen/brush foley.",
-      },
-      {
-        title: "Verified Bilingual Typography",
-        body: "Native Vietnamese diacritic harmony using Shantell Sans, Patrick Hand, Lora, Be Vietnam Pro, and JetBrains Mono — crisp at every size.",
-      },
-    ],
-    vietTypeDemoTitle: "Vietnamese Diacritics & Editorial Proof",
-    vietTypeQuote:
-      "Nghệ thuật vẽ tay hữu cơ trên giấy điệp — Đậm nhạt nét mực tàu, phác thảo chì kiến trúc, màu nước loang dịu và mộc bản Đông Hồ.",
-    quickInstallTitle: "Install Immediately via shadcn Registry",
-    footerNote: "Crafted with organic SVG paths, mineral pigments & React 19. Strictly non-pixel · v2.4.0.",
-    roughnessLabels: { subtle: "Subtle", hand: "Hand", expressive: "Expressive" },
+      "Each tile renders inside its own isolated stage. Switch Light or Dark to compare limestone plaster against the moss chalkboard.",
+    controlsTitle: "Everyday controls on calm paper",
+    controlsDesc:
+      "Buttons, inputs, steppers, color swatches, and seal confirmations that adapt their border, weight, and pigment automatically.",
+    developerTitle: "For developers",
+    developerDesc:
+      "Install individual components directly via the shadcn registry or inspect the standalone CLI, MCP server, and bilingual typography setup.",
+    footerNote: "Inkwell UI — organic SVG ink, watercolor, drafting, Đông Hồ woodblock & chalk components for React 19.",
+    roughnessLabels: { subtle: "Fine", hand: "Hand", expressive: "Bold" },
   },
   vi: {
-    brandSubtitle: "Thư Viện UI Vẽ Tay · v2.4",
+    brandSubtitle: "Sổ Ký Họa Giao Diện",
     skipToContent: "Chuyển tới nội dung chính",
     nav: {
-      home: "Tổng Quan",
-      components: "Component",
+      home: "Sổ Ký Họa",
+      components: "Sổ Mẫu",
       blocks: "Khối",
       studios: "Xưởng Vẽ",
-      templates: "Mẫu",
-      icons: "Icon",
+      templates: "Ứng Dụng",
+      icons: "Biểu Tượng",
       skills: "AI Skills",
       docs: "Tài Liệu",
       releases: "Phát Hành",
     },
-    heroBadge: "v2.4.0 · React 19 · Tailwind v4 · Không Pixel Art",
-    heroTitlePrefix: "Giao diện vẽ bằng",
-    heroTitleUnderline: "mực sống",
-    heroTitleSuffix: "& sắc màu thủ công",
-    heroSubtitle:
-      "Một bộ API React 19 thống nhất chuyển hóa tức thì qua 5 chất liệu hội họa hữu cơ — Mực Sắt, Phác Thảo Kiến Trúc, Màu Nước Giấy Lạnh, Tranh Khắc Gỗ Đông Hồ và Phấn & Đá Vôi (Sáng & Tối tách biệt) — cài trực tiếp ngay qua shadcn registry.",
-    ctaComponents: "Khám Phá 114 Mục Registry",
-    ctaStudios: "Mở Xưởng Vẽ",
-    mediumsTitle: "Năm Chất Liệu Hội Họa, Một Bộ API Thống Nhất",
+    heroTitle: "Sổ ký họa thực địa cho giao diện React",
+    heroLead:
+      "Chọn từng chi tiết cành sen, đổi chất liệu hoặc ngòi bút và dán thẻ ghi chú thật — mọi điều khiển trên trang đều ghép từ chính Inkwell UI.",
+    ctaCatalog: "Mở Sổ Mẫu",
+    ctaDocs: "Tài Liệu & Cài Đặt",
+    mediumsTitle: "Năm chất liệu hội họa, một bộ API",
     mediumsDesc:
-      "Mỗi ô bên dưới chạy độc lập với <InkwellProvider target=\"self\">. Đổi Sáng/Tối ở thanh trên để đối chiếu cả 10 thế giới — đặc biệt Tường Vôi Phấn Than (Sáng) vs Bảng Xanh Rêu (Tối).",
-    craftTitle: "Chắt Lọc Thủ Công Hội Họa & Bản Sắc Đông Hồ Việt Nam",
-    craftCards: [
-      {
-        title: "Động Cơ Nét Vẽ Hữu Cơ Ổn Định",
-        body: "Tự sinh đường cong Bézier có độ võng cổ tay, nét đôi chồng nhẹ và bóng gạch chéo (hachure) theo hạt giống cố định — tuyệt đối không rung giật khi re-render.",
-      },
-      {
-        title: "Giấy Điệp & Mộc Bản Đông Hồ",
-        body: "Lấy cảm hứng từ tranh dân gian Bắc Ninh: nền giấy dó phủ bột sò điệp lấp lánh, màu đỏ sỏi son Thiên Thai, vàng hoa hoè, xanh chàm và dấu triện cá nhân.",
-      },
-      {
-        title: "Loang Màu Nước & Âm Thanh Bút Giấy",
-        body: "Bộ lọc SVG tạo viền sắc tố loang đặc trưng của màu nước, tranh Canvas tự đóng băng khi cuộn khuất màn hình và âm thanh Web Audio tiếng ngòi bút, cọ nước.",
-      },
-      {
-        title: "Kiểu Chữ Tiếng Việt Có Dấu Chuẩn Đẹp",
-        body: "Kết hợp Shantell Sans, Patrick Hand, Lora, Be Vietnam Pro và JetBrains Mono — mọi dấu hỏi, ngã, nặng, mũ đều hài hòa, không vỡ nét.",
-      },
-    ],
-    vietTypeDemoTitle: "Kiểm Chứng Hiển Thị Dấu Tiếng Việt",
-    vietTypeQuote:
-      "Nghệ thuật vẽ tay hữu cơ trên giấy điệp — Đậm nhạt nét mực tàu, phác thảo chì kiến trúc, màu nước loang dịu và mộc bản Đông Hồ.",
-    quickInstallTitle: "Cài Chạy Thật Ngay Qua shadcn Registry",
-    footerNote: "Chế tác bằng đường vẽ SVG hữu cơ, sắc tố khoáng tự nhiên & React 19. Tuyệt đối không dùng pixel art · v2.4.0.",
-    roughnessLabels: { subtle: "Mảnh", hand: "Vẽ tay", expressive: "Phóng khoáng" },
+      "Mỗi ô thử chạy độc lập theo chất liệu riêng. Bật Tối/Sáng để thấy rõ tường phấn đá vôi tách biệt hẳn bảng xanh rêu.",
+    controlsTitle: "Điều khiển thường dùng trên nền giấy dịu",
+    controlsDesc:
+      "Nút bấm, ô nhập, bộ đếm, bảng chọn màu và dấu triện xác nhận tự đổi đường nét, tỷ lệ và sắc tố theo chất liệu đang chọn.",
+    developerTitle: "Dành cho lập trình viên",
+    developerDesc:
+      "Cài từng mục trực tiếp qua shadcn registry, hoặc xem cấu hình CLI độc lập, máy chủ MCP và bộ font tiếng Việt có dấu.",
+    footerNote: "Inkwell UI — thành phần giao diện mực tàu, phác thảo, màu nước, mộc bản Đông Hồ và phấn vẽ cho React 19.",
+    roughnessLabels: { subtle: "Mảnh", hand: "Vẽ tay", expressive: "Đậm nét" },
   },
 } as const;

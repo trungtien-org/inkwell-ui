@@ -3,19 +3,102 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Inkwell UI — Redirecting...</title>
+    <title>404 · Uninked Sketchbook Page — Inkwell UI</title>
+    <meta name="robots" content="noindex" />
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: #fbf8f1;
+        color: #161310;
+        font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      .card {
+        width: 100%;
+        max-width: 520px;
+        background: #fffdf9;
+        border: 2px solid #181411;
+        border-radius: 16px 8px 14px 10px / 10px 14px 8px 16px;
+        padding: 32px 28px;
+        box-shadow: 5px 5px 0 rgba(24, 20, 17, 0.85);
+      }
+      .code {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: #c03221;
+        color: #fffaf5;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      h1 {
+        margin: 14px 0 8px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 28px;
+        line-height: 1.2;
+      }
+      p {
+        margin: 0 0 20px;
+        color: #524a42;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      a {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px 14px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        border-radius: 8px;
+        border: 1.5px solid #181411;
+      }
+      .primary {
+        background: #1b1714;
+        color: #fbf8f1;
+      }
+      .secondary {
+        background: #f1ebe0;
+        color: #161310;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <span class="code">HTTP 404</span>
+      <h1>Uninked sketchbook page</h1>
+      <p>
+        This route does not exist in Inkwell UI. Return to the field sketchbook or browse the UI specimen book directly.
+      </p>
+      <div class="actions">
+        <a class="primary" href="./">Back to Sketchbook</a>
+        <a class="secondary" href="./components/">Open Catalog</a>
+        <a class="secondary" href="./docs/">Docs</a>
+      </div>
+    </main>
     <script>
       (function () {
-        try {
-          var full = window.location.pathname + window.location.search + window.location.hash;
-          window.sessionStorage.setItem("inkwell:spa-redirect", full);
-          var base = window.location.pathname.indexOf("/inkwell-ui/") === 0 ? "/inkwell-ui/" : "/";
-          window.location.replace(base);
-        } catch (e) {
-          window.location.replace("/");
-        }
+        var base = window.location.pathname.indexOf("/inkwell-ui/") === 0 ? "/inkwell-ui/" : "/";
+        var links = document.querySelectorAll(".actions a");
+        if (links[0]) links[0].href = base;
+        if (links[1]) links[1].href = base + "components/";
+        if (links[2]) links[2].href = base + "docs/";
       })();
     </script>
-  </head>
-  <body></body>
+  </body>
 </html>

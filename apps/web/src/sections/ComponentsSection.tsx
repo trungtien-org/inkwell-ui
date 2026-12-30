@@ -1,9 +1,48 @@
 import * as React from "react";
-import { Badge, Button, EmptyState, SearchInput, TooltipProvider } from "inkwell-ui";
+import { Button, EmptyState, SearchInput, TooltipProvider } from "inkwell-ui";
 import { ShowcaseCard } from "../components/ShowcaseCard";
 import { BLOCKS_SHOWCASE_ITEMS } from "../data/blocks-showcase";
 import { UI_SHOWCASE_ITEMS } from "../data/ui-showcase";
 import type { Locale } from "../i18n";
+import { rankShowcaseItems } from "../lib/search-rank";
+
+// Put flagship interactive UI controls first; place Foundation (provider & icon pack) at the end
+// so technical wrappers never push real interactive component examples below the fold.
+const CURATED_FIRST_SLUGS = [
+  "button",
+  "input",
+  "segmented-control",
+  "tabs",
+  "card",
+  "dialog",
+  "select",
+  "color-swatch-picker",
+  "rating",
+  "number-stepper",
+  "hold-to-confirm",
+  "switch",
+  "slider",
+  "badge",
+  "table",
+  "meter",
+  "sparkline",
+  "inline-edit",
+];
+
+const FOUNDATION_SLUGS = new Set(["inkwell-provider", "ink-icons"]);
+
+const ORDERED_UI_ITEMS = [...UI_SHOWCASE_ITEMS].sort((a, b) => {
+  const aFound = FOUNDATION_SLUGS.has(a.slug);
+  const bFound = FOUNDATION_SLUGS.has(b.slug);
+  if (aFound !== bFound) return aFound ? 1 : -1;
+
+  const ai = CURATED_FIRST_SLUGS.indexOf(a.slug);
+  const bi = CURATED_FIRST_SLUGS.indexOf(b.slug);
+  if (ai !== -1 && bi !== -1) return ai - bi;
+  if (ai !== -1) return -1;
+  if (bi !== -1) return 1;
+  return 0;
+});
 
 export function ComponentsSection({
   locale,
@@ -18,70 +57,60 @@ export function ComponentsSection({
 
   const categories = React.useMemo(() => {
     const map = new Map<string, { label: string; labelVi: string; count: number }>();
-    for (const item of UI_SHOWCASE_ITEMS) {
+    for (const item of ORDERED_UI_ITEMS) {
       const existing = map.get(item.category);
       if (existing) existing.count += 1;
       else map.set(item.category, { label: item.category, labelVi: item.categoryVi, count: 1 });
     }
     const entries = Array.from(map.entries());
-    entries.sort((a, b) => (a[0] === "Micro-Controls" ? -1 : b[0] === "Micro-Controls" ? 1 : 0));
+    // Move Foundation to the end of category pills so real UI controls come first
+    entries.sort((a, b) => {
+      if (a[0] === "Foundation") return 1;
+      if (b[0] === "Foundation") return -1;
+      return 0;
+    });
     return entries;
   }, []);
 
   const filtered = React.useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return UI_SHOWCASE_ITEMS.filter((item) => {
-      if (category !== "All" && item.category !== category) return false;
-      if (!q) return true;
-      return (
-        item.slug.toLowerCase().includes(q) ||
-        item.title.toLowerCase().includes(q) ||
-        item.titleVi.toLowerCase().includes(q) ||
-        item.description.toLowerCase().includes(q) ||
-        item.descriptionVi.toLowerCase().includes(q)
-      );
-    });
+    const inCategory =
+      category === "All"
+        ? ORDERED_UI_ITEMS
+        : ORDERED_UI_ITEMS.filter((item) => item.category === category);
+    return rankShowcaseItems(inCategory, query);
   }, [query, category]);
 
-  const totalLive = UI_SHOWCASE_ITEMS.length + BLOCKS_SHOWCASE_ITEMS.length;
+  const uiControlCount = UI_SHOWCASE_ITEMS.length - 2;
 
   return (
     <TooltipProvider>
-      <div className="space-y-7">
-        {/* Header + Live Coverage Counter */}
-        <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="space-y-6">
+        {/* Clean Specimen Book Header */}
+        <header className="flex flex-col gap-4 border-b border-dashed border-[var(--ink-border-subtle)] pb-5 md:flex-row md:items-end md:justify-between">
           <div className="min-w-0 space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="ink-font-display text-3xl font-bold">
-                <span className="ink-tabular">{UI_SHOWCASE_ITEMS.length}</span> Base UI Components (100% Live)
-              </h1>
-              <Badge variant="seal" className="ink-tabular">
-                {UI_SHOWCASE_ITEMS.length} / {UI_SHOWCASE_ITEMS.length} {vi ? "UI đang chạy" : "UI live"}
-              </Badge>
-              <Badge variant="wash" className="ink-tabular">
-                {totalLive} / {totalLive} {vi ? "tổng mục live" : "total items live"}
-              </Badge>
-            </div>
-            <p className="text-sm text-[var(--ink-muted)]">
+            <h1 className="ink-font-serif text-3xl font-bold text-[var(--ink-fg)]">
+              {vi ? "Sổ mẫu thành phần UI" : "UI Component Specimen Book"}
+            </h1>
+            <p className="max-w-2xl text-sm leading-relaxed text-[var(--ink-muted)]">
               {vi
-                ? "Bấm 'Chi tiết' trên bất kỳ thẻ nào để mở trang /docs/:slug với bảng Props TypeScript, chuyển 5 chất liệu trực tiếp và lệnh shadcn add."
-                : "Click 'Docs' on any card to open /docs/:slug with auto-extracted TypeScript Props, 5-medium switcher, and working shadcn add commands."}
+                ? `${uiControlCount} thành phần UI tương tác và 2 mục nền tảng (Provider, Bộ Icon) trong tổng số 114 mục registry (${BLOCKS_SHOWCASE_ITEMS.length} khối minh họa và 1 bộ style tách riêng). Nhấn “Chi tiết” để mở bảng Props và sân chơi 5 chất liệu.`
+                : `${uiControlCount} interactive UI controls plus 2 foundation items (Provider & Icon pack) out of 114 registry items (${BLOCKS_SHOWCASE_ITEMS.length} illustrated blocks and 1 theme stylesheet live in their own tabs). Open “Docs” on any specimen for its Props table and 5-medium playground.`}
             </p>
           </div>
 
-          <div className="w-full sm:w-72">
+          <div className="w-full md:w-72">
             <SearchInput
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onClear={() => setQuery("")}
-              placeholder={vi ? "Tìm component..." : "Search components..."}
+              placeholder={vi ? "Tìm nút, input, bảng màu, triện..." : "Search button, input, swatch, seal..."}
               className="h-9 w-full text-base sm:text-sm"
             />
           </div>
-        </div>
+        </header>
 
-        {/* Category Filter Pills */}
-        <div className="flex flex-wrap items-center gap-1.5">
+        {/* Category Filter Strip */}
+        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={vi ? "Lọc theo nhóm" : "Filter by category"}>
           <button
             type="button"
             aria-pressed={category === "All"}
@@ -89,7 +118,7 @@ export function ComponentsSection({
             className={`ink-tabular ink-touch cursor-pointer border px-3 py-1 text-xs font-medium [border-radius:var(--ink-radius-pill)] ${
               category === "All"
                 ? "border-[var(--ink-border)] bg-[var(--ink-accent)] text-[var(--ink-accent-fg)]"
-                : "border-[var(--ink-border-subtle)] bg-[var(--ink-surface)] text-[var(--ink-muted)] hover:text-[var(--ink-fg)]"
+                : "border-[var(--ink-border-subtle)] bg-[var(--ink-surface)] text-[var(--ink-muted)] hover:border-[var(--ink-border)] hover:text-[var(--ink-fg)]"
             }`}
           >
             {vi ? "Tất cả" : "All"} ({UI_SHOWCASE_ITEMS.length})
@@ -103,7 +132,7 @@ export function ComponentsSection({
               className={`ink-tabular ink-touch cursor-pointer border px-3 py-1 text-xs font-medium [border-radius:var(--ink-radius-pill)] ${
                 category === key
                   ? "border-[var(--ink-border)] bg-[var(--ink-accent)] text-[var(--ink-accent-fg)]"
-                  : "border-[var(--ink-border-subtle)] bg-[var(--ink-surface)] text-[var(--ink-muted)] hover:text-[var(--ink-fg)]"
+                  : "border-[var(--ink-border-subtle)] bg-[var(--ink-surface)] text-[var(--ink-muted)] hover:border-[var(--ink-border)] hover:text-[var(--ink-fg)]"
               }`}
             >
               {vi ? meta.labelVi : meta.label} ({meta.count})
@@ -111,14 +140,35 @@ export function ComponentsSection({
           ))}
         </div>
 
-        {/* Live Grid */}
+        {/* Active Search Status */}
+        {query.trim() ? (
+          <div className="flex items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
+            <span>
+              {vi
+                ? `Tìm thấy ${filtered.length} kết quả cho “${query.trim()}” (ưu tiên khớp tên chính xác)`
+                : `${filtered.length} matches for “${query.trim()}” (ranked by exact name first)`}
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                setCategory("All");
+              }}
+              className="cursor-pointer font-medium text-[var(--ink-accent)] underline underline-offset-4"
+            >
+              {vi ? "Đặt lại" : "Reset"}
+            </button>
+          </div>
+        ) : null}
+
+        {/* Specimen Grid */}
         {filtered.length === 0 ? (
           <EmptyState
             title={vi ? "Trang giấy còn trắng" : "A fresh sheet of paper"}
             description={
               vi
-                ? "Không tìm thấy component khớp với bộ lọc hiện tại. Thử xóa từ khóa để xem lại đầy đủ."
-                : "No components match your current filter. Clear the search query to browse all items."
+                ? "Không có thành phần nào khớp với từ khóa hiện tại. Thử xóa bộ lọc để xem lại toàn bộ sổ mẫu."
+                : "No components match your current filter. Clear the search query to browse the full specimen book."
             }
             action={
               <Button
@@ -134,7 +184,7 @@ export function ComponentsSection({
             }
           />
         ) : (
-          <div className="grid grid-flow-dense grid-cols-1 gap-7 lg:grid-cols-2">
+          <div className="grid grid-flow-dense grid-cols-1 gap-5 lg:grid-cols-2">
             {filtered.map((item) => (
               <ShowcaseCard
                 key={item.slug}

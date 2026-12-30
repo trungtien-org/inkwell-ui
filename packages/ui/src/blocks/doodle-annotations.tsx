@@ -1,9 +1,9 @@
 /**
- * @registry name="doodle-annotations" type="block" title="DoodleUnderline, DoodleCircle, HighlighterMark & MarginNote" description="Hand-drawn wavy/double/chalk-double/highlighter/brush underlines, organic hand-circled emphasis loops, translucent watercolor highlighter sweeps, and editorial margin annotations." dependencies="clsx, tailwind-merge"
+ * @registry name="doodle-annotations" type="block" title="DoodleUnderline, DoodleCircle, HighlighterMark, MarginNote, StickyNote, PaperTape & DoodleConnector" description="Hand-drawn underlines, organic hand-circled emphasis loops, translucent watercolor highlighters, editorial margin annotations, taped field-journal sticky notes, and curved SVG callout connectors." dependencies="clsx, tailwind-merge"
  */
 import * as React from "react";
 import { cn } from "../lib/cn";
-import { sketchCircleLoop, sketchUnderline } from "../lib/sketch-engine";
+import { sketchArrow, sketchCircleLoop, sketchUnderline } from "../lib/sketch-engine";
 import { useInkwell } from "../provider/InkwellProvider";
 
 export interface DoodleUnderlineProps extends React.HTMLAttributes<HTMLSpanElement> {
@@ -179,5 +179,162 @@ export function MarginNote({
         <div className="mt-1 text-right text-xs text-[var(--ink-muted)]">— {author}</div>
       ) : null}
     </aside>
+  );
+}
+
+export interface PaperTapeProps extends React.HTMLAttributes<HTMLSpanElement> {
+  tone?: "cream" | "sage" | "vermilion" | "ochre";
+  angle?: number;
+}
+
+const TAPE_TONES: Record<NonNullable<PaperTapeProps["tone"]>, string> = {
+  cream: "rgba(232, 222, 198, 0.78)",
+  sage: "rgba(148, 184, 162, 0.56)",
+  vermilion: "rgba(212, 92, 74, 0.44)",
+  ochre: "rgba(224, 182, 86, 0.58)",
+};
+
+export function PaperTape({
+  tone = "cream",
+  angle = -3,
+  className,
+  style,
+  ...props
+}: PaperTapeProps) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none inline-block h-4 w-16 border-x border-dashed border-[var(--ink-border-subtle)]/70 shadow-[0_1px_2px_rgba(0,0,0,0.08)]",
+        className,
+      )}
+      style={{
+        backgroundColor: TAPE_TONES[tone],
+        transform: `rotate(${angle}deg)`,
+        clipPath: "polygon(3% 0%, 97% 2%, 100% 35%, 96% 72%, 99% 100%, 2% 98%, 0% 62%, 4% 28%)",
+        ...style,
+      }}
+      {...props}
+    />
+  );
+}
+
+export interface StickyNoteProps extends React.HTMLAttributes<HTMLElement> {
+  title?: string;
+  tag?: string;
+  date?: string;
+  tone?: "paper" | "butter" | "sage" | "coral";
+  tape?: boolean;
+  tapeTone?: PaperTapeProps["tone"];
+  footer?: React.ReactNode;
+}
+
+const STICKY_TONES: Record<NonNullable<StickyNoteProps["tone"]>, string> = {
+  paper: "bg-[var(--ink-surface)]",
+  butter: "bg-[color-mix(in_srgb,var(--ink-wash-c)_68%,var(--ink-surface))]",
+  sage: "bg-[color-mix(in_srgb,var(--ink-wash-b)_65%,var(--ink-surface))]",
+  coral: "bg-[color-mix(in_srgb,var(--ink-wash-a)_65%,var(--ink-surface))]",
+};
+
+export function StickyNote({
+  title,
+  tag,
+  date,
+  tone = "paper",
+  tape = true,
+  tapeTone = "cream",
+  footer,
+  className,
+  children,
+  ...props
+}: StickyNoteProps) {
+  return (
+    <article
+      className={cn(
+        "relative border border-[var(--ink-border-subtle)] px-4 pt-4 pb-3.5 text-[var(--ink-fg)] shadow-[0_3px_10px_-6px_var(--ink-shadow-color)] [border-radius:var(--ink-radius-sm)]",
+        STICKY_TONES[tone],
+        className,
+      )}
+      {...props}
+    >
+      {tape ? (
+        <PaperTape
+          tone={tapeTone}
+          angle={-2.5}
+          className="absolute -top-2 left-1/2 -translate-x-1/2"
+        />
+      ) : null}
+      {(tag || date) ? (
+        <div className="mb-1.5 flex items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
+          {tag ? <span className="ink-font-hand font-medium text-[var(--ink-accent)]">{tag}</span> : <span />}
+          {date ? <span className="ink-tabular text-[11px]">{date}</span> : null}
+        </div>
+      ) : null}
+      {title ? (
+        <h4 className="ink-font-serif text-sm font-semibold leading-snug text-[var(--ink-fg)]">
+          {title}
+        </h4>
+      ) : null}
+      <div className="mt-1 text-xs leading-relaxed text-[var(--ink-fg)]/90">{children}</div>
+      {footer ? (
+        <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-dashed border-[var(--ink-border-subtle)] pt-2">
+          {footer}
+        </div>
+      ) : null}
+    </article>
+  );
+}
+
+export interface DoodleConnectorProps extends React.SVGAttributes<SVGSVGElement> {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  seed?: string;
+  color?: string;
+  active?: boolean;
+}
+
+export function DoodleConnector({
+  x1,
+  y1,
+  x2,
+  y2,
+  seed = "connector",
+  color,
+  active = false,
+  className,
+  ...props
+}: DoodleConnectorProps) {
+  const { roughnessValue, animatedStrokes } = useInkwell();
+  const arrow = React.useMemo(
+    () => sketchArrow(x1, y1, x2, y2, { seed, roughness: roughnessValue * 0.75 }),
+    [x1, y1, x2, y2, seed, roughnessValue],
+  );
+
+  return (
+    <svg
+      aria-hidden="true"
+      className={cn("pointer-events-none overflow-visible", className)}
+      {...props}
+    >
+      <path
+        d={arrow.shaft}
+        fill="none"
+        stroke={color ?? (active ? "var(--ink-accent)" : "var(--ink-border-subtle)")}
+        strokeWidth={active ? 2 : 1.3}
+        strokeDasharray={active ? undefined : "4 4"}
+        strokeLinecap="round"
+        className={animatedStrokes && active ? "ink-animate-draw" : undefined}
+      />
+      <path
+        d={arrow.head}
+        fill="none"
+        stroke={color ?? (active ? "var(--ink-accent)" : "var(--ink-border-subtle)")}
+        strokeWidth={active ? 2 : 1.3}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }

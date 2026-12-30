@@ -18,6 +18,7 @@ export interface PalettePickerProps extends React.HTMLAttributes<HTMLDivElement>
   swatches?: PigmentSwatch[];
   value?: string;
   onSelectColor?: (swatch: PigmentSwatch) => void;
+  onCopyHex?: (hex: string) => void;
 }
 
 const DONG_HO_PIGMENTS: PigmentSwatch[] = [
@@ -33,6 +34,7 @@ export function PalettePicker({
   swatches = DONG_HO_PIGMENTS,
   value,
   onSelectColor,
+  onCopyHex,
   className,
   ...props
 }: PalettePickerProps) {
@@ -40,23 +42,52 @@ export function PalettePicker({
   const [selected, setSelected] = React.useState<PigmentSwatch>(
     () => swatches.find((s) => s.hex === value) ?? swatches[0],
   );
-  const [copied, setCopied] = React.useState(false);
+  const [copyStatus, setCopyStatus] = React.useState<"idle" | "copied" | "error">("idle");
+  const timerRef = React.useRef<number | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const scheduleReset = (ms: number) => {
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => {
+      setCopyStatus("idle");
+      timerRef.current = null;
+    }, ms);
+  };
 
   const pick = (s: PigmentSwatch) => {
     playSound("brush");
     setSelected(s);
+    setCopyStatus("idle");
+    if (timerRef.current) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
     onSelectColor?.(s);
   };
 
   const copyHex = async () => {
-    playSound("stamp");
-    try {
-      await navigator.clipboard?.writeText(selected.hex);
-    } catch {
-      // ignore
+    if (timerRef.current) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
     }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1400);
+    try {
+      if (typeof navigator === "undefined" || !navigator.clipboard?.writeText) {
+        throw new Error("Clipboard API unavailable");
+      }
+      await navigator.clipboard.writeText(selected.hex);
+      playSound("stamp");
+      setCopyStatus("copied");
+      onCopyHex?.(selected.hex);
+      scheduleReset(1400);
+    } catch {
+      setCopyStatus("error");
+      scheduleReset(3200);
+    }
   };
 
   return (
@@ -66,7 +97,7 @@ export function PalettePicker({
           <PaletteIcon size={17} className="text-[var(--ink-accent)]" />
           <h4 className="ink-font-display text-base font-bold">Đông Hồ & Watercolor Pan</h4>
         </div>
-        <Badge variant="wash" className="ink-font-mono text-[11px]">
+        <Badge variant="wash" className="ink-font-mono text-[11px] select-text">
           {selected.hex}
         </Badge>
       </div>
@@ -118,12 +149,21 @@ export function PalettePicker({
         <button
           type="button"
           onClick={copyHex}
-          className="ink-interactive inline-flex cursor-pointer items-center gap-1 border border-[var(--ink-border-subtle)] bg-[var(--ink-surface-alt)] px-2.5 py-1 text-xs font-medium [border-radius:var(--ink-radius-sm)]"
+          className={cn(
+            "ink-interactive inline-flex cursor-pointer items-center gap-1 border border-[var(--ink-border-subtle)] bg-[var(--ink-surface-alt)] px-2.5 py-1 text-xs font-medium [border-radius:var(--ink-radius-sm)]",
+            copyStatus === "copied" && "border-[var(--ink-success)] text-[var(--ink-success)]",
+            copyStatus === "error" && "border-[var(--ink-danger)] text-[var(--ink-danger)]",
+          )}
         >
-          {copied ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
-          <span>{copied ? "Copied!" : "Copy Hex"}</span>
+          {copyStatus === "copied" ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
+          <span>{copyStatus === "copied" ? "Copied!" : copyStatus === "error" ? "Copy failed · Retry" : "Copy Hex"}</span>
         </button>
       </div>
+      {copyStatus === "error" ? (
+        <p role="alert" className="text-[11px] font-medium text-[var(--ink-danger)]">
+          Clipboard unavailable — copy {selected.hex} manually or retry.
+        </p>
+      ) : null}
     </div>
   );
 }

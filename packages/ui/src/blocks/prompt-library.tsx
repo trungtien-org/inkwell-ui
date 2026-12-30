@@ -19,6 +19,7 @@ export interface PromptItem {
 
 export interface PromptLibraryProps extends React.HTMLAttributes<HTMLDivElement> {
   items?: PromptItem[];
+  onCopyPrompt?: (item: PromptItem) => void;
 }
 
 const DEFAULT_PROMPTS: PromptItem[] = [
@@ -45,6 +46,7 @@ const DEFAULT_PROMPTS: PromptItem[] = [
 
 export function PromptLibrary({
   items: initialItems = DEFAULT_PROMPTS,
+  onCopyPrompt,
   className,
   ...props
 }: PromptLibraryProps) {
@@ -52,7 +54,22 @@ export function PromptLibrary({
   const [items, setItems] = React.useState(initialItems);
   const [query, setQuery] = React.useState("");
   const [cat, setCat] = React.useState("All");
-  const [copiedId, setCopiedId] = React.useState<string | null>(null);
+  const [copyFeedback, setCopyFeedback] = React.useState<{ id: string; state: "copied" | "error" } | null>(null);
+  const timerRef = React.useRef<number | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const scheduleReset = (ms: number) => {
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => {
+      setCopyFeedback(null);
+      timerRef.current = null;
+    }, ms);
+  };
 
   const categories = React.useMemo(
     () => ["All", ...Array.from(new Set(items.map((i) => i.category)))],
@@ -71,14 +88,23 @@ export function PromptLibrary({
   });
 
   const copyPrompt = async (item: PromptItem) => {
-    playSound("stamp");
-    try {
-      await navigator.clipboard?.writeText(item.prompt);
-    } catch {
-      // ignore
+    if (timerRef.current) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
     }
-    setCopiedId(item.id);
-    window.setTimeout(() => setCopiedId(null), 1500);
+    try {
+      if (typeof navigator === "undefined" || !navigator.clipboard?.writeText) {
+        throw new Error("Clipboard API unavailable");
+      }
+      await navigator.clipboard.writeText(item.prompt);
+      playSound("stamp");
+      setCopyFeedback({ id: item.id, state: "copied" });
+      onCopyPrompt?.(item);
+      scheduleReset(1500);
+    } catch {
+      setCopyFeedback({ id: item.id, state: "error" });
+      scheduleReset(3200);
+    }
   };
 
   const toggleFav = (id: string) => {
@@ -115,36 +141,46 @@ export function PromptLibrary({
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-        {filtered.map((item) => (
-          <div key={item.id} className="ink-surface flex flex-col justify-between gap-2.5 p-3">
-            <div className="space-y-1.5">
-              <div className="flex items-start justify-between gap-2">
-                <span className="ink-font-display text-sm font-bold leading-snug">{item.title}</span>
-                <button
-                  type="button"
-                  aria-label="Toggle favorite"
-                  onClick={() => toggleFav(item.id)}
-                  className={cn(
-                    "cursor-pointer",
-                    item.favorite ? "text-[var(--ink-warning)]" : "text-[var(--ink-muted)]",
-                  )}
-                >
-                  <StarIcon size={14} />
-                </button>
-              </div>
-              <Badge variant="wash" className="py-0 text-[11px]">
-                {item.category}
-              </Badge>
-              <p className="text-xs leading-relaxed text-[var(--ink-muted)]">{item.prompt}</p>
-            </div>
+      {copyFeedback?.state === "error" ? (
+        <p role="alert" className="text-xs font-medium text-[var(--ink-danger)]">
+          Clipboard unavailable — select the prompt text manually or retry.
+        </p>
+      ) : null}
 
-            <Button size="sm" variant="outline" onClick={() => copyPrompt(item)} className="w-full">
-              {copiedId === item.id ? <CheckIcon size={13} /> : <CopyIcon size={13} />}
-              {copiedId === item.id ? "Copied Prompt!" : "Copy Prompt"}
-            </Button>
-          </div>
-        ))}
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+        {filtered.map((item) => {
+          const isCopied = copyFeedback?.id === item.id && copyFeedback.state === "copied";
+          const isError = copyFeedback?.id === item.id && copyFeedback.state === "error";
+          return (
+            <div key={item.id} className="ink-surface flex flex-col justify-between gap-2.5 p-3">
+              <div className="space-y-1.5">
+                <div className="flex items-start justify-between gap-2">
+                  <span className="ink-font-display text-sm font-bold leading-snug">{item.title}</span>
+                  <button
+                    type="button"
+                    aria-label="Toggle favorite"
+                    onClick={() => toggleFav(item.id)}
+                    className={cn(
+                      "cursor-pointer",
+                      item.favorite ? "text-[var(--ink-warning)]" : "text-[var(--ink-muted)]",
+                    )}
+                  >
+                    <StarIcon size={14} />
+                  </button>
+                </div>
+                <Badge variant="wash" className="py-0 text-[11px]">
+                  {item.category}
+                </Badge>
+                <p className="text-xs leading-relaxed text-[var(--ink-muted)] select-text">{item.prompt}</p>
+              </div>
+
+              <Button size="sm" variant="outline" onClick={() => copyPrompt(item)} className="w-full">
+                {isCopied ? <CheckIcon size={13} /> : <CopyIcon size={13} />}
+                {isCopied ? "Copied Prompt!" : isError ? "Copy failed · Retry" : "Copy Prompt"}
+              </Button>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

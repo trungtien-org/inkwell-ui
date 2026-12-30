@@ -791,6 +791,13 @@
     },
     {
       "interfaceName": "CopyFieldProps",
+      "name": "errorLabel",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "CopyFieldProps",
       "name": "onCopy",
       "required": false,
       "type": "(value: string) => void",
@@ -1843,6 +1850,13 @@
       "required": false,
       "type": "boolean",
       "description": ""
+    },
+    {
+      "interfaceName": "SecretFieldProps",
+      "name": "onCopy",
+      "required": false,
+      "type": "() => void",
+      "description": ""
     }
   ],
   "segmented-control": [],
@@ -2729,6 +2743,13 @@
       "required": false,
       "type": "(swatch: PigmentSwatch) => void",
       "description": ""
+    },
+    {
+      "interfaceName": "PalettePickerProps",
+      "name": "onCopyHex",
+      "required": false,
+      "type": "(hex: string) => void",
+      "description": ""
     }
   ],
   "pricing-table": [
@@ -2769,6 +2790,13 @@
       "name": "items",
       "required": false,
       "type": "PromptItem[]",
+      "description": ""
+    },
+    {
+      "interfaceName": "PromptLibraryProps",
+      "name": "onCopyPrompt",
+      "required": false,
+      "type": "(item: PromptItem) => void",
       "description": ""
     }
   ],

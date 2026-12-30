@@ -114,11 +114,22 @@ export function ComponentDetailPage({
   const [previewMode, setPreviewMode] = React.useState<InkwellMode>(globalMode);
   const [previewRoughness, setPreviewRoughness] = React.useState<InkwellRoughness>(globalRoughness);
   const [copyState, setCopyState] = React.useState<"idle" | "copied" | "error">("idle");
+  const copyTimerRef = React.useRef<number | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   React.useEffect(() => {
     setPreviewTheme(globalTheme);
     setPreviewMode(globalMode);
     setPreviewRoughness(globalRoughness);
+    if (copyTimerRef.current) {
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = null;
+    }
     setCopyState("idle");
   }, [globalTheme, globalMode, globalRoughness, slug]);
 
@@ -165,14 +176,26 @@ export function ComponentDetailPage({
     : `<InkwellProvider target="self" theme="${previewTheme}" mode="${previewMode}" roughness="${previewRoughness}">\n  ${item.code.split("\n").join("\n  ")}\n</InkwellProvider>`;
 
   const copyShadcn = async () => {
+    if (copyTimerRef.current) {
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = null;
+    }
     try {
-      if (!navigator.clipboard?.writeText) throw new Error("Clipboard API unavailable");
+      if (typeof navigator === "undefined" || !navigator.clipboard?.writeText) {
+        throw new Error("Clipboard API unavailable");
+      }
       await navigator.clipboard.writeText(shadcnCmd);
       setCopyState("copied");
-      window.setTimeout(() => setCopyState("idle"), 1800);
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopyState("idle");
+        copyTimerRef.current = null;
+      }, 1800);
     } catch {
       setCopyState("error");
-      window.setTimeout(() => setCopyState("idle"), 2600);
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopyState("idle");
+        copyTimerRef.current = null;
+      }, 3000);
     }
   };
 

@@ -738,9 +738,28 @@ function AlertDialogInteractiveDemo({ vi }: { vi: boolean }) {
 }
 
 function DropdownMenuInteractiveDemo({ vi }: { vi: boolean }) {
-  const [sheets, setSheets] = React.useState<{ id: number; label: string; sealed: boolean }[]>([
-    { id: 1, label: vi ? "Tờ mẫu #1 · Cành sen" : "Sheet #1 · Lotus", sealed: false },
-  ]);
+  const initialSheets = React.useMemo(
+    () => [{ id: 1, label: vi ? "Tờ mẫu #1 · Cành sen" : "Sheet #1 · Lotus", sealed: false }],
+    [vi],
+  );
+  const [sheets, setSheets] = React.useState(initialSheets);
+  const [history, setHistory] = React.useState<typeof initialSheets[]>([]);
+
+  const applyUpdate = (updater: (prev: typeof initialSheets) => typeof initialSheets) => {
+    setSheets((prev) => {
+      setHistory((h) => [...h.slice(-9), prev]);
+      return updater(prev);
+    });
+  };
+
+  const handleUndo = () => {
+    setHistory((h) => {
+      const last = h[h.length - 1];
+      if (!last) return h;
+      setSheets(last);
+      return h.slice(0, -1);
+    });
+  };
 
   const exportSpecimenSvg = () => {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80"><rect width="240" height="80" fill="#fbf8f1" stroke="#181411" stroke-width="2"/><text x="16" y="46" font-family="serif" font-size="16" fill="#181411">Inkwell Sheets: ${sheets.length}</text></svg>`;
@@ -765,14 +784,14 @@ function DropdownMenuInteractiveDemo({ vi }: { vi: boolean }) {
           <DropdownMenuContent>
             <DropdownMenuItem
               onClick={() =>
-                setSheets((prev) => prev.map((s, idx) => (idx === 0 ? { ...s, sealed: !s.sealed } : s)))
+                applyUpdate((prev) => prev.map((s, idx) => (idx === 0 ? { ...s, sealed: !s.sealed } : s)))
               }
             >
               {vi ? "Đóng triện đỏ" : "Apply Red Seal"}
             </DropdownMenuItem>
             <DropdownMenuItem
               onClick={() =>
-                setSheets((prev) => [
+                applyUpdate((prev) => [
                   ...prev,
                   {
                     id: prev.length + 1,
@@ -790,15 +809,23 @@ function DropdownMenuInteractiveDemo({ vi }: { vi: boolean }) {
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
-        {sheets.length > 1 || sheets[0]?.sealed ? (
-          <Button
-            size="sm"
-            variant="ghost"
-            onClick={() => setSheets([{ id: 1, label: vi ? "Tờ mẫu #1 · Cành sen" : "Sheet #1 · Lotus", sealed: false }])}
-          >
-            {vi ? "Đặt lại" : "Reset"}
+        <div className="flex items-center gap-1.5">
+          <Button size="sm" variant="outline" disabled={history.length === 0} onClick={handleUndo}>
+            {vi ? "Hoàn tác" : "Undo"}
           </Button>
-        ) : null}
+          {sheets.length > 1 || sheets[0]?.sealed ? (
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => {
+                setHistory([]);
+                setSheets(initialSheets);
+              }}
+            >
+              {vi ? "Đặt lại" : "Reset"}
+            </Button>
+          ) : null}
+        </div>
       </div>
 
       <ul className="space-y-1.5" data-testid="dropdown-sheets-list">

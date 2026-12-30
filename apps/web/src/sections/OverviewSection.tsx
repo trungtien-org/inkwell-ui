@@ -86,13 +86,10 @@ export function OverviewSection({
     vi ? "Sổ sen Hồ Tây · Tháng Sáu" : "West Lake Lotus · June Study",
   );
   const [sealDone, setSealDone] = React.useState(false);
-  const [actionLog, setActionLog] = React.useState<string>(
-    vi ? "Chưa có thao tác · chọn nút để thử" : "Ready · click any action below",
-  );
+  const [savedEditions, setSavedEditions] = React.useState<string[]>([]);
 
   React.useEffect(() => {
     setSheetLabel(vi ? "Sổ sen Hồ Tây · Tháng Sáu" : "West Lake Lotus · June Study");
-    setActionLog(vi ? "Chưa có thao tác · chọn nút để thử" : "Ready · click any action below");
   }, [vi]);
 
   return (
@@ -276,11 +273,10 @@ export function OverviewSection({
                 variant="primary"
                 onClick={() => {
                   playSound("toggle");
-                  setActionLog(
-                    vi
-                      ? `Đã lưu nháp “${sheetLabel}” (${copies} bản)`
-                      : `Saved draft “${sheetLabel}” (${copies} copies)`,
-                  );
+                  const entry = vi
+                    ? `${sheetLabel} · ${copies} bản · ${inkDensity}%`
+                    : `${sheetLabel} · ${copies} copies · ${inkDensity}%`;
+                  setSavedEditions((prev) => [entry, ...prev]);
                 }}
               >
                 {vi ? "Lưu bản vẽ" : "Save Study"}
@@ -291,12 +287,9 @@ export function OverviewSection({
                 onClick={() => {
                   playSound("toggle");
                   setInkDensity((d) => Math.min(100, d + 8));
-                  setActionLog(
-                    vi ? "Đã tăng sắc tố thêm +8%" : "Boosted pigment glaze by +8%",
-                  );
                 }}
               >
-                {vi ? "Pha màu" : "Mix Wash"}
+                {vi ? "Pha màu (+8%)" : "Mix Wash (+8%)"}
               </Button>
               <Button
                 size="sm"
@@ -306,15 +299,28 @@ export function OverviewSection({
                   setCopies(3);
                   setInkDensity(74);
                   setSealDone(false);
-                  setActionLog(vi ? "Đã đặt lại bảng thử về mặc định" : "Reset workbench to defaults");
+                  setSavedEditions([]);
                 }}
               >
                 {vi ? "Đặt lại" : "Reset"}
               </Button>
             </div>
-            <p role="status" className="text-[11px] text-[var(--ink-muted)]">
-              {actionLog}
-            </p>
+            {savedEditions.length > 0 ? (
+              <ul className="space-y-1 text-[11px]" aria-label={vi ? "Bản in thử đã lưu tạm" : "Saved sample editions"}>
+                {savedEditions.slice(0, 3).map((entry, idx) => (
+                  <li key={`${entry}-${idx}`} className="ink-well flex items-center justify-between gap-2 px-2.5 py-1 text-[var(--ink-fg)]">
+                    <span className="truncate">{entry}</span>
+                    <button
+                      type="button"
+                      onClick={() => setSavedEditions((prev) => prev.filter((_, i) => i !== idx))}
+                      className="shrink-0 cursor-pointer text-[var(--ink-muted)] hover:text-[var(--ink-danger)]"
+                    >
+                      ×
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-dashed border-[var(--ink-border-subtle)] pt-3.5">
               <SealHoldConfirm
                 durationMs={750}

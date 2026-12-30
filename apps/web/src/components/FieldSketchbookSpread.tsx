@@ -1,6 +1,5 @@
 import * as React from "react";
 import {
-  BrushRating,
   Button,
   DownloadIcon,
   INKWELL_ROUGHNESS_LEVELS,
@@ -10,6 +9,7 @@ import {
   PaperTape,
   PigmentSwatchPicker,
   SegmentedControl,
+  Slider,
   StickyNote,
   Textarea,
   WoodblockSeal,
@@ -51,10 +51,10 @@ const SPECIMEN_PARTS: SpecimenPart[] = [
     labelVi: "Hoa Sen Nở",
     latin: "Corolla · Nelumbo",
     noteEn:
-      "Layered cupped petals taper from thick sumi-ink contours to fine 0.7px inner veins, glazed with a warm vermilion-rose wash.",
+      "Asymmetric cupped petals curl softly at the tips with tapered sumi contours, inner seedpod pockets, and translucent vermilion glaze.",
     noteVi:
-      "Cánh sen xếp lớp đổi độ dày nét từ đường viền đậm xuống gân mảnh 0.7px, chấm loang sắc đỏ son và hồng phấn dịu ở đầu cánh.",
-    craftEn: "Variable stroke taper + pigment glaze",
+      "Cánh sen nở tự nhiên hơi uốn lệch ở đầu cánh, đổi độ dày nét từ viền đậm xuống gân mảnh 0.7px, chấm loang đỏ son quanh gương sen.",
+    craftEn: "Organic taper + pigment glaze",
     craftVi: "Nét đổi độ dày + mảng loang sắc tố",
     defaultNoteTitleEn: "Petal wash balance",
     defaultNoteTitleVi: "Cân sắc đầu cánh sen",
@@ -142,6 +142,14 @@ const ROUGHNESS_LABEL: Record<InkwellRoughness, { en: string; vi: string }> = {
   expressive: { en: "Bold", vi: "Đậm nét" },
 };
 
+interface PartDraft {
+  title: string;
+  body: string;
+  dirty: boolean;
+}
+
+type DraftMap = Record<SpecimenPartId, PartDraft>;
+
 interface PinnedFieldNote {
   id: string;
   partId: SpecimenPartId;
@@ -150,10 +158,82 @@ interface PinnedFieldNote {
   medium: InkwellTheme;
   pigmentName: string;
   pigmentHex: string;
-  saturation: number;
+  inkDepth: number;
   stamped: boolean;
   tone: "paper" | "butter" | "sage" | "coral";
   date: string;
+}
+
+interface FieldJournalSnapshot {
+  theme: InkwellTheme;
+  roughness: InkwellRoughness;
+  pigmentHex: string;
+  inkDepth: number;
+  selectedPart: SpecimenPartId;
+  pinnedNotes: PinnedFieldNote[];
+}
+
+function createDefaultDrafts(locale: Locale): DraftMap {
+  const vi = locale === "vi";
+  return {
+    bloom: {
+      title: vi ? SPECIMEN_PARTS[0].defaultNoteTitleVi : SPECIMEN_PARTS[0].defaultNoteTitleEn,
+      body: vi ? SPECIMEN_PARTS[0].defaultNoteBodyVi : SPECIMEN_PARTS[0].defaultNoteBodyEn,
+      dirty: false,
+    },
+    bud: {
+      title: vi ? SPECIMEN_PARTS[1].defaultNoteTitleVi : SPECIMEN_PARTS[1].defaultNoteTitleEn,
+      body: vi ? SPECIMEN_PARTS[1].defaultNoteBodyVi : SPECIMEN_PARTS[1].defaultNoteBodyEn,
+      dirty: false,
+    },
+    leaf: {
+      title: vi ? SPECIMEN_PARTS[2].defaultNoteTitleVi : SPECIMEN_PARTS[2].defaultNoteTitleEn,
+      body: vi ? SPECIMEN_PARTS[2].defaultNoteBodyVi : SPECIMEN_PARTS[2].defaultNoteBodyEn,
+      dirty: false,
+    },
+    dragonfly: {
+      title: vi ? SPECIMEN_PARTS[3].defaultNoteTitleVi : SPECIMEN_PARTS[3].defaultNoteTitleEn,
+      body: vi ? SPECIMEN_PARTS[3].defaultNoteBodyVi : SPECIMEN_PARTS[3].defaultNoteBodyEn,
+      dirty: false,
+    },
+  };
+}
+
+function makeDefaultNotes(locale: Locale): PinnedFieldNote[] {
+  return [
+    {
+      id: "seed-1",
+      partId: "bloom",
+      title: locale === "vi" ? "Quan sát cánh sen sớm" : "Morning petal wash study",
+      body:
+        locale === "vi"
+          ? "Chấm đỏ son Thiên Thai ở đầu cánh, thả nhạt dần về gốc gương sen để lộ thớ giấy."
+          : "Tap Thien Thai vermilion at the petal tips, bleeding gently toward the golden seedpod.",
+      medium: "woodblock",
+      pigmentName: "Son Thiên Thai",
+      pigmentHex: "#c03221",
+      inkDepth: 80,
+      stamped: true,
+      tone: "butter",
+      date: "06:20",
+    },
+    {
+      id: "seed-2",
+      partId: "dragonfly",
+      title: locale === "vi" ? "Gân cánh chuồn ngòi 0.4mm" : "0.4mm dragonfly wing venation",
+      body:
+        locale === "vi"
+          ? "Đi nét thanh không đè nặng để bốn cánh giữ độ trong trên nền giấy lạnh."
+          : "Keep wing veins whisper-light so all four membranes stay airy over cold-press grain.",
+      medium: "ink",
+      pigmentName: "Chàm Huế",
+      pigmentHex: "#1f565a",
+      inkDepth: 65,
+      stamped: false,
+      tone: "sage",
+      date: "06:45",
+    },
+  ];
 }
 
 function getThemePalette(theme: InkwellTheme, mode: InkwellMode, accentHex: string) {
@@ -168,7 +248,7 @@ function getThemePalette(theme: InkwellTheme, mode: InkwellMode, accentHex: stri
       leafUnder: dark ? "#43877b" : "#7ba68c",
       stemFill: dark ? "#3f7a68" : "#29594b",
       accent: accentHex,
-      washOpacity: dark ? 0.34 : 0.88,
+      washOpacity: dark ? 0.42 : 0.88,
       woodblockOffset: true,
       showDraftGuides: false,
       showWatercolorFilter: false,
@@ -188,7 +268,7 @@ function getThemePalette(theme: InkwellTheme, mode: InkwellMode, accentHex: stri
       leafUnder: dark ? "rgba(120,196,250,0.22)" : "rgba(29,78,137,0.16)",
       stemFill: dark ? "#78c4fa" : "#1d4e89",
       accent: dark ? "#f29664" : "#c2572a",
-      washOpacity: 0.55,
+      washOpacity: 0.58,
       woodblockOffset: false,
       showDraftGuides: true,
       showWatercolorFilter: false,
@@ -228,7 +308,7 @@ function getThemePalette(theme: InkwellTheme, mode: InkwellMode, accentHex: stri
       leafUnder: dark ? "#b9e8cb" : "#568a7f",
       stemFill: dark ? "#a8e0bc" : "#1f5a54",
       accent: dark ? "#ffe07d" : accentHex,
-      washOpacity: dark ? 0.24 : 0.2,
+      washOpacity: dark ? 0.28 : 0.22,
       woodblockOffset: false,
       showDraftGuides: false,
       showWatercolorFilter: false,
@@ -238,7 +318,6 @@ function getThemePalette(theme: InkwellTheme, mode: InkwellMode, accentHex: stri
       strokeFine: 1.05,
     };
   }
-  // Fountain ink (default)
   return {
     paper: dark ? "#181614" : "#fdfaf2",
     ink: dark ? "#efe9dc" : "#191512",
@@ -248,7 +327,7 @@ function getThemePalette(theme: InkwellTheme, mode: InkwellMode, accentHex: stri
     leafUnder: dark ? "#5a8a78" : "#688c7b",
     stemFill: dark ? "#d6cec0" : "#24201c",
     accent: accentHex,
-    washOpacity: dark ? 0.22 : 0.18,
+    washOpacity: dark ? 0.24 : 0.2,
     woodblockOffset: false,
     showDraftGuides: false,
     showWatercolorFilter: false,
@@ -259,50 +338,7 @@ function getThemePalette(theme: InkwellTheme, mode: InkwellMode, accentHex: stri
   };
 }
 
-interface FieldJournalSnapshot {
-  theme: InkwellTheme;
-  roughness: InkwellRoughness;
-  pigmentHex: string;
-  selectedPart: SpecimenPartId;
-  pinnedNotes: PinnedFieldNote[];
-}
-
-function makeDefaultNotes(locale: Locale): PinnedFieldNote[] {
-  return [
-    {
-      id: "seed-1",
-      partId: "bloom",
-      title: locale === "vi" ? "Quan sát cánh sen sớm" : "Morning petal wash study",
-      body:
-        locale === "vi"
-          ? "Chấm đỏ son Thiên Thai ở đầu cánh, thả nhạt dần về gốc gương sen để lộ thớ giấy."
-          : "Tap Thien Thai vermilion at the petal tips, bleeding gently toward the golden seedpod.",
-      medium: "woodblock",
-      pigmentName: "Son Thiên Thai",
-      pigmentHex: "#c03221",
-      saturation: 4,
-      stamped: true,
-      tone: "butter",
-      date: "06:20",
-    },
-    {
-      id: "seed-2",
-      partId: "dragonfly",
-      title: locale === "vi" ? "Gân cánh chuồn ngòi 0.4mm" : "0.4mm dragonfly wing venation",
-      body:
-        locale === "vi"
-          ? "Đi nét thanh không đè nặng để bốn cánh giữ độ trong trên nền giấy lạnh."
-          : "Keep wing veins whisper-light so all four membranes stay airy over cold-press grain.",
-      medium: "ink",
-      pigmentName: "Chàm Huế",
-      pigmentHex: "#1f565a",
-      saturation: 3,
-      stamped: false,
-      tone: "sage",
-      date: "06:45",
-    },
-  ];
-}
+const VISIBLE_NOTES_LIMIT = 6;
 
 export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
   const vi = locale === "vi";
@@ -310,50 +346,69 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
   const svgRef = React.useRef<SVGSVGElement | null>(null);
   const [selectedPart, setSelectedPart] = React.useState<SpecimenPartId>("bloom");
   const [pigmentHex, setPigmentHex] = React.useState<string>(FIELD_PIGMENTS[0].value);
-  const [noteTitle, setNoteTitle] = React.useState<string>(
-    vi ? SPECIMEN_PARTS[0].defaultNoteTitleVi : SPECIMEN_PARTS[0].defaultNoteTitleEn,
-  );
-  const [noteBody, setNoteBody] = React.useState<string>(
-    vi ? SPECIMEN_PARTS[0].defaultNoteBodyVi : SPECIMEN_PARTS[0].defaultNoteBodyEn,
-  );
-  const [saturation, setSaturation] = React.useState<number>(4);
+  const [inkDepth, setInkDepth] = React.useState<number>(80);
   const [includeSeal, setIncludeSeal] = React.useState<boolean>(true);
+  const [drafts, setDrafts] = React.useState<DraftMap>(() => createDefaultDrafts(locale));
   const [pinnedNotes, setPinnedNotes] = React.useState<PinnedFieldNote[]>(() =>
     makeDefaultNotes(locale),
   );
+  const [showAllNotes, setShowAllNotes] = React.useState<boolean>(false);
   const [history, setHistory] = React.useState<FieldJournalSnapshot[]>([]);
   const [formError, setFormError] = React.useState<string | null>(null);
   const [exportStatus, setExportStatus] = React.useState<{ ok: boolean; text: string } | null>(null);
 
+  // Translate ONLY untouched (dirty === false) drafts when switching locale — NEVER overwrite user edits!
+  React.useEffect(() => {
+    const freshDefaults = createDefaultDrafts(locale);
+    setDrafts((prev) => ({
+      bloom: prev.bloom.dirty ? prev.bloom : freshDefaults.bloom,
+      bud: prev.bud.dirty ? prev.bud : freshDefaults.bud,
+      leaf: prev.leaf.dirty ? prev.leaf : freshDefaults.leaf,
+      dragonfly: prev.dragonfly.dirty ? prev.dragonfly : freshDefaults.dragonfly,
+    }));
+  }, [locale]);
+
+  const currentDraft = drafts[selectedPart];
+
   const pushSnapshot = React.useCallback(() => {
     setHistory((prev) => [
-      ...prev.slice(-14),
-      { theme, roughness, pigmentHex, selectedPart, pinnedNotes },
+      ...prev.slice(-19),
+      { theme, roughness, pigmentHex, inkDepth, selectedPart, pinnedNotes },
     ]);
-  }, [theme, roughness, pigmentHex, selectedPart, pinnedNotes]);
+  }, [theme, roughness, pigmentHex, inkDepth, selectedPart, pinnedNotes]);
 
   const activePart = SPECIMEN_PARTS.find((p) => p.id === selectedPart) ?? SPECIMEN_PARTS[0];
   const activePigment = FIELD_PIGMENTS.find((p) => p.value === pigmentHex) ?? FIELD_PIGMENTS[0];
   const pal = getThemePalette(theme, mode, pigmentHex);
-  const strokeBoost = roughness === "subtle" ? 0.82 : roughness === "expressive" ? 1.24 : 1;
+
+  // Real inkDepth (25%..100%) drives actual SVG stroke weight, ink opacity, and pigment wash saturation!
+  const depthFactor = inkDepth / 100;
+  const strokeBoost =
+    (roughness === "subtle" ? 0.82 : roughness === "expressive" ? 1.24 : 1) *
+    (0.72 + depthFactor * 0.42);
   const swMain = Number((pal.strokeMain * strokeBoost).toFixed(2));
   const swFine = Number((pal.strokeFine * strokeBoost).toFixed(2));
+  const effectiveWashOpacity = Number(Math.min(0.98, pal.washOpacity * (0.38 + depthFactor * 0.78)).toFixed(2));
+  const inkStrokeOpacity = Number((0.48 + depthFactor * 0.52).toFixed(2));
   const dashAttr = pal.chalkDash ? "6 3" : undefined;
 
   const selectPart = (part: SpecimenPart) => {
     setSelectedPart(part.id);
-    setNoteTitle(vi ? part.defaultNoteTitleVi : part.defaultNoteTitleEn);
-    setNoteBody(vi ? part.defaultNoteBodyVi : part.defaultNoteBodyEn);
     setFormError(null);
     playSound("page");
   };
 
-  React.useEffect(() => {
-    const part = SPECIMEN_PARTS.find((p) => p.id === selectedPart) ?? SPECIMEN_PARTS[0];
-    setNoteTitle(vi ? part.defaultNoteTitleVi : part.defaultNoteTitleEn);
-    setNoteBody(vi ? part.defaultNoteBodyVi : part.defaultNoteBodyEn);
-    setFormError(null);
-  }, [vi, selectedPart]);
+  const updateCurrentDraft = (patch: Partial<Pick<PartDraft, "title" | "body">>) => {
+    setDrafts((prev) => ({
+      ...prev,
+      [selectedPart]: {
+        ...prev[selectedPart],
+        ...patch,
+        dirty: true,
+      },
+    }));
+    if (formError) setFormError(null);
+  };
 
   const handleThemeChange = (next: InkwellTheme) => {
     if (next === theme) return;
@@ -379,10 +434,18 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
     playSound("toggle");
   };
 
+  const handleInkDepthChange = (val: number | readonly number[]) => {
+    const next = Array.isArray(val) ? val[0] : (val as number);
+    if (next === inkDepth) return;
+    pushSnapshot();
+    setInkDepth(next);
+    setExportStatus(null);
+  };
+
   const handlePinNote = (e: React.FormEvent) => {
     e.preventDefault();
-    const cleanTitle = noteTitle.trim();
-    const cleanBody = noteBody.trim();
+    const cleanTitle = currentDraft.title.trim();
+    const cleanBody = currentDraft.body.trim();
     if (cleanTitle.length < 2) {
       setFormError(
         vi
@@ -410,20 +473,21 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
     const mm = String(now.getMinutes()).padStart(2, "0");
 
     const next: PinnedFieldNote = {
-      id: `note-${Date.now()}`,
+      id: `note-${Date.now()}-${pinnedNotes.length}`,
       partId: selectedPart,
       title: cleanTitle,
       body: cleanBody,
       medium: theme,
       pigmentName: activePigment.label,
       pigmentHex: activePigment.value,
-      saturation,
+      inkDepth,
       stamped: includeSeal,
       tone: nextTone,
       date: `${hh}:${mm}`,
     };
 
-    setPinnedNotes((prev) => [next, ...prev].slice(0, 6));
+    // Never drop older notes silently: keep full list and paginate display cleanly
+    setPinnedNotes((prev) => [next, ...prev]);
     playSound("stamp");
   };
 
@@ -440,6 +504,7 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
     setTheme(last.theme);
     setRoughness(last.roughness);
     setPigmentHex(last.pigmentHex);
+    setInkDepth(last.inkDepth);
     setSelectedPart(last.selectedPart);
     setPinnedNotes(last.pinnedNotes);
     setFormError(null);
@@ -451,12 +516,12 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
     setHistory([]);
     setRoughness("hand");
     setPigmentHex(FIELD_PIGMENTS[0].value);
+    setInkDepth(80);
     setSelectedPart("bloom");
-    setNoteTitle(vi ? SPECIMEN_PARTS[0].defaultNoteTitleVi : SPECIMEN_PARTS[0].defaultNoteTitleEn);
-    setNoteBody(vi ? SPECIMEN_PARTS[0].defaultNoteBodyVi : SPECIMEN_PARTS[0].defaultNoteBodyEn);
-    setSaturation(4);
+    setDrafts(createDefaultDrafts(locale));
     setIncludeSeal(true);
     setPinnedNotes(makeDefaultNotes(locale));
+    setShowAllNotes(false);
     setFormError(null);
     setExportStatus(null);
     playSound("page");
@@ -470,7 +535,7 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
       clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
       const xml = `<?xml version="1.0" encoding="UTF-8"?>\n${new XMLSerializer().serializeToString(clone)}`;
       const blob = new Blob([xml], { type: "image/svg+xml;charset=utf-8" });
-      const filename = `inkwell-lotus-${theme}-${roughness}.svg`;
+      const filename = `inkwell-lotus-${theme}-${roughness}-${inkDepth}.svg`;
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -492,6 +557,9 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
       });
     }
   };
+
+  const visibleNotes = showAllNotes ? pinnedNotes : pinnedNotes.slice(0, VISIBLE_NOTES_LIMIT);
+  const hiddenCount = Math.max(0, pinnedNotes.length - visibleNotes.length);
 
   return (
     <section
@@ -542,7 +610,6 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
             className="relative overflow-hidden border border-[var(--ink-border-subtle)] [border-radius:var(--ink-radius-sm)]"
             style={{ backgroundColor: pal.paper }}
           >
-            {/* Subtle Paper Tape holding the specimen plate */}
             <PaperTape
               tone={theme === "woodblock" ? "ochre" : theme === "watercolor" ? "sage" : "cream"}
               angle={-4}
@@ -556,6 +623,9 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
 
             <svg
               ref={svgRef}
+              data-ink-depth={String(inkDepth)}
+              data-stroke-main={String(swMain)}
+              data-wash-opacity={String(effectiveWashOpacity)}
               viewBox="0 0 640 420"
               role="img"
               aria-label={
@@ -566,33 +636,29 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
               className="block h-auto w-full select-none"
             >
               <defs>
-                {/* Watercolor soft pigment wash filter (only on pigment glazes, never on text) */}
                 <filter id="lotus-wc-bloom" x="-12%" y="-12%" width="124%" height="124%">
                   <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="7" result="noise" />
                   <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.2" xChannelSelector="R" yChannelSelector="G" />
                 </filter>
 
-                {/* Fine diagonal dip-pen cross-hatching pattern for Ink & Chalk */}
                 <pattern id="lotus-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
-                  <line x1="0" y1="0" x2="0" y2="7" stroke={pal.ink} strokeWidth="0.75" strokeOpacity="0.34" />
+                  <line x1="0" y1="0" x2="0" y2="7" stroke={pal.ink} strokeWidth="0.75" strokeOpacity={0.22 + depthFactor * 0.24} />
                 </pattern>
 
-                {/* Woodblock horizontal grain texture */}
                 <pattern id="lotus-woodgrain" width="24" height="8" patternUnits="userSpaceOnUse">
                   <path d="M0 3 Q12 1.8 24 3.2" fill="none" stroke={pal.paper} strokeWidth="0.7" strokeOpacity="0.22" />
                 </pattern>
 
-                {/* Radial pigment glazes */}
-                <radialGradient id="petal-wash-grad" cx="50%" cy="22%" r="72%">
-                  <stop offset="0%" stopColor={pal.petalFill} stopOpacity={pal.washOpacity} />
-                  <stop offset="68%" stopColor={pal.petalFill} stopOpacity={pal.washOpacity * 0.42} />
-                  <stop offset="100%" stopColor={pal.petalInner} stopOpacity="0.05" />
+                <radialGradient id="petal-wash-grad" cx="48%" cy="20%" r="74%">
+                  <stop offset="0%" stopColor={pal.petalFill} stopOpacity={effectiveWashOpacity} />
+                  <stop offset="68%" stopColor={pal.petalFill} stopOpacity={Number((effectiveWashOpacity * 0.44).toFixed(2))} />
+                  <stop offset="100%" stopColor={pal.petalInner} stopOpacity="0.06" />
                 </radialGradient>
 
                 <radialGradient id="leaf-wash-grad" cx="42%" cy="46%" r="62%">
-                  <stop offset="0%" stopColor={pal.leafFill} stopOpacity={pal.washOpacity * 0.92} />
-                  <stop offset="76%" stopColor={pal.leafFill} stopOpacity={pal.washOpacity * 0.54} />
-                  <stop offset="100%" stopColor={pal.leafUnder} stopOpacity={pal.washOpacity * 0.22} />
+                  <stop offset="0%" stopColor={pal.leafFill} stopOpacity={Number((effectiveWashOpacity * 0.92).toFixed(2))} />
+                  <stop offset="76%" stopColor={pal.leafFill} stopOpacity={Number((effectiveWashOpacity * 0.54).toFixed(2))} />
+                  <stop offset="100%" stopColor={pal.leafUnder} stopOpacity={Number((effectiveWashOpacity * 0.24).toFixed(2))} />
                 </radialGradient>
 
                 <radialGradient id="pond-mist-grad" cx="52%" cy="84%" r="54%">
@@ -601,49 +667,27 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
                 </radialGradient>
               </defs>
 
-              {/* Background ambient wash / Đông Hồ border inset / Draft blueprint grid */}
               <rect x="0" y="0" width="640" height="420" fill={pal.paper} />
               <ellipse cx="320" cy="356" rx="260" ry="52" fill="url(#pond-mist-grad)" />
 
               {theme === "woodblock" ? (
                 <g aria-hidden="true">
-                  {/* Authentic Đông Hồ carved double keyblock frame & warm harvest sun disc */}
-                  <rect
-                    x="14"
-                    y="14"
-                    width="612"
-                    height="392"
-                    fill="none"
-                    stroke={pal.ink}
-                    strokeWidth="2.4"
-                  />
-                  <rect
-                    x="21"
-                    y="21"
-                    width="598"
-                    height="378"
-                    fill="none"
-                    stroke={pal.accent}
-                    strokeWidth="1.2"
-                    strokeOpacity="0.72"
-                  />
-                  {/* Offset carved vermilion sun disc in upper-left */}
-                  <circle cx="98" cy="82" r="32" fill={pal.accent} fillOpacity="0.82" />
+                  <rect x="14" y="14" width="612" height="392" fill="none" stroke={pal.ink} strokeWidth="2.4" strokeOpacity={inkStrokeOpacity} />
+                  <rect x="21" y="21" width="598" height="378" fill="none" stroke={pal.accent} strokeWidth="1.2" strokeOpacity="0.72" />
+                  <circle cx="98" cy="82" r="32" fill={pal.accent} fillOpacity={effectiveWashOpacity} />
                   <circle cx="95" cy="79" r="32" fill="url(#lotus-woodgrain)" />
-                  <circle cx="95" cy="79" r="32" fill="none" stroke={pal.ink} strokeWidth="2.2" />
+                  <circle cx="95" cy="79" r="32" fill="none" stroke={pal.ink} strokeWidth="2.2" strokeOpacity={inkStrokeOpacity} />
                 </g>
               ) : null}
 
               {pal.showDraftGuides ? (
                 <g aria-hidden="true" stroke={pal.ink} strokeOpacity="0.24" fill="none">
-                  {/* Blueprint minor coordinate ticks */}
                   {[80, 160, 240, 320, 400, 480, 560].map((x) => (
                     <line key={`gx-${x}`} x1={x} y1="16" x2={x} y2="404" strokeWidth="0.6" strokeDasharray="3 5" />
                   ))}
                   {[70, 140, 210, 280, 350].map((y) => (
                     <line key={`gy-${y}`} x1="16" y1={y} x2="624" y2={y} strokeWidth="0.6" strokeDasharray="3 5" />
                   ))}
-                  {/* Construction circles around bloom & bud */}
                   <circle cx="238" cy="144" r="78" strokeWidth="1" strokeDasharray="4 4" strokeOpacity="0.48" />
                   <circle cx="436" cy="162" r="38" strokeWidth="0.9" strokeDasharray="3 4" strokeOpacity="0.45" />
                   <line x1="238" y1="54" x2="238" y2="238" strokeWidth="0.8" strokeOpacity="0.38" />
@@ -659,15 +703,14 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
 
               {pal.showWatercolorFilter ? (
                 <g aria-hidden="true" filter="url(#lotus-wc-bloom)">
-                  {/* Soft atmospheric wet-on-wet pigment clouds behind botanical subject */}
-                  <ellipse cx="242" cy="138" rx="88" ry="56" fill={pal.petalFill} fillOpacity={mode === "dark" ? "0.14" : "0.16"} />
-                  <ellipse cx="176" cy="284" rx="108" ry="50" fill={pal.leafFill} fillOpacity={mode === "dark" ? "0.15" : "0.16"} />
-                  <ellipse cx="444" cy="164" rx="50" ry="38" fill={pal.petalFill} fillOpacity={mode === "dark" ? "0.12" : "0.16"} />
+                  <ellipse cx="242" cy="138" rx="88" ry="56" fill={pal.petalFill} fillOpacity={Number((0.08 + depthFactor * 0.14).toFixed(2))} />
+                  <ellipse cx="176" cy="284" rx="108" ry="50" fill={pal.leafFill} fillOpacity={Number((0.08 + depthFactor * 0.14).toFixed(2))} />
+                  <ellipse cx="444" cy="164" rx="50" ry="38" fill={pal.petalFill} fillOpacity={Number((0.07 + depthFactor * 0.12).toFixed(2))} />
                 </g>
               ) : null}
 
               {/* WATERLINE & RIPPLES */}
-              <g stroke={pal.ink} strokeLinecap="round" fill="none" opacity="0.58">
+              <g stroke={pal.ink} strokeOpacity={Number((inkStrokeOpacity * 0.58).toFixed(2))} strokeLinecap="round" fill="none">
                 <path d="M56 362 C112 355, 168 369, 242 362" strokeWidth={swFine * 1.15} />
                 <path d="M276 366 C340 359, 412 371, 496 363" strokeWidth={swFine * 1.05} />
                 <path d="M128 378 C194 373, 258 383, 336 376" strokeWidth={swFine * 0.85} />
@@ -677,34 +720,31 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
               </g>
 
               {/* CURVED TAPERED STEMS */}
-              <g>
-                {/* Main bloom stem — variable thickness tapered ink stroke */}
+              <g strokeOpacity={inkStrokeOpacity}>
                 <path
-                  d="M272 370 C266 312, 252 256, 240 202"
+                  d="M274 370 C268 310, 250 256, 238 202"
                   fill="none"
                   stroke={pal.stemFill}
-                  strokeWidth={swMain * 2.15}
+                  strokeWidth={swMain * 2.1}
                   strokeLinecap="round"
-                  strokeOpacity={theme === "woodblock" ? "0.92" : "0.28"}
+                  strokeOpacity={theme === "woodblock" ? effectiveWashOpacity : 0.28}
                   transform={pal.woodblockOffset ? "translate(2.5, 1.5)" : undefined}
                 />
                 <path
-                  d="M272 370 C266 312, 252 256, 240 202"
+                  d="M274 370 C268 310, 250 256, 238 202"
                   fill="none"
                   stroke={pal.ink}
-                  strokeWidth={swMain * 1.45}
+                  strokeWidth={swMain * 1.4}
                   strokeLinecap="round"
                   strokeDasharray={dashAttr}
                 />
-                {/* Fine stem prickle ticks */}
                 <path
-                  d="M262 322 l-4 -2 M254 282 l4 -2 M247 244 l-3.5 -2"
+                  d="M262 322 l-4 -2 M254 282 l4 -2 M246 244 l-3.5 -2"
                   stroke={pal.ink}
                   strokeWidth={swFine}
                   strokeLinecap="round"
                 />
 
-                {/* Leaf stem */}
                 <path
                   d="M204 372 C194 334, 182 308, 174 288"
                   fill="none"
@@ -714,14 +754,13 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
                   strokeDasharray={dashAttr}
                 />
 
-                {/* Bud stem arching gracefully toward upper-right */}
                 <path
                   d="M362 370 C376 306, 396 244, 424 196"
                   fill="none"
                   stroke={pal.stemFill}
-                  strokeWidth={swMain * 1.7}
+                  strokeWidth={swMain * 1.65}
                   strokeLinecap="round"
-                  strokeOpacity={theme === "woodblock" ? "0.9" : "0.26"}
+                  strokeOpacity={theme === "woodblock" ? effectiveWashOpacity : 0.26}
                   transform={pal.woodblockOffset ? "translate(2.5, 1.5)" : undefined}
                 />
                 <path
@@ -735,59 +774,52 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
               </g>
 
               {/* SPECIMEN 3: BROAD UNDULATING LOTUS LEAF & DEWDROPS */}
-              <g
-                opacity={selectedPart === "leaf" ? 1 : 0.94}
-                style={{ transition: "opacity 160ms ease" }}
-              >
-                {/* Offset mineral color fill (woodblock) or watercolor wash */}
+              <g opacity={selectedPart === "leaf" ? 1 : 0.94} style={{ transition: "opacity 160ms ease" }}>
                 <path
-                  d="M66 286 C64 248, 108 228, 168 232 C222 236, 276 254, 286 282 C294 306, 254 326, 198 328 C142 330, 86 318, 66 286 Z"
+                  d="M64 286 C62 248, 108 226, 168 231 C222 236, 276 254, 286 282 C294 306, 254 326, 198 328 C142 330, 84 318, 64 286 Z"
                   fill={pal.woodblockOffset ? pal.leafFill : "url(#leaf-wash-grad)"}
-                  fillOpacity={pal.woodblockOffset ? 0.88 : 1}
+                  fillOpacity={pal.woodblockOffset ? effectiveWashOpacity : 1}
                   transform={pal.woodblockOffset ? "translate(3.5, 3)" : undefined}
                   filter={pal.showWatercolorFilter ? "url(#lotus-wc-bloom)" : undefined}
                 />
                 {pal.woodblockOffset ? (
                   <path
-                    d="M66 286 C64 248, 108 228, 168 232 C222 236, 276 254, 286 282 C294 306, 254 326, 198 328 C142 330, 86 318, 66 286 Z"
+                    d="M64 286 C62 248, 108 226, 168 231 C222 236, 276 254, 286 282 C294 306, 254 326, 198 328 C142 330, 84 318, 64 286 Z"
                     fill="url(#lotus-woodgrain)"
                     transform="translate(3.5, 3)"
                   />
                 ) : null}
-                {/* Folded sunlit underside flap along right edge */}
                 <path
                   d="M236 254 C264 260, 290 272, 286 288 C280 302, 256 300, 232 288 C236 276, 240 264, 236 254 Z"
                   fill={pal.leafUnder}
-                  fillOpacity={pal.woodblockOffset ? 0.92 : 0.42}
+                  fillOpacity={pal.woodblockOffset ? effectiveWashOpacity : 0.42}
                 />
-                {/* Cross-hatch shadow on lower leaf bowl (Ink / Chalk) */}
                 {pal.showHatch ? (
                   <path
                     d="M84 294 C118 318, 186 326, 244 312 C214 296, 152 292, 84 294 Z"
                     fill="url(#lotus-hatch)"
                   />
                 ) : null}
-                {/* Crisp undulating leaf perimeter outline */}
                 <path
-                  d="M66 286 C62 264, 78 246, 102 239 C124 232, 146 230, 170 232 C198 234, 224 242, 246 252 C270 262, 292 273, 286 288 C280 304, 254 320, 214 326 C176 332, 134 326, 100 314 C78 306, 68 296, 66 286 Z"
+                  d="M64 286 C60 264, 78 245, 102 238 C126 231, 146 229, 170 231 C198 234, 224 242, 246 252 C270 262, 292 273, 286 288 C280 304, 254 320, 214 326 C176 332, 134 326, 100 314 C78 306, 66 296, 64 286 Z"
                   fill="none"
                   stroke={pal.ink}
+                  strokeOpacity={inkStrokeOpacity}
                   strokeWidth={selectedPart === "leaf" ? swMain * 1.25 : swMain}
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeDasharray={dashAttr}
                 />
-                {/* Folded rim crease */}
                 <path
                   d="M236 254 C242 268, 238 282, 230 292"
                   fill="none"
                   stroke={pal.ink}
+                  strokeOpacity={inkStrokeOpacity}
                   strokeWidth={swFine * 1.2}
                   strokeLinecap="round"
                 />
-                {/* Central umbilical dimple + 11 forked radial veins */}
-                <ellipse cx="172" cy="278" rx="7" ry="4" fill={pal.paper} fillOpacity="0.65" stroke={pal.ink} strokeWidth={swFine} />
-                <g stroke={pal.ink} strokeWidth={swFine * 0.95} strokeOpacity="0.72" fill="none" strokeLinecap="round">
+                <ellipse cx="172" cy="278" rx="7" ry="4" fill={pal.paper} fillOpacity="0.65" stroke={pal.ink} strokeOpacity={inkStrokeOpacity} strokeWidth={swFine} />
+                <g stroke={pal.ink} strokeWidth={swFine * 0.95} strokeOpacity={Number((inkStrokeOpacity * 0.72).toFixed(2))} fill="none" strokeLinecap="round">
                   <path d="M168 276 C142 268, 110 266, 78 276" />
                   <path d="M169 274 C146 258, 122 248, 96 248" />
                   <path d="M172 274 C166 256, 158 244, 146 236" />
@@ -798,120 +830,114 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
                   <path d="M169 282 C154 298, 140 310, 124 318" />
                   <path d="M166 280 C138 288, 112 296, 88 302" />
                 </g>
-                {/* Three glistening dewdrops */}
                 <g>
-                  <ellipse cx="136" cy="264" rx="7.5" ry="5" fill={pal.paper} fillOpacity="0.88" stroke={pal.ink} strokeWidth={swFine} />
+                  <ellipse cx="136" cy="264" rx="7.5" ry="5" fill={pal.paper} fillOpacity="0.88" stroke={pal.ink} strokeOpacity={inkStrokeOpacity} strokeWidth={swFine} />
                   <circle cx="133.5" cy="262.5" r="1.6" fill={pal.accent} fillOpacity="0.8" />
-                  <ellipse cx="198" cy="295" rx="5.5" ry="3.8" fill={pal.paper} fillOpacity="0.86" stroke={pal.ink} strokeWidth={swFine * 0.9} />
-                  <ellipse cx="152" cy="292" rx="3.8" ry="2.6" fill={pal.paper} fillOpacity="0.82" stroke={pal.ink} strokeWidth={swFine * 0.85} />
+                  <ellipse cx="198" cy="295" rx="5.5" ry="3.8" fill={pal.paper} fillOpacity="0.86" stroke={pal.ink} strokeOpacity={inkStrokeOpacity} strokeWidth={swFine * 0.9} />
+                  <ellipse cx="152" cy="292" rx="3.8" ry="2.6" fill={pal.paper} fillOpacity="0.82" stroke={pal.ink} strokeOpacity={inkStrokeOpacity} strokeWidth={swFine * 0.85} />
                 </g>
               </g>
 
-              {/* SPECIMEN 1: OPEN BLOOMING LOTUS FLOWER (Hero centerpiece) */}
-              <g
-                opacity={selectedPart === "bloom" ? 1 : 0.95}
-                style={{ transition: "opacity 160ms ease" }}
-              >
-                {/* Woodblock offset pigment blocks OR Watercolor wash fills */}
+              {/* SPECIMEN 1: ORGANIC ASYMMETRIC OPEN BLOOMING LOTUS */}
+              <g opacity={selectedPart === "bloom" ? 1 : 0.95} style={{ transition: "opacity 160ms ease" }}>
                 <g
                   transform={pal.woodblockOffset ? "translate(3, 2.5)" : undefined}
                   filter={pal.showWatercolorFilter ? "url(#lotus-wc-bloom)" : undefined}
                 >
-                  {/* Back outer petals fill */}
+                  {/* Sweeping left outer petal (slightly drooping gracefully) */}
                   <path
-                    d="M238 196 C198 184, 162 152, 152 114 C186 116, 214 140, 232 174 Z"
+                    d="M236 196 C192 186, 152 158, 144 122 C178 122, 208 144, 231 174 Z"
                     fill={pal.woodblockOffset ? pal.petalFill : "url(#petal-wash-grad)"}
-                    fillOpacity={pal.woodblockOffset ? 0.78 : 0.85}
+                    fillOpacity={pal.woodblockOffset ? Number((effectiveWashOpacity * 0.84).toFixed(2)) : 0.88}
                   />
+                  {/* Sweeping right outer petal (lifted slightly higher than left) */}
                   <path
-                    d="M242 196 C282 184, 318 152, 326 116 C292 118, 264 142, 246 174 Z"
+                    d="M242 195 C284 180, 322 146, 330 108 C294 114, 266 138, 246 173 Z"
                     fill={pal.woodblockOffset ? pal.petalFill : "url(#petal-wash-grad)"}
-                    fillOpacity={pal.woodblockOffset ? 0.78 : 0.85}
+                    fillOpacity={pal.woodblockOffset ? Number((effectiveWashOpacity * 0.84).toFixed(2)) : 0.88}
                   />
-                  {/* Mid-left & mid-right petals fill */}
+                  {/* Asymmetric mid-left curled petal */}
                   <path
-                    d="M236 198 C196 174, 180 124, 198 80 C226 104, 240 144, 238 188 Z"
+                    d="M235 198 C192 172, 174 120, 192 78 C222 100, 238 142, 237 188 Z"
                     fill={pal.woodblockOffset ? pal.petalFill : "url(#petal-wash-grad)"}
-                    fillOpacity={pal.woodblockOffset ? 0.9 : 0.95}
+                    fillOpacity={pal.woodblockOffset ? effectiveWashOpacity : 0.95}
                   />
+                  {/* Asymmetric mid-right leaning petal */}
                   <path
-                    d="M242 198 C282 174, 298 124, 280 80 C252 104, 238 144, 240 188 Z"
+                    d="M243 197 C286 174, 304 128, 286 86 C256 108, 241 146, 241 188 Z"
                     fill={pal.woodblockOffset ? pal.petalFill : "url(#petal-wash-grad)"}
-                    fillOpacity={pal.woodblockOffset ? 0.9 : 0.95}
+                    fillOpacity={pal.woodblockOffset ? effectiveWashOpacity : 0.95}
                   />
-                  {/* Center towering petal & golden seedpod glow */}
+                  {/* Tall center crown petal curving subtly rightward */}
                   <path
-                    d="M239 194 C216 154, 216 102, 239 64 C262 102, 262 154, 239 194 Z"
+                    d="M239 194 C214 152, 217 100, 244 62 C266 102, 262 152, 239 194 Z"
                     fill={pal.woodblockOffset ? pal.petalInner : "url(#petal-wash-grad)"}
-                    fillOpacity={pal.woodblockOffset ? 0.92 : 0.95}
+                    fillOpacity={pal.woodblockOffset ? effectiveWashOpacity : 0.95}
                   />
-                  {/* Front cupped petals */}
+                  {/* Front cupped petals with organic turnover fold on left */}
                   <path
-                    d="M238 202 C202 198, 174 176, 168 152 C196 156, 222 174, 238 196 Z"
+                    d="M237 202 C200 199, 170 179, 164 155 C192 158, 218 175, 237 196 Z"
                     fill={mode === "dark" && !pal.woodblockOffset ? pal.petalFill : pal.paper}
-                    fillOpacity={pal.woodblockOffset ? 0.88 : mode === "dark" ? 0.28 : 0.72}
+                    fillOpacity={pal.woodblockOffset ? 0.88 : mode === "dark" ? 0.3 : 0.74}
                   />
                   <path
-                    d="M240 202 C276 198, 304 176, 310 152 C282 156, 256 174, 240 196 Z"
+                    d="M240 202 C278 196, 306 173, 312 148 C284 154, 258 173, 240 196 Z"
                     fill={mode === "dark" && !pal.woodblockOffset ? pal.petalFill : pal.paper}
-                    fillOpacity={pal.woodblockOffset ? 0.88 : mode === "dark" ? 0.28 : 0.72}
+                    fillOpacity={pal.woodblockOffset ? 0.88 : mode === "dark" ? 0.3 : 0.74}
                   />
-                  {/* Seedpod golden crown */}
-                  <ellipse cx="239" cy="158" rx="22" ry="12" fill={pal.petalInner} fillOpacity={pal.woodblockOffset ? 0.95 : 0.78} />
+                  {/* Sculpted lotus seedpod dome */}
+                  <path
+                    d="M219 156 C224 146, 254 146, 259 156 C255 166, 223 166, 219 156 Z"
+                    fill={pal.petalInner}
+                    fillOpacity={pal.woodblockOffset ? effectiveWashOpacity : 0.82}
+                  />
                 </g>
 
-                {/* Cross-hatch petal base shading (Ink / Chalk) */}
                 {pal.showHatch ? (
                   <g fill="url(#lotus-hatch)">
                     <path d="M239 194 C224 174, 222 154, 239 144 C256 154, 254 174, 239 194 Z" />
-                    <path d="M234 196 C206 184, 188 166, 184 150 C206 156, 224 172, 234 196 Z" />
+                    <path d="M234 196 C206 184, 186 168, 180 152 C204 158, 222 173, 234 196 Z" />
                   </g>
                 ) : null}
 
-                {/* Primary Variable-Weight Ink Keylines for Open Lotus */}
+                {/* Organic asymmetric keyline contours */}
                 <g
                   fill="none"
                   stroke={pal.ink}
+                  strokeOpacity={inkStrokeOpacity}
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeDasharray={dashAttr}
                 >
-                  {/* Back outer petals */}
-                  <path d="M238 196 C198 184, 162 152, 152 114 C186 116, 214 140, 232 174" strokeWidth={swMain * 0.95} />
-                  <path d="M242 196 C282 184, 318 152, 326 116 C292 118, 264 142, 246 174" strokeWidth={swMain * 0.95} />
-                  {/* Mid petals */}
-                  <path d="M236 198 C196 174, 180 124, 198 80 C226 104, 240 144, 238 188" strokeWidth={swMain * 1.15} />
-                  <path d="M242 198 C282 174, 298 124, 280 80 C252 104, 238 144, 240 188" strokeWidth={swMain * 1.15} />
-                  {/* Center tall petal */}
-                  <path d="M239 194 C216 154, 216 102, 239 64 C262 102, 262 154, 239 194 Z" strokeWidth={swMain * 1.25} />
-                  {/* Front embracing petals */}
-                  <path d="M238 202 C202 198, 174 176, 168 152 C196 156, 222 174, 238 196" strokeWidth={swMain * 1.1} />
-                  <path d="M240 202 C276 198, 304 176, 310 152 C282 156, 256 174, 240 196" strokeWidth={swMain * 1.1} />
-                  {/* Center front lip petal */}
-                  <path d="M214 196 C224 176, 254 176, 264 196 C248 206, 230 206, 214 196 Z" strokeWidth={swMain * 1.05} />
+                  <path d="M236 196 C192 186, 152 158, 144 122 C178 122, 208 144, 231 174" strokeWidth={swMain * 0.95} />
+                  <path d="M242 195 C284 180, 322 146, 330 108 C294 114, 266 138, 246 173" strokeWidth={swMain * 0.95} />
+                  <path d="M235 198 C192 172, 174 120, 192 78 C222 100, 238 142, 237 188" strokeWidth={swMain * 1.15} />
+                  <path d="M243 197 C286 174, 304 128, 286 86 C256 108, 241 146, 241 188" strokeWidth={swMain * 1.15} />
+                  <path d="M239 194 C214 152, 217 100, 244 62 C266 102, 262 152, 239 194 Z" strokeWidth={swMain * 1.25} />
+                  <path d="M237 202 C200 199, 170 179, 164 155 C192 158, 218 175, 237 196" strokeWidth={swMain * 1.1} />
+                  {/* Subtle curled lip fold on front-left petal */}
+                  <path d="M164 155 C172 162, 184 166, 196 168" strokeWidth={swFine * 1.1} />
+                  <path d="M240 202 C278 196, 306 173, 312 148 C284 154, 258 173, 240 196" strokeWidth={swMain * 1.1} />
+                  <path d="M214 196 C225 175, 253 177, 264 195 C248 206, 230 206, 214 196 Z" strokeWidth={swMain * 1.05} />
                 </g>
 
-                {/* Fine inner petal veins & golden stamen filaments */}
-                <g stroke={pal.ink} strokeWidth={swFine * 0.85} strokeOpacity="0.58" fill="none" strokeLinecap="round">
-                  <path d="M239 178 C236 144, 236 112, 239 78" />
-                  <path d="M232 176 C214 146, 206 118, 203 94" />
-                  <path d="M246 176 C264 146, 272 118, 275 94" />
-                  <path d="M226 182 C200 166, 180 144, 166 126" />
-                  <path d="M252 182 C278 166, 298 144, 312 126" />
+                {/* Fine botanical petal veins & seedpod dimples */}
+                <g stroke={pal.ink} strokeWidth={swFine * 0.85} strokeOpacity={Number((inkStrokeOpacity * 0.56).toFixed(2))} fill="none" strokeLinecap="round">
+                  <path d="M239 178 C236 144, 237 110, 243 76" />
+                  <path d="M231 176 C210 146, 200 116, 196 90" />
+                  <path d="M247 176 C267 148, 276 122, 281 98" />
+                  <path d="M225 182 C196 168, 174 148, 158 130" />
+                  <path d="M253 181 C280 164, 302 142, 317 120" />
                 </g>
-                {/* Stamen ring dots */}
-                <g fill={pal.accent} stroke={pal.ink} strokeWidth="0.6">
-                  {[222, 229, 236, 242, 249, 256].map((cx, i) => (
-                    <circle key={`st-${cx}`} cx={cx} cy={154 + (i % 2 === 0 ? -3 : 2)} r="2.1" />
+                <g fill={pal.accent} stroke={pal.ink} strokeWidth="0.65" strokeOpacity={inkStrokeOpacity}>
+                  {[224, 231, 239, 247, 254].map((cx, i) => (
+                    <circle key={`st-${cx}`} cx={cx} cy={155 + (i % 2 === 0 ? -2.5 : 2)} r="2.1" />
                   ))}
                 </g>
               </g>
 
               {/* SPECIMEN 2: UNOPENED POINTED LOTUS BUD */}
-              <g
-                opacity={selectedPart === "bud" ? 1 : 0.94}
-                style={{ transition: "opacity 160ms ease" }}
-              >
+              <g opacity={selectedPart === "bud" ? 1 : 0.94} style={{ transition: "opacity 160ms ease" }}>
                 <g
                   transform={pal.woodblockOffset ? "translate(3, 2.5)" : undefined}
                   filter={pal.showWatercolorFilter ? "url(#lotus-wc-bloom)" : undefined}
@@ -919,17 +945,15 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
                   <path
                     d="M422 200 C406 174, 412 136, 444 114 C462 142, 462 176, 434 202 Z"
                     fill={pal.woodblockOffset ? pal.petalFill : "url(#petal-wash-grad)"}
-                    fillOpacity={pal.woodblockOffset ? 0.9 : 0.92}
+                    fillOpacity={pal.woodblockOffset ? effectiveWashOpacity : 0.92}
                   />
-                  {/* Green sepal cup at base of bud */}
                   <path
                     d="M416 196 C424 186, 440 188, 444 198 C436 206, 422 206, 416 196 Z"
                     fill={pal.leafFill}
-                    fillOpacity={pal.woodblockOffset ? 0.92 : 0.65}
+                    fillOpacity={pal.woodblockOffset ? effectiveWashOpacity : 0.65}
                   />
                 </g>
-                {/* Bud keyline contours */}
-                <g fill="none" stroke={pal.ink} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={dashAttr}>
+                <g fill="none" stroke={pal.ink} strokeOpacity={inkStrokeOpacity} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={dashAttr}>
                   <path d="M422 200 C406 174, 412 136, 444 114 C462 142, 462 176, 434 202 Z" strokeWidth={selectedPart === "bud" ? swMain * 1.25 : swMain * 1.1} />
                   <path d="M426 198 C422 170, 428 144, 443 118" strokeWidth={swFine * 1.15} />
                   <path d="M434 200 C444 176, 448 150, 444 122" strokeWidth={swFine * 1.05} />
@@ -937,23 +961,15 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
                 </g>
               </g>
 
-              {/* SPECIMEN 4: PERCHED DRAGONFLY (Fine 0.4mm insect study) */}
-              <g
-                opacity={selectedPart === "dragonfly" ? 1 : 0.94}
-                style={{ transition: "opacity 160ms ease" }}
-              >
-                {/* Translucent wings fill */}
-                <g fill={pal.paper} fillOpacity={mode === "dark" ? "0.22" : "0.68"} stroke={pal.ink} strokeWidth={swFine * 1.15} strokeLinecap="round" strokeLinejoin="round">
-                  {/* Upper forewing */}
+              {/* SPECIMEN 4: PERCHED DRAGONFLY */}
+              <g opacity={selectedPart === "dragonfly" ? 1 : 0.94} style={{ transition: "opacity 160ms ease" }}>
+                <g fill={pal.paper} fillOpacity={mode === "dark" ? "0.22" : "0.68"} stroke={pal.ink} strokeOpacity={inkStrokeOpacity} strokeWidth={swFine * 1.15} strokeLinecap="round" strokeLinejoin="round">
                   <path d="M498 86 C514 54, 558 38, 578 50 C570 68, 534 80, 502 88 Z" />
-                  {/* Lower forewing */}
                   <path d="M500 90 C526 78, 566 74, 584 86 C572 98, 534 98, 502 92 Z" />
-                  {/* Far left balanced wings */}
                   <path d="M490 82 C474 52, 446 42, 434 52 C442 68, 468 78, 488 86 Z" />
                   <path d="M492 88 C472 82, 452 84, 444 92 C456 98, 476 96, 492 92 Z" />
                 </g>
-                {/* Delicate wing venation lines */}
-                <g stroke={pal.ink} strokeWidth={swFine * 0.65} strokeOpacity="0.58" fill="none">
+                <g stroke={pal.ink} strokeWidth={swFine * 0.65} strokeOpacity={Number((inkStrokeOpacity * 0.58).toFixed(2))} fill="none">
                   <path d="M504 84 C528 66, 554 54, 572 52" />
                   <path d="M506 90 C534 84, 558 83, 578 86" />
                   <path d="M486 82 C466 66, 450 56, 438 54" />
@@ -961,26 +977,24 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
                   <line x1="556" y1="49" x2="560" y2="59" />
                   <line x1="544" y1="81" x2="546" y2="93" />
                 </g>
-                {/* Segmented dragonfly body + thorax + compound eyes */}
                 <path
                   d="M482 88 L496 86 L504 92 L494 98 Z"
                   fill={pal.accent}
-                  fillOpacity={pal.woodblockOffset ? 0.92 : 0.72}
+                  fillOpacity={effectiveWashOpacity}
                   stroke={pal.ink}
+                  strokeOpacity={inkStrokeOpacity}
                   strokeWidth={swFine * 1.3}
                 />
-                {/* Head & eyes */}
-                <circle cx="480" cy="86" r="4.8" fill={pal.ink} />
+                <circle cx="480" cy="86" r="4.8" fill={pal.ink} fillOpacity={inkStrokeOpacity} />
                 <circle cx="478" cy="84.5" r="1.4" fill={pal.paper} />
-                {/* 6-segment tapered abdomen curving gently down-right */}
                 <path
                   d="M502 94 C522 106, 544 122, 568 140"
                   fill="none"
                   stroke={pal.ink}
+                  strokeOpacity={inkStrokeOpacity}
                   strokeWidth={swMain * 1.05}
                   strokeLinecap="round"
                 />
-                {/* Segment ring markings */}
                 {[
                   [514, 102],
                   [526, 110],
@@ -990,8 +1004,7 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
                 ].map(([sx, sy]) => (
                   <circle key={`seg-${sx}`} cx={sx} cy={sy} r="1.4" fill={pal.accent} />
                 ))}
-                {/* Slender legs poised toward bud */}
-                <g stroke={pal.ink} strokeWidth={swFine * 0.9} fill="none" strokeLinecap="round">
+                <g stroke={pal.ink} strokeOpacity={inkStrokeOpacity} strokeWidth={swFine * 0.9} fill="none" strokeLinecap="round">
                   <path d="M486 94 L476 108 L462 114" />
                   <path d="M492 96 L484 112 L472 118" />
                 </g>
@@ -1005,17 +1018,18 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
                   <circle
                     cx={cx}
                     cy={cy}
-                    r="24"
-                    fill="none"
+                    r="26"
+                    fill={pal.accent}
+                    fillOpacity="0.08"
                     stroke={pal.accent}
-                    strokeWidth="1.5"
+                    strokeWidth="1.6"
                     strokeDasharray="4 4"
-                    opacity="0.72"
+                    opacity="0.82"
                   />
                 );
               })()}
 
-              {/* Subtle Signature Stamp inside plate corner */}
+              {/* Signature Stamp inside plate corner */}
               <g transform="translate(566, 344)">
                 <rect
                   x="0"
@@ -1053,7 +1067,7 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
               </g>
             </svg>
 
-            {/* Accessible Interactive Callout Pin Buttons (1–4) — explicit position:absolute (never overridden by .ink-touch) */}
+            {/* Accessible Interactive Callout Pin Buttons (1–4) */}
             {SPECIMEN_PARTS.map((part) => {
               const active = part.id === selectedPart;
               return (
@@ -1064,7 +1078,7 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
                   aria-label={`${part.num}. ${vi ? part.labelVi : part.labelEn}`}
                   onClick={() => selectPart(part)}
                   style={{ position: "absolute", left: `${part.xPct}%`, top: `${part.yPct}%` }}
-                  className={`z-20 -translate-x-1/2 -translate-y-1/2 inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border-2 text-xs font-bold transition-transform duration-150 ${
+                  className={`z-20 -translate-x-1/2 -translate-y-1/2 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-2 text-xs font-bold transition-transform duration-150 sm:h-7 sm:w-7 ${
                     active
                       ? "scale-110 border-[var(--ink-bg)] bg-[var(--ink-seal)] text-[var(--ink-seal-fg)] shadow-[0_3px_10px_rgba(0,0,0,0.32)]"
                       : "border-[var(--ink-border)] bg-[var(--ink-surface)]/95 text-[var(--ink-fg)] shadow-[0_2px_6px_rgba(0,0,0,0.18)] hover:scale-105 hover:border-[var(--ink-accent)]"
@@ -1085,6 +1099,7 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
             >
               {SPECIMEN_PARTS.map((part) => {
                 const active = part.id === selectedPart;
+                const hasCustomDraft = drafts[part.id].dirty;
                 return (
                   <button
                     key={part.id}
@@ -1099,6 +1114,13 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
                   >
                     <span className="ink-tabular shrink-0 font-bold">{part.num}</span>
                     <span className="truncate">{vi ? part.labelVi : part.labelEn}</span>
+                    {hasCustomDraft ? (
+                      <span
+                        aria-hidden="true"
+                        title={vi ? "Có bản nháp riêng" : "Has unsaved draft"}
+                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--ink-seal)]"
+                      />
+                    ) : null}
                   </button>
                 );
               })}
@@ -1198,12 +1220,32 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
                 />
               </div>
             </div>
+
+            {/* Real Ink Depth Slider — directly modulates SVG stroke width, stroke opacity & wash glaze! */}
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-semibold text-[var(--ink-fg)]">
+                  {vi ? "Độ đậm mực & sắc tố" : "Ink & pigment depth"}
+                </span>
+                <span className="ink-tabular ink-font-mono text-[11px] text-[var(--ink-muted)]">
+                  {inkDepth}% · {swMain}px
+                </span>
+              </div>
+              <Slider
+                value={inkDepth}
+                min={25}
+                max={100}
+                step={5}
+                aria-label={vi ? "Độ đậm mực và sắc tố" : "Ink and pigment depth"}
+                onValueChange={handleInkDepthChange}
+              />
+            </div>
           </div>
 
-          {/* Interactive Field Note Composer */}
+          {/* Interactive Field Note Composer (per-part persistent drafts) */}
           <form
             onSubmit={handlePinNote}
-            className="space-y-3 border-t border-dashed border-[var(--ink-border-subtle)] pt-4"
+            className="space-y-2.5 border-t border-dashed border-[var(--ink-border-subtle)] pt-3.5"
           >
             <div className="flex items-center justify-between gap-2">
               <h2 className="ink-font-serif text-base font-semibold text-[var(--ink-fg)]">
@@ -1214,29 +1256,23 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
               </span>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-2">
               <Input
-                value={noteTitle}
-                onChange={(e) => {
-                  setNoteTitle(e.target.value);
-                  if (formError) setFormError(null);
-                }}
+                value={currentDraft.title}
+                onChange={(e) => updateCurrentDraft({ title: e.target.value })}
                 aria-label={vi ? "Tiêu đề ghi chú" : "Note title"}
-                aria-invalid={Boolean(formError && noteTitle.trim().length < 2)}
+                aria-invalid={Boolean(formError && currentDraft.title.trim().length < 2)}
                 placeholder={vi ? "Tiêu đề ghi chú..." : "Field note title..."}
                 className="h-9 text-base sm:text-sm"
               />
               <Textarea
-                value={noteBody}
-                onChange={(e) => {
-                  setNoteBody(e.target.value);
-                  if (formError) setFormError(null);
-                }}
+                value={currentDraft.body}
+                onChange={(e) => updateCurrentDraft({ body: e.target.value })}
                 aria-label={vi ? "Nội dung quan sát" : "Observation details"}
-                aria-invalid={Boolean(formError && noteBody.trim().length < 5)}
+                aria-invalid={Boolean(formError && currentDraft.body.trim().length < 5)}
                 placeholder={vi ? "Ghi lại màu mực, độ ẩm giấy hoặc nét bút..." : "Record pigment mix, paper tooth, or stroke note..."}
                 rows={2}
-                className="min-h-[64px] text-base sm:text-sm"
+                className="min-h-[60px] text-base sm:text-sm"
               />
               {formError ? (
                 <p role="alert" className="text-xs font-medium text-[var(--ink-danger)]">
@@ -1245,18 +1281,7 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
               ) : null}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-0.5">
-              <div className="flex items-center gap-2">
-                <span className="text-xs text-[var(--ink-muted)]">
-                  {vi ? "Độ đậm mực" : "Ink depth"}
-                </span>
-                <BrushRating
-                  value={saturation}
-                  onValueChange={setSaturation}
-                  aria-label={vi ? "Độ đậm mực" : "Ink saturation"}
-                />
-              </div>
-
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
               <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-[var(--ink-fg)]">
                 <input
                   type="checkbox"
@@ -1266,9 +1291,7 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
                 />
                 <span>{vi ? "Đóng triện son" : "Add red seal"}</span>
               </label>
-            </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
@@ -1285,33 +1308,51 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
                 >
                   {vi ? "Đặt lại" : "Reset"}
                 </button>
+                <Button type="submit" size="sm" variant="primary">
+                  {vi ? "Dán vào sổ" : "Pin to Journal"}
+                </Button>
               </div>
-              <Button type="submit" size="sm" variant="primary">
-                {vi ? "Dán vào sổ" : "Pin to Journal"}
-              </Button>
             </div>
+
             <p className="text-[11px] text-[var(--ink-muted)]">
               {vi
-                ? `Màu chấm: ${activePigment.label} · Dữ liệu mẫu cục bộ trong trình duyệt.`
-                : `Pigment: ${activePigment.label} · Local demo state only.`}
+                ? `Màu chấm: ${activePigment.label} · Ghi chú chỉ lưu tạm trong phiên trình duyệt này.`
+                : `Pigment: ${activePigment.label} · Notes stay temporarily in this browser session only.`}
             </p>
           </form>
         </div>
       </div>
 
-      {/* Pinned Field Notes Strip (Real Stateful Output) */}
+      {/* Pinned Field Notes Strip (Never drops 7th+ note — paginates display cleanly!) */}
       <div className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="ink-font-serif text-lg font-semibold text-[var(--ink-fg)]">
             {vi ? "Thẻ ghi chú đã dán trong sổ" : "Pinned journal notes"}
           </h2>
-          <span className="ink-tabular text-xs text-[var(--ink-muted)]">
-            {pinnedNotes.length} {vi ? "thẻ ghi chú" : pinnedNotes.length === 1 ? "note" : "notes"}
-          </span>
+          <div className="flex items-center gap-3 text-xs text-[var(--ink-muted)]">
+            <span className="ink-tabular" data-testid="pinned-notes-count">
+              {pinnedNotes.length} {vi ? "thẻ ghi chú" : pinnedNotes.length === 1 ? "note" : "notes"}
+            </span>
+            {pinnedNotes.length > VISIBLE_NOTES_LIMIT ? (
+              <button
+                type="button"
+                onClick={() => setShowAllNotes((v) => !v)}
+                className="cursor-pointer font-medium text-[var(--ink-accent)] underline underline-offset-4"
+              >
+                {showAllNotes
+                  ? vi
+                    ? "Thu gọn còn 6 thẻ"
+                    : "Show latest 6"
+                  : vi
+                    ? `Xem đủ ${pinnedNotes.length} thẻ (+${hiddenCount})`
+                    : `Show all ${pinnedNotes.length} (+${hiddenCount})`}
+              </button>
+            ) : null}
+          </div>
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {pinnedNotes.map((note) => {
+          {visibleNotes.map((note) => {
             const part = SPECIMEN_PARTS.find((p) => p.id === note.partId);
             return (
               <StickyNote
@@ -1330,8 +1371,8 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
                         className="h-3 w-3 rounded-full border border-[var(--ink-border)]"
                         style={{ backgroundColor: note.pigmentHex }}
                       />
-                      <span className="text-[11px] text-[var(--ink-muted)]">
-                        {note.pigmentName} · {note.saturation}/5
+                      <span className="ink-tabular text-[11px] text-[var(--ink-muted)]">
+                        {note.pigmentName} · {note.inkDepth}%
                       </span>
                     </div>
                     <div className="flex items-center gap-2">

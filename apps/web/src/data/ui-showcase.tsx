@@ -126,6 +126,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
+  WoodblockSeal,
   useInkwellToast,
 } from "inkwell-ui";
 import type { ShowcaseItemDef } from "../components/ShowcaseCard";
@@ -533,59 +534,92 @@ function FormFieldDemo({ vi }: { vi: boolean }) {
 }
 
 function ButtonVariantsDemo({ vi }: { vi: boolean }) {
-  const [lastAction, setLastAction] = React.useState<string | null>(null);
-  const [count, setCount] = React.useState(0);
-  const trigger = (label: string) => {
-    setLastAction(label);
-    setCount((c) => c + 1);
-  };
+  const [strokes, setStrokes] = React.useState<number>(1);
+  const [tinted, setTinted] = React.useState<boolean>(false);
+  const [dashed, setDashed] = React.useState<boolean>(false);
+  const [washIdx, setWashIdx] = React.useState<number>(0);
+  const [stamped, setStamped] = React.useState<boolean>(false);
+
+  const washColors = [
+    "transparent",
+    "var(--ink-wash-a)",
+    "var(--ink-wash-b)",
+    "var(--ink-wash-c)",
+  ];
+
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap gap-2">
-        <InkRippleButton variant="primary" size="sm" onClick={() => trigger(vi ? "Chấm Mực" : "Primary")}>
-          {vi ? "Chấm Mực" : "Primary"}
+        <InkRippleButton variant="primary" size="sm" onClick={() => setStrokes((s) => Math.min(6, s + 1))}>
+          {vi ? "Thêm nét mực" : "Add Stroke"}
         </InkRippleButton>
-        <Button variant="secondary" size="sm" onClick={() => trigger(vi ? "Phụ trợ" : "Secondary")}>
-          {vi ? "Phụ trợ" : "Secondary"}
+        <Button variant="secondary" size="sm" onClick={() => setTinted((v) => !v)}>
+          {vi ? "Đổi giấy" : "Tint Paper"}
         </Button>
-        <Button variant="outline" size="sm" onClick={() => trigger(vi ? "Viền nét" : "Outline")}>
-          {vi ? "Viền nét" : "Outline"}
+        <Button variant="outline" size="sm" onClick={() => setDashed((v) => !v)}>
+          {vi ? "Đổi viền" : "Toggle Border"}
         </Button>
-        <Button variant="wash" size="sm" onClick={() => trigger(vi ? "Loang màu" : "Wash")}>
-          {vi ? "Loang màu" : "Wash"}
+        <Button variant="wash" size="sm" onClick={() => setWashIdx((i) => (i + 1) % washColors.length)}>
+          {vi ? "Phủ màu nước" : "Cycle Wash"}
         </Button>
-        <Button variant="seal" size="sm" onClick={() => trigger(vi ? "Triện son" : "Seal")}>
-          {vi ? "Triện son" : "Seal"}
+        <Button variant="seal" size="sm" onClick={() => setStamped((v) => !v)}>
+          {vi ? "Đóng triện" : "Stamp Seal"}
         </Button>
-        <Button variant="ghost" size="sm" onClick={() => trigger(vi ? "Trong suốt" : "Ghost")}>
-          {vi ? "Trong suốt" : "Ghost"}
+        <Button
+          variant="danger"
+          size="sm"
+          onClick={() => {
+            setStrokes(0);
+            setStamped(false);
+            setWashIdx(0);
+          }}
+        >
+          {vi ? "Xóa mực" : "Clear Ink"}
         </Button>
-        <Button variant="danger" size="sm" onClick={() => trigger(vi ? "Cảnh báo" : "Danger")}>
-          {vi ? "Cảnh báo" : "Danger"}
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => {
+            setStrokes(1);
+            setTinted(false);
+            setDashed(false);
+            setWashIdx(0);
+            setStamped(false);
+          }}
+        >
+          {vi ? "Đặt lại" : "Reset"}
         </Button>
       </div>
-      <div className="flex items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
-        <span role="status">
-          {lastAction
-            ? vi
-              ? `Vừa bấm: ${lastAction} (${count} lượt)`
-              : `Last clicked: ${lastAction} (${count})`
-            : vi
-              ? "Nhấn bất kỳ nút nào để kiểm tra phản hồi"
-              : "Click any button to verify live feedback"}
-        </span>
-        {count > 0 ? (
-          <button
-            type="button"
-            onClick={() => {
-              setLastAction(null);
-              setCount(0);
-            }}
-            className="cursor-pointer font-medium text-[var(--ink-accent)] underline underline-offset-4"
-          >
-            {vi ? "Đặt lại" : "Reset"}
-          </button>
-        ) : null}
+
+      {/* Real live proof sheet mutated by every button above */}
+      <div
+        data-testid="button-proof-sheet"
+        data-strokes={String(strokes)}
+        data-stamped={String(stamped)}
+        data-wash={String(washIdx)}
+        className={`flex min-h-[60px] items-center justify-between gap-3 border px-3.5 py-2.5 transition-colors [border-radius:var(--ink-radius-sm)] ${
+          dashed ? "border-dashed border-[var(--ink-border)]" : "border-solid border-[var(--ink-border-subtle)]"
+        } ${tinted ? "bg-[var(--ink-surface-alt)]" : "bg-[var(--ink-surface)]"}`}
+        style={{ backgroundImage: washIdx > 0 ? `radial-gradient(ellipse at 30% 50%, ${washColors[washIdx]}, transparent 75%)` : undefined }}
+      >
+        <svg viewBox="0 0 180 34" className="h-8 w-44" aria-label={vi ? `${strokes} nét mực thử` : `${strokes} sample ink strokes`}>
+          {Array.from({ length: strokes }).map((_, idx) => (
+            <path
+              key={idx}
+              d={`M ${8 + idx * 4} ${8 + idx * 4.5} Q ${88} ${3 + (idx % 2 === 0 ? 14 : 2)}, ${170 - idx * 3} ${9 + idx * 4}`}
+              fill="none"
+              stroke="var(--ink-fg)"
+              strokeWidth={2.2 - idx * 0.2}
+              strokeLinecap="round"
+            />
+          ))}
+        </svg>
+        <div className="flex items-center gap-2">
+          <span className="ink-tabular text-xs text-[var(--ink-muted)]">
+            {strokes} {vi ? "nét" : strokes === 1 ? "stroke" : "strokes"}
+          </span>
+          {stamped ? <WoodblockSeal text={vi ? "ẤN\nSON" : "SEAL"} size={34} /> : null}
+        </div>
       </div>
     </div>
   );
@@ -704,38 +738,99 @@ function AlertDialogInteractiveDemo({ vi }: { vi: boolean }) {
 }
 
 function DropdownMenuInteractiveDemo({ vi }: { vi: boolean }) {
-  const [lastCmd, setLastCmd] = React.useState<string | null>(null);
+  const [sheets, setSheets] = React.useState<{ id: number; label: string; sealed: boolean }[]>([
+    { id: 1, label: vi ? "Tờ mẫu #1 · Cành sen" : "Sheet #1 · Lotus", sealed: false },
+  ]);
+
+  const exportSpecimenSvg = () => {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80"><rect width="240" height="80" fill="#fbf8f1" stroke="#181411" stroke-width="2"/><text x="16" y="46" font-family="serif" font-size="16" fill="#181411">Inkwell Sheets: ${sheets.length}</text></svg>`;
+    const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "inkwell-menu-sheets.svg";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>
-          {vi ? "Tùy chọn ▾" : "Actions ▾"}
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuItem onClick={() => setLastCmd(vi ? "Xuất tệp SVG" : "Export SVG")}>
-            {vi ? "Xuất tệp SVG" : "Export SVG"}
-          </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => setLastCmd(vi ? "Đóng triện đỏ" : "Apply Red Seal")}>
-            {vi ? "Đóng triện đỏ" : "Apply Red Seal"}
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem onClick={() => setLastCmd(vi ? "Nhân bản trang" : "Duplicate Sheet")}>
-            {vi ? "Nhân bản trang" : "Duplicate Sheet"}
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-      <span role="status" className="text-xs text-[var(--ink-muted)]">
-        {lastCmd ? (vi ? `Đã chọn: ${lastCmd}` : `Selected: ${lastCmd}`) : vi ? "Chưa chọn lệnh" : "No action yet"}
-      </span>
+    <div className="space-y-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <DropdownMenu>
+          <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>
+            {vi ? "Tùy chọn ▾" : "Actions ▾"}
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DropdownMenuItem
+              onClick={() =>
+                setSheets((prev) => prev.map((s, idx) => (idx === 0 ? { ...s, sealed: !s.sealed } : s)))
+              }
+            >
+              {vi ? "Đóng triện đỏ" : "Apply Red Seal"}
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              onClick={() =>
+                setSheets((prev) => [
+                  ...prev,
+                  {
+                    id: prev.length + 1,
+                    label: vi ? `Tờ mẫu #${prev.length + 1} · Bản sao` : `Sheet #${prev.length + 1} · Copy`,
+                    sealed: false,
+                  },
+                ])
+              }
+            >
+              {vi ? "Nhân bản trang" : "Duplicate Sheet"}
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={exportSpecimenSvg}>
+              {vi ? "Xuất tệp SVG" : "Export SVG"}
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+        {sheets.length > 1 || sheets[0]?.sealed ? (
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={() => setSheets([{ id: 1, label: vi ? "Tờ mẫu #1 · Cành sen" : "Sheet #1 · Lotus", sealed: false }])}
+          >
+            {vi ? "Đặt lại" : "Reset"}
+          </Button>
+        ) : null}
+      </div>
+
+      <ul className="space-y-1.5" data-testid="dropdown-sheets-list">
+        {sheets.map((sheet) => (
+          <li key={sheet.id} className="ink-well flex items-center justify-between gap-2 px-3 py-1.5 text-xs">
+            <span className="font-medium text-[var(--ink-fg)]">{sheet.label}</span>
+            {sheet.sealed ? <WoodblockSeal text={vi ? "SON" : "SEAL"} size={26} /> : <span className="text-[var(--ink-muted)]">{vi ? "Chưa triện" : "Unsealed"}</span>}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
 
 function ContextMenubarInteractiveDemo({ vi }: { vi: boolean }) {
+  const [layers, setLayers] = React.useState<string[]>([vi ? "Nét chì phác" : "Graphite sketch"]);
   const [sealChecked, setSealChecked] = React.useState(true);
-  const [log, setLog] = React.useState<string>(
-    vi ? "Chọn mục trên Menubar hoặc nhấp chuột phải bên dưới" : "Pick a Menubar command or right-click below",
-  );
+  const [hasWash, setHasWash] = React.useState(false);
+
+  const exportLayersSvg = () => {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80"><rect width="240" height="80" fill="#fbf8f1" stroke="#181411" stroke-width="2"/><text x="16" y="46" font-family="serif" font-size="14" fill="#181411">Layers: ${layers.length}</text></svg>`;
+    const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "inkwell-layers.svg";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
   return (
     <div className="space-y-3">
       <Menubar
@@ -744,16 +839,31 @@ function ContextMenubarInteractiveDemo({ vi }: { vi: boolean }) {
             id: "file",
             label: vi ? "Tệp" : "File",
             items: [
-              { id: "new", label: vi ? "Tạo bản vẽ mới" : "New Sketch", shortcut: "⌘N", onSelect: () => setLog(vi ? "Đã tạo trang giấy trống mới" : "Created fresh sheet") },
-              { id: "exp", label: vi ? "Xuất SVG" : "Export SVG", shortcut: "⌘E", onSelect: () => setLog(vi ? "Đã chuẩn bị tệp SVG" : "Prepared SVG export") },
+              {
+                id: "new",
+                label: vi ? "Thêm lớp vẽ" : "Add Sketch Layer",
+                shortcut: "⌘N",
+                onSelect: () => setLayers((prev) => [...prev, vi ? `Lớp nét #${prev.length + 1}` : `Ink Layer #${prev.length + 1}`]),
+              },
+              { id: "exp", label: vi ? "Xuất SVG" : "Export SVG", shortcut: "⌘E", onSelect: exportLayersSvg },
             ],
           },
           {
             id: "edit",
             label: vi ? "Sửa" : "Edit",
             items: [
-              { id: "undo", label: vi ? "Hoàn tác nét" : "Undo Stroke", shortcut: "⌘Z", onSelect: () => setLog(vi ? "Đã hoàn tác nét vừa vẽ" : "Undid last stroke") },
-              { id: "clear", label: vi ? "Xóa trang" : "Clear Paper", destructive: true, separatorBefore: true, onSelect: () => setLog(vi ? "Đã làm sạch trang thử" : "Cleared sample sheet") },
+              { id: "undo", label: vi ? "Gỡ lớp cuối" : "Remove Last Layer", shortcut: "⌘Z", onSelect: () => setLayers((prev) => (prev.length > 1 ? prev.slice(0, -1) : prev)) },
+              {
+                id: "clear",
+                label: vi ? "Đặt lại trang" : "Reset Sheet",
+                destructive: true,
+                separatorBefore: true,
+                onSelect: () => {
+                  setLayers([vi ? "Nét chì phác" : "Graphite sketch"]);
+                  setSealChecked(false);
+                  setHasWash(false);
+                },
+              },
             ],
           },
         ]}
@@ -765,20 +875,40 @@ function ContextMenubarInteractiveDemo({ vi }: { vi: boolean }) {
             label: vi ? "Đóng triện mộc bản" : "Stamp Woodblock Seal",
             shortcut: "S",
             checked: sealChecked,
-            onSelect: () => {
-              setSealChecked((v) => !v);
-              setLog(vi ? "Đã bật/tắt dấu triện" : "Toggled woodblock seal");
-            },
+            onSelect: () => setSealChecked((v) => !v),
           },
-          { id: "wash", label: vi ? "Thêm lớp loang màu nước" : "Add Watercolor Wash", shortcut: "W", onSelect: () => setLog(vi ? "Đã thêm lớp màu nước" : "Added watercolor glaze") },
-          { id: "del", label: vi ? "Xóa lớp hiện tại" : "Erase Layer", destructive: true, separatorBefore: true, onSelect: () => setLog(vi ? "Đã xóa lớp mẫu" : "Erased active sample layer") },
+          {
+            id: "wash",
+            label: vi ? "Phủ lớp màu nước" : "Toggle Watercolor Wash",
+            shortcut: "W",
+            checked: hasWash,
+            onSelect: () => setHasWash((v) => !v),
+          },
+          {
+            id: "del",
+            label: vi ? "Gỡ lớp cuối" : "Remove Last Layer",
+            destructive: true,
+            separatorBefore: true,
+            onSelect: () => setLayers((prev) => (prev.length > 1 ? prev.slice(0, -1) : prev)),
+          },
         ]}
       >
-        <div className="ink-surface border-dashed p-3 text-center text-xs text-[var(--ink-muted)]">
-          {vi ? "Nhấp chuột phải vào khung giấy này để mở ContextMenu" : "Right-click inside this paper sheet to open ContextMenu"}
+        <div
+          data-testid="context-canvas"
+          className={`ink-surface flex flex-wrap items-center justify-between gap-2 border-dashed p-3 text-xs ${hasWash ? "ink-wash" : ""}`}
+        >
+          <div className="space-y-1">
+            <div className="font-medium text-[var(--ink-fg)]">
+              {vi ? `Lớp hiện có (${layers.length}): ` : `Active layers (${layers.length}): `}
+              <span className="text-[var(--ink-muted)]">{layers.join(" · ")}</span>
+            </div>
+            <div className="text-[11px] text-[var(--ink-muted)]">
+              {vi ? "Nhấp chuột phải khung này hoặc dùng thanh Tệp/Sửa phía trên" : "Right-click this canvas or use the File/Edit menubar above"}
+            </div>
+          </div>
+          {sealChecked ? <WoodblockSeal text={vi ? "MỰC" : "INK"} size={30} /> : null}
         </div>
       </ContextMenu>
-      <div role="status" className="text-xs text-[var(--ink-muted)]">{log}</div>
     </div>
   );
 }

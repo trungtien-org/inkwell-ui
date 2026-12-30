@@ -15,3 +15,29 @@
     overflow-x: clip;
   }
 }
+
+/* Calm, texture-free reading plane for docs, API tables, and catalog specimen info */
+.ink-reading-surface {
+  background-color: var(--ink-surface);
+  background-image: none !important;
+  color: var(--ink-fg);
+}
+
+/* Specimen card with refined hairline chrome so catalog grids stay calm and scannable */
+.ink-specimen-card {
+  background-color: var(--ink-surface);
+  background-image: none;
+  color: var(--ink-fg);
+  border: 1px solid var(--ink-border-subtle);
+  border-radius: var(--ink-radius-md);
+  transition:
+    border-color var(--ink-dur-fast) var(--ink-ease-out),
+    box-shadow var(--ink-dur-fast) var(--ink-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ink-specimen-card:hover {
+    border-color: var(--ink-border);
+    box-shadow: 0 8px 22px -14px var(--ink-shadow-color);
+  }
+}

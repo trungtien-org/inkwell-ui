@@ -20,7 +20,18 @@ export function IconsPage({ locale }: { locale: Locale }) {
   const vi = locale === "vi";
   const [query, setQuery] = React.useState("");
   const [size, setSize] = React.useState<(typeof SIZES)[number]>(24);
-  const [copiedIcon, setCopiedIcon] = React.useState<string | null>(null);
+  const [copyFeedback, setCopyFeedback] = React.useState<{
+    name: InkIconName;
+    snippet: string;
+    state: "copied" | "error";
+  } | null>(null);
+  const timerRef = React.useRef<number | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const filtered = React.useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -30,23 +41,33 @@ export function IconsPage({ locale }: { locale: Locale }) {
 
   const copyIconJsx = async (name: InkIconName) => {
     const snippet = `<${name} size={${size}} />`;
-    try {
-      await navigator.clipboard?.writeText(snippet);
-    } catch {
-      // ignore
+    if (timerRef.current) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
     }
-    setCopiedIcon(name);
-    window.setTimeout(() => setCopiedIcon(null), 1500);
+    try {
+      if (typeof navigator === "undefined" || !navigator.clipboard?.writeText) {
+        throw new Error("Clipboard API unavailable");
+      }
+      await navigator.clipboard.writeText(snippet);
+      setCopyFeedback({ name, snippet, state: "copied" });
+      timerRef.current = window.setTimeout(() => {
+        setCopyFeedback(null);
+        timerRef.current = null;
+      }, 1800);
+    } catch {
+      setCopyFeedback({ name, snippet, state: "error" });
+    }
   };
 
   return (
     <div className="space-y-7">
-      <header className="flex flex-wrap items-end justify-between gap-4">
+      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-dashed border-[var(--ink-border-subtle)] pb-5">
         <div className="min-w-0 space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="ink-font-display text-3xl font-bold">
+            <h1 className="ink-font-serif text-3xl font-bold text-[var(--ink-fg)]">
               <span className="ink-tabular">{INK_ICON_NAMES.length}</span>{" "}
-              {vi ? "Biểu Tượng SVG Vẽ Tay Hữu Cơ" : "Hand-Drawn Organic SVG Icons"}
+              {vi ? "Biểu tượng SVG vẽ tay hữu cơ" : "Hand-Drawn Organic SVG Icons"}
             </h1>
             <Badge variant="seal">0 Pixel Art</Badge>
           </div>
@@ -78,6 +99,23 @@ export function IconsPage({ locale }: { locale: Locale }) {
         </div>
       </header>
 
+      {copyFeedback?.state === "error" ? (
+        <div
+          role="alert"
+          className="flex flex-wrap items-center justify-between gap-2 border border-[var(--ink-danger)] bg-[var(--ink-wash-a)] px-4 py-2.5 text-xs text-[var(--ink-fg)] [border-radius:var(--ink-radius-sm)]"
+        >
+          <span>
+            {vi
+              ? "Trình duyệt chặn clipboard — chép thủ công đoạn JSX bên dưới hoặc thử lại: "
+              : "Clipboard unavailable — copy this JSX snippet manually or retry: "}
+            <code className="ink-font-mono font-semibold select-text">{copyFeedback.snippet}</code>
+          </span>
+          <Button size="sm" variant="outline" onClick={() => copyIconJsx(copyFeedback.name)}>
+            {vi ? "Thử lại" : "Retry"}
+          </Button>
+        </div>
+      ) : null}
+
       <CodeBlock
         language="bash"
         filename="Install all 65 hand-drawn icons via shadcn"
@@ -101,14 +139,17 @@ export function IconsPage({ locale }: { locale: Locale }) {
       ) : (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
           {filtered.map((name) => {
-            const copied = copiedIcon === name;
+            const copied = copyFeedback?.name === name && copyFeedback.state === "copied";
+            const failed = copyFeedback?.name === name && copyFeedback.state === "error";
             return (
               <button
                 key={name}
                 type="button"
                 onClick={() => copyIconJsx(name)}
                 aria-label={`Copy ${name} JSX`}
-                className="ink-surface ink-interactive flex flex-col items-center justify-center gap-2 border border-[var(--ink-border-subtle)] p-3 text-center shadow-none hover:border-[var(--ink-accent)] hover:bg-[var(--ink-surface-alt)]"
+                className={`ink-surface ink-interactive flex flex-col items-center justify-center gap-2 border p-3 text-center shadow-none hover:border-[var(--ink-accent)] hover:bg-[var(--ink-surface-alt)] ${
+                  failed ? "border-[var(--ink-danger)]" : "border-[var(--ink-border-subtle)]"
+                }`}
               >
                 <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--ink-wash-a)] text-[var(--ink-fg)]">
                   {copied ? (
@@ -118,7 +159,15 @@ export function IconsPage({ locale }: { locale: Locale }) {
                   )}
                 </span>
                 <span className="ink-font-mono w-full truncate text-[11px] text-[var(--ink-muted)]">
-                  {copied ? (vi ? "Đã chép!" : "Copied!") : name.replace(/Icon$/, "")}
+                  {copied
+                    ? vi
+                      ? "Đã chép!"
+                      : "Copied!"
+                    : failed
+                      ? vi
+                        ? "Lỗi chép"
+                        : "Copy failed"
+                      : name.replace(/Icon$/, "")}
                 </span>
               </button>
             );

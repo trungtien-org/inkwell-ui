@@ -126,6 +126,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
+  WoodblockSeal,
   useInkwellToast,
 } from "inkwell-ui";
 import type { ShowcaseItemDef } from "../components/ShowcaseCard";
@@ -508,6 +509,8 @@ function SelectDemo() {
 
 function FormFieldDemo({ vi }: { vi: boolean }) {
   const [q, setQ] = React.useState("");
+  const [draftName, setDraftName] = React.useState("AB");
+  const isInvalid = draftName.trim().length < 3;
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       <FormField label={vi ? "Mật khẩu xưởng" : "Atelier Passphrase"} required>
@@ -519,10 +522,490 @@ function FormFieldDemo({ vi }: { vi: boolean }) {
       <FormField label={vi ? "Độ dày giấy (gsm)" : "Paper Weight (gsm)"}>
         <NumberInput defaultValue={300} min={90} max={600} step={30} unit="gsm" />
       </FormField>
-      <FormField label={vi ? "Ví dụ lỗi" : "Validation Note"} error={vi ? "Tên bản thảo cần ít nhất 3 ký tự" : "Title must be at least 3 chars"}>
-        <Input defaultValue="AB" />
+      <FormField
+        label={vi ? "Kiểm tra hợp lệ trực tiếp" : "Live Validation"}
+        error={isInvalid ? (vi ? "Tên bản thảo cần ít nhất 3 ký tự" : "Title must be at least 3 chars") : undefined}
+        description={!isInvalid ? (vi ? "Hợp lệ — đã sẵn sàng lưu." : "Valid — ready to save.") : undefined}
+      >
+        <Input value={draftName} onChange={(e) => setDraftName(e.target.value)} aria-invalid={isInvalid} />
       </FormField>
     </div>
+  );
+}
+
+function ButtonVariantsDemo({ vi }: { vi: boolean }) {
+  const [strokes, setStrokes] = React.useState<number>(1);
+  const [tinted, setTinted] = React.useState<boolean>(false);
+  const [dashed, setDashed] = React.useState<boolean>(false);
+  const [washIdx, setWashIdx] = React.useState<number>(0);
+  const [stamped, setStamped] = React.useState<boolean>(false);
+
+  const washColors = [
+    "transparent",
+    "var(--ink-wash-a)",
+    "var(--ink-wash-b)",
+    "var(--ink-wash-c)",
+  ];
+
+  return (
+    <div className="space-y-3">
+      <div className="flex flex-wrap gap-2">
+        <InkRippleButton variant="primary" size="sm" onClick={() => setStrokes((s) => Math.min(6, s + 1))}>
+          {vi ? "Thêm nét mực" : "Add Stroke"}
+        </InkRippleButton>
+        <Button variant="secondary" size="sm" onClick={() => setTinted((v) => !v)}>
+          {vi ? "Đổi giấy" : "Tint Paper"}
+        </Button>
+        <Button variant="outline" size="sm" onClick={() => setDashed((v) => !v)}>
+          {vi ? "Đổi viền" : "Toggle Border"}
+        </Button>
+        <Button variant="wash" size="sm" onClick={() => setWashIdx((i) => (i + 1) % washColors.length)}>
+          {vi ? "Phủ màu nước" : "Cycle Wash"}
+        </Button>
+        <Button variant="seal" size="sm" onClick={() => setStamped((v) => !v)}>
+          {vi ? "Đóng triện" : "Stamp Seal"}
+        </Button>
+        <Button
+          variant="danger"
+          size="sm"
+          onClick={() => {
+            setStrokes(0);
+            setStamped(false);
+            setWashIdx(0);
+          }}
+        >
+          {vi ? "Xóa mực" : "Clear Ink"}
+        </Button>
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => {
+            setStrokes(1);
+            setTinted(false);
+            setDashed(false);
+            setWashIdx(0);
+            setStamped(false);
+          }}
+        >
+          {vi ? "Đặt lại" : "Reset"}
+        </Button>
+      </div>
+
+      {/* Real live proof sheet mutated by every button above */}
+      <div
+        data-testid="button-proof-sheet"
+        data-strokes={String(strokes)}
+        data-stamped={String(stamped)}
+        data-wash={String(washIdx)}
+        className={`flex min-h-[60px] items-center justify-between gap-3 border px-3.5 py-2.5 transition-colors [border-radius:var(--ink-radius-sm)] ${
+          dashed ? "border-dashed border-[var(--ink-border)]" : "border-solid border-[var(--ink-border-subtle)]"
+        } ${tinted ? "bg-[var(--ink-surface-alt)]" : "bg-[var(--ink-surface)]"}`}
+        style={{ backgroundImage: washIdx > 0 ? `radial-gradient(ellipse at 30% 50%, ${washColors[washIdx]}, transparent 75%)` : undefined }}
+      >
+        <svg viewBox="0 0 180 34" className="h-8 w-44" aria-label={vi ? `${strokes} nét mực thử` : `${strokes} sample ink strokes`}>
+          {Array.from({ length: strokes }).map((_, idx) => (
+            <path
+              key={idx}
+              d={`M ${8 + idx * 4} ${8 + idx * 4.5} Q ${88} ${3 + (idx % 2 === 0 ? 14 : 2)}, ${170 - idx * 3} ${9 + idx * 4}`}
+              fill="none"
+              stroke="var(--ink-fg)"
+              strokeWidth={2.2 - idx * 0.2}
+              strokeLinecap="round"
+            />
+          ))}
+        </svg>
+        <div className="flex items-center gap-2">
+          <span className="ink-tabular text-xs text-[var(--ink-muted)]">
+            {strokes} {vi ? "nét" : strokes === 1 ? "stroke" : "strokes"}
+          </span>
+          {stamped ? <WoodblockSeal text={vi ? "ẤN\nSON" : "SEAL"} size={34} /> : null}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ProgressInteractiveDemo({ vi }: { vi: boolean }) {
+  const [carving, setCarving] = React.useState(78);
+  const [glaze, setGlaze] = React.useState(52);
+  return (
+    <div className="space-y-3">
+      <Progress value={carving} label={vi ? "Hoàn thiện bản khắc" : "Carving Progress"} showValue fillStyle="hatch" />
+      <Progress value={glaze} label={vi ? "Phủ lớp màu nước" : "Watercolor Glaze"} showValue fillStyle="solid" />
+      <div className="flex flex-wrap items-center gap-2">
+        <Button size="sm" variant="outline" onClick={() => { setCarving((v) => Math.max(0, v - 15)); setGlaze((v) => Math.max(0, v - 10)); }}>
+          −15%
+        </Button>
+        <Button size="sm" variant="outline" onClick={() => { setCarving((v) => Math.min(100, v + 15)); setGlaze((v) => Math.min(100, v + 10)); }}>
+          +15%
+        </Button>
+        <Button size="sm" variant="ghost" onClick={() => { setCarving(78); setGlaze(52); }}>
+          {vi ? "Đặt lại" : "Reset"}
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+function DialogInteractiveDemo({ vi }: { vi: boolean }) {
+  const [open, setOpen] = React.useState(false);
+  const [draft, setDraft] = React.useState("");
+  const [savedTitle, setSavedTitle] = React.useState<string>(
+    vi ? "Tập Ký Họa Hồ Tây" : "West Lake Sketchbook",
+  );
+  const [err, setErr] = React.useState<string | null>(null);
+
+  const handleSave = () => {
+    const clean = draft.trim();
+    if (clean.length < 2) {
+      setErr(vi ? "Nhập tên tập ký họa tối thiểu 2 ký tự." : "Enter at least 2 characters.");
+      return;
+    }
+    setSavedTitle(clean);
+    setDraft("");
+    setErr(null);
+    setOpen(false);
+  };
+
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <Dialog open={open} onOpenChange={(next) => { setOpen(next); if (!next) setErr(null); }}>
+        <DialogTrigger render={<Button variant="primary" size="sm" />}>
+          {vi ? "Mở Hộp Thoại" : "Open Dialog"}
+        </DialogTrigger>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{vi ? "Đổi Tên Sổ Ký Họa" : "Rename Sketchbook"}</DialogTitle>
+            <DialogDescription>
+              {vi ? "Nhấn Escape hoặc Hủy để thoát và trả focus về nút mở." : "Press Escape or Cancel to dismiss and return focus to trigger."}
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-1.5">
+            <Input
+              value={draft}
+              onChange={(e) => { setDraft(e.target.value); setErr(null); }}
+              placeholder={vi ? "Ví dụ: Ký họa sen tháng Sáu..." : "e.g. June Lotus Field Notes..."}
+              aria-label={vi ? "Tên tập ký họa" : "Sketchbook title"}
+            />
+            {err ? <p role="alert" className="text-xs text-[var(--ink-danger)]">{err}</p> : null}
+          </div>
+          <DialogFooter>
+            <DialogClose render={<Button variant="outline" size="sm" />}>{vi ? "Hủy" : "Cancel"}</DialogClose>
+            <Button variant="primary" size="sm" onClick={handleSave}>{vi ? "Lưu tên" : "Save title"}</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+      <span role="status" className="text-xs text-[var(--ink-muted)]">
+        {vi ? `Sổ hiện tại: ${savedTitle}` : `Active book: ${savedTitle}`}
+      </span>
+    </div>
+  );
+}
+
+function AlertDialogInteractiveDemo({ vi }: { vi: boolean }) {
+  const [sealed, setSealed] = React.useState(false);
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex items-center gap-2">
+        <AlertDialog>
+          <AlertDialogTrigger render={<Button variant="outline" size="sm" />}>
+            {vi ? "Mở AlertDialog" : "Open AlertDialog"}
+          </AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogTitle>{vi ? "Xác nhận đóng ấn?" : "Seal this edition?"}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {vi ? "Trạng thái bản in mẫu sẽ chuyển sang Đã đóng ấn (cục bộ)." : "The sample proof status will update to Sealed locally."}
+            </AlertDialogDescription>
+            <AlertDialogFooter>
+              <AlertDialogClose render={<Button variant="outline" size="sm" />}>{vi ? "Hủy" : "Cancel"}</AlertDialogClose>
+              <AlertDialogClose render={<Button variant="seal" size="sm" onClick={() => setSealed(true)} />}>
+                {vi ? "Đóng Triện" : "Stamp"}
+              </AlertDialogClose>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+        {sealed ? (
+          <Button size="sm" variant="ghost" onClick={() => setSealed(false)}>
+            {vi ? "Mở lại nháp" : "Reset"}
+          </Button>
+        ) : null}
+      </div>
+      <Badge variant={sealed ? "seal" : "default"}>
+        {sealed ? (vi ? "Đã đóng ấn" : "Sealed") : vi ? "Bản nháp" : "Draft"}
+      </Badge>
+    </div>
+  );
+}
+
+function DropdownMenuInteractiveDemo({ vi }: { vi: boolean }) {
+  const initialSheets = React.useMemo(
+    () => [{ id: 1, label: vi ? "Tờ mẫu #1 · Cành sen" : "Sheet #1 · Lotus", sealed: false }],
+    [vi],
+  );
+  const [sheets, setSheets] = React.useState(initialSheets);
+  const [history, setHistory] = React.useState<typeof initialSheets[]>([]);
+
+  const applyUpdate = (updater: (prev: typeof initialSheets) => typeof initialSheets) => {
+    setSheets((prev) => {
+      setHistory((h) => [...h.slice(-9), prev]);
+      return updater(prev);
+    });
+  };
+
+  const handleUndo = () => {
+    setHistory((h) => {
+      const last = h[h.length - 1];
+      if (!last) return h;
+      setSheets(last);
+      return h.slice(0, -1);
+    });
+  };
+
+  const exportSpecimenSvg = () => {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80"><rect width="240" height="80" fill="#fbf8f1" stroke="#181411" stroke-width="2"/><text x="16" y="46" font-family="serif" font-size="16" fill="#181411">Inkwell Sheets: ${sheets.length}</text></svg>`;
+    const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "inkwell-menu-sheets.svg";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  return (
+    <div className="space-y-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <DropdownMenu>
+          <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>
+            {vi ? "Tùy chọn ▾" : "Actions ▾"}
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DropdownMenuItem
+              onClick={() =>
+                applyUpdate((prev) => prev.map((s, idx) => (idx === 0 ? { ...s, sealed: !s.sealed } : s)))
+              }
+            >
+              {vi ? "Đóng triện đỏ" : "Apply Red Seal"}
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              onClick={() =>
+                applyUpdate((prev) => [
+                  ...prev,
+                  {
+                    id: prev.length + 1,
+                    label: vi ? `Tờ mẫu #${prev.length + 1} · Bản sao` : `Sheet #${prev.length + 1} · Copy`,
+                    sealed: false,
+                  },
+                ])
+              }
+            >
+              {vi ? "Nhân bản trang" : "Duplicate Sheet"}
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={exportSpecimenSvg}>
+              {vi ? "Xuất tệp SVG" : "Export SVG"}
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+        <div className="flex items-center gap-1.5">
+          <Button size="sm" variant="outline" disabled={history.length === 0} onClick={handleUndo}>
+            {vi ? "Hoàn tác" : "Undo"}
+          </Button>
+          {sheets.length > 1 || sheets[0]?.sealed ? (
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => {
+                setHistory([]);
+                setSheets(initialSheets);
+              }}
+            >
+              {vi ? "Đặt lại" : "Reset"}
+            </Button>
+          ) : null}
+        </div>
+      </div>
+
+      <ul className="space-y-1.5" data-testid="dropdown-sheets-list">
+        {sheets.map((sheet) => (
+          <li key={sheet.id} className="ink-well flex items-center justify-between gap-2 px-3 py-1.5 text-xs">
+            <span className="font-medium text-[var(--ink-fg)]">{sheet.label}</span>
+            {sheet.sealed ? <WoodblockSeal text={vi ? "SON" : "SEAL"} size={26} /> : <span className="text-[var(--ink-muted)]">{vi ? "Chưa triện" : "Unsealed"}</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function ContextMenubarInteractiveDemo({ vi }: { vi: boolean }) {
+  const [layers, setLayers] = React.useState<string[]>([vi ? "Nét chì phác" : "Graphite sketch"]);
+  const [sealChecked, setSealChecked] = React.useState(true);
+  const [hasWash, setHasWash] = React.useState(false);
+
+  const exportLayersSvg = () => {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80"><rect width="240" height="80" fill="#fbf8f1" stroke="#181411" stroke-width="2"/><text x="16" y="46" font-family="serif" font-size="14" fill="#181411">Layers: ${layers.length}</text></svg>`;
+    const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "inkwell-layers.svg";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  return (
+    <div className="space-y-3">
+      <Menubar
+        menus={[
+          {
+            id: "file",
+            label: vi ? "Tệp" : "File",
+            items: [
+              {
+                id: "new",
+                label: vi ? "Thêm lớp vẽ" : "Add Sketch Layer",
+                shortcut: "⌘N",
+                onSelect: () => setLayers((prev) => [...prev, vi ? `Lớp nét #${prev.length + 1}` : `Ink Layer #${prev.length + 1}`]),
+              },
+              { id: "exp", label: vi ? "Xuất SVG" : "Export SVG", shortcut: "⌘E", onSelect: exportLayersSvg },
+            ],
+          },
+          {
+            id: "edit",
+            label: vi ? "Sửa" : "Edit",
+            items: [
+              { id: "undo", label: vi ? "Gỡ lớp cuối" : "Remove Last Layer", shortcut: "⌘Z", onSelect: () => setLayers((prev) => (prev.length > 1 ? prev.slice(0, -1) : prev)) },
+              {
+                id: "clear",
+                label: vi ? "Đặt lại trang" : "Reset Sheet",
+                destructive: true,
+                separatorBefore: true,
+                onSelect: () => {
+                  setLayers([vi ? "Nét chì phác" : "Graphite sketch"]);
+                  setSealChecked(false);
+                  setHasWash(false);
+                },
+              },
+            ],
+          },
+        ]}
+      />
+      <ContextMenu
+        items={[
+          {
+            id: "stamp",
+            label: vi ? "Đóng triện mộc bản" : "Stamp Woodblock Seal",
+            shortcut: "S",
+            checked: sealChecked,
+            onSelect: () => setSealChecked((v) => !v),
+          },
+          {
+            id: "wash",
+            label: vi ? "Phủ lớp màu nước" : "Toggle Watercolor Wash",
+            shortcut: "W",
+            checked: hasWash,
+            onSelect: () => setHasWash((v) => !v),
+          },
+          {
+            id: "del",
+            label: vi ? "Gỡ lớp cuối" : "Remove Last Layer",
+            destructive: true,
+            separatorBefore: true,
+            onSelect: () => setLayers((prev) => (prev.length > 1 ? prev.slice(0, -1) : prev)),
+          },
+        ]}
+      >
+        <div
+          data-testid="context-canvas"
+          className={`ink-surface flex flex-wrap items-center justify-between gap-2 border-dashed p-3 text-xs ${hasWash ? "ink-wash" : ""}`}
+        >
+          <div className="space-y-1">
+            <div className="font-medium text-[var(--ink-fg)]">
+              {vi ? `Lớp hiện có (${layers.length}): ` : `Active layers (${layers.length}): `}
+              <span className="text-[var(--ink-muted)]">{layers.join(" · ")}</span>
+            </div>
+            <div className="text-[11px] text-[var(--ink-muted)]">
+              {vi ? "Nhấp chuột phải khung này hoặc dùng thanh Tệp/Sửa phía trên" : "Right-click this canvas or use the File/Edit menubar above"}
+            </div>
+          </div>
+          {sealChecked ? <WoodblockSeal text={vi ? "MỰC" : "INK"} size={30} /> : null}
+        </div>
+      </ContextMenu>
+    </div>
+  );
+}
+
+function EmptyStateInteractiveDemo({ vi }: { vi: boolean }) {
+  const [sketches, setSketches] = React.useState<string[]>([]);
+  if (sketches.length > 0) {
+    return (
+      <div className="space-y-3">
+        <ul className="space-y-1.5 text-xs">
+          {sketches.map((name) => (
+            <li key={name} className="ink-well flex items-center justify-between px-3 py-2 font-medium text-[var(--ink-fg)]">
+              <span>{name}</span>
+              <Badge variant="wash">{vi ? "Mới tạo" : "Created"}</Badge>
+            </li>
+          ))}
+        </ul>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() =>
+              setSketches((prev) => [
+                ...prev,
+                vi ? `Phác thảo sen #${prev.length + 1}` : `Lotus Study #${prev.length + 1}`,
+              ])
+            }
+          >
+            {vi ? "Thêm bản nữa" : "Add another"}
+          </Button>
+          <Button size="sm" variant="ghost" onClick={() => setSketches([])}>
+            {vi ? "Xóa hết về trạng thái rỗng" : "Reset to empty"}
+          </Button>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <EmptyState
+      size="sm"
+      title={vi ? "Trang giấy còn trắng" : "A fresh sheet of paper"}
+      description={
+        vi
+          ? "Chưa có bản phác thảo nào trong ngăn này."
+          : "No sketches live in this folder yet."
+      }
+      action={
+        <Button
+          size="sm"
+          variant="primary"
+          onClick={() => setSketches([vi ? "Phác thảo sen #1" : "Lotus Study #1"])}
+        >
+          {vi ? "Tạo bản phác mới" : "New sketch"}
+        </Button>
+      }
+      secondaryAction={
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() =>
+            setSketches([
+              vi ? "Mẫu mặc định · Cành sen" : "Sample · Lotus Stem",
+              vi ? "Mẫu mặc định · Triện Đông Hồ" : "Sample · Đông Hồ Seal",
+            ])
+          }
+        >
+          {vi ? "Nạp dữ liệu mẫu" : "Load sample data"}
+        </Button>
+      }
+    />
   );
 }
 
@@ -593,17 +1076,7 @@ export const UI_SHOWCASE_ITEMS: ShowcaseItemDef[] = [
     description: "Tactile hand-drawn buttons with ink-drop ripples, wash, and woodblock seal variants.",
     descriptionVi: "Nút bấm vẽ tay có hiệu ứng giọt mực loang, nền màu nước và triện mộc bản.",
     code: `<InkRippleButton variant="primary">Chấm Mực</InkRippleButton>\n<Button variant="seal">Đóng Triện</Button>`,
-    render: (locale) => (
-      <div className="flex flex-wrap gap-2">
-        <InkRippleButton variant="primary" size="sm">{locale === "vi" ? "Chấm Mực" : "Primary"}</InkRippleButton>
-        <Button variant="secondary" size="sm">{locale === "vi" ? "Phụ trợ" : "Secondary"}</Button>
-        <Button variant="outline" size="sm">{locale === "vi" ? "Viền nét" : "Outline"}</Button>
-        <Button variant="wash" size="sm">{locale === "vi" ? "Loang màu" : "Wash"}</Button>
-        <Button variant="seal" size="sm">{locale === "vi" ? "Triện son" : "Seal"}</Button>
-        <Button variant="ghost" size="sm">{locale === "vi" ? "Trong suốt" : "Ghost"}</Button>
-        <Button variant="danger" size="sm">{locale === "vi" ? "Cảnh báo" : "Danger"}</Button>
-      </div>
-    ),
+    render: (locale) => <ButtonVariantsDemo vi={locale === "vi"} />,
   },
   {
     slug: "action-button",
@@ -950,19 +1423,19 @@ export const UI_SHOWCASE_ITEMS: ShowcaseItemDef[] = [
     description: "Wavy hand-drawn announcement banner with countdown pill, CTA, and dismiss.",
     descriptionVi: "Dải thông báo có viền lượn sóng vẽ tay, đếm ngược và nút CTA.",
     span: "full",
-    code: `<AnnouncementBar badge="v2.0" message="101+ hand-drawn items now live!" countdownLabel="NEW" actionLabel="Explore" />`,
+    code: `<AnnouncementBar badge="v2.4.0" message="114 hand-drawn registry items live!" countdownLabel="114 items" actionLabel="Registry" />`,
     render: (locale) => (
       <AnnouncementBar
-        badge="v2.0"
+        badge="v2.4.0"
         tone="wash"
-        countdownLabel="101 items"
+        countdownLabel="114 items"
         message={
           locale === "vi"
-            ? "Inkwell UI v2.0 ra mắt đầy đủ 101 mục vẽ tay, màu nước & mộc bản Đông Hồ!"
-            : "Inkwell UI v2.0 ships 101 hand-drawn, watercolor & Đông Hồ registry items!"
+            ? "Inkwell UI v2.4.0 gồm 114 mục registry vẽ tay, màu nước và mộc bản Đông Hồ."
+            : "Inkwell UI v2.4.0 ships 114 hand-drawn, watercolor & Đông Hồ registry items."
         }
         actionLabel={locale === "vi" ? "Xem Registry" : "Explore Registry"}
-        actionHref="./r/registry.json"
+        actionHref={`${import.meta.env.BASE_URL || "/"}r/registry.json`}
       />
     ),
   },
@@ -999,12 +1472,7 @@ export const UI_SHOWCASE_ITEMS: ShowcaseItemDef[] = [
     description: "Hand-framed progress bar with solid ink or pen cross-hatching fill.",
     descriptionVi: "Thanh tiến độ tô mực hoặc gạch chéo kiểu bút mực.",
     code: `<Progress value={78} label="Sketch Progress" showValue fillStyle="hatch" />`,
-    render: (locale) => (
-      <div className="space-y-3">
-        <Progress value={78} label={locale === "vi" ? "Hoàn thiện bản khắc" : "Carving Progress"} showValue fillStyle="hatch" />
-        <Progress value={52} label={locale === "vi" ? "Phủ lớp màu nước" : "Watercolor Glaze"} showValue fillStyle="solid" />
-      </div>
-    ),
+    render: (locale) => <ProgressInteractiveDemo vi={locale === "vi"} />,
   },
   {
     slug: "skeleton",
@@ -1078,26 +1546,7 @@ export const UI_SHOWCASE_ITEMS: ShowcaseItemDef[] = [
     description: "Accessible Base UI modal dialog framed as a sketchbook folio sheet.",
     descriptionVi: "Hộp thoại trợ năng Base UI bẫy tiêu điểm và hỗ trợ ESC.",
     code: `<Dialog><DialogTrigger render={<Button />}>Open</DialogTrigger><DialogContent>...</DialogContent></Dialog>`,
-    render: (locale) => (
-      <Dialog>
-        <DialogTrigger render={<Button variant="primary" size="sm" />}>
-          {locale === "vi" ? "Mở Hộp Thoại" : "Open Dialog"}
-        </DialogTrigger>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{locale === "vi" ? "Sổ Phác Thảo Mới" : "New Sketchbook"}</DialogTitle>
-            <DialogDescription>
-              {locale === "vi" ? "Xây dựng trên Base UI Dialog với bẫy tiêu điểm." : "Accessible Base UI Dialog with focus trapping."}
-            </DialogDescription>
-          </DialogHeader>
-          <Input placeholder={locale === "vi" ? "Tên tập ký họa..." : "Sketchbook title..."} />
-          <DialogFooter>
-            <DialogClose render={<Button variant="outline" size="sm" />}>{locale === "vi" ? "Đóng" : "Close"}</DialogClose>
-            <DialogClose render={<Button variant="primary" size="sm" />}>{locale === "vi" ? "Tạo sổ" : "Create"}</DialogClose>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-    ),
+    render: (locale) => <DialogInteractiveDemo vi={locale === "vi"} />,
   },
   {
     slug: "alert-dialog",
@@ -1109,23 +1558,7 @@ export const UI_SHOWCASE_ITEMS: ShowcaseItemDef[] = [
     description: "Confirmation modal for irreversible studio actions like stamping or deleting.",
     descriptionVi: "Hộp xác nhận hành động quan trọng như đóng ấn hoặc xóa.",
     code: `<AlertDialog>...</AlertDialog>`,
-    render: (locale) => (
-      <AlertDialog>
-        <AlertDialogTrigger render={<Button variant="outline" size="sm" />}>
-          {locale === "vi" ? "Mở AlertDialog" : "Open AlertDialog"}
-        </AlertDialogTrigger>
-        <AlertDialogContent>
-          <AlertDialogTitle>{locale === "vi" ? "Xác nhận đóng ấn?" : "Seal this edition?"}</AlertDialogTitle>
-          <AlertDialogDescription>
-            {locale === "vi" ? "Bản khắc sẽ được lưu cố định vào kho xưởng." : "This proof sheet will be finalized into your archive."}
-          </AlertDialogDescription>
-          <AlertDialogFooter>
-            <AlertDialogClose render={<Button variant="outline" size="sm" />}>{locale === "vi" ? "Hủy" : "Cancel"}</AlertDialogClose>
-            <AlertDialogClose render={<Button variant="seal" size="sm" />}>{locale === "vi" ? "Đóng Triện" : "Stamp"}</AlertDialogClose>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-    ),
+    render: (locale) => <AlertDialogInteractiveDemo vi={locale === "vi"} />,
   },
   {
     slug: "drawer",
@@ -1246,19 +1679,7 @@ export const UI_SHOWCASE_ITEMS: ShowcaseItemDef[] = [
     description: "Keyboard-navigable action menu built on Base UI Menu.",
     descriptionVi: "Menu hành động điều khiển bằng bàn phím xây trên Base UI.",
     code: `<DropdownMenu>...</DropdownMenu>`,
-    render: (locale) => (
-      <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>
-          {locale === "vi" ? "Tùy chọn ▾" : "Actions ▾"}
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuItem>{locale === "vi" ? "Xuất tệp SVG" : "Export SVG"}</DropdownMenuItem>
-          <DropdownMenuItem>{locale === "vi" ? "Đóng triện đỏ" : "Apply Red Seal"}</DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem>{locale === "vi" ? "Nhân bản trang" : "Duplicate Sheet"}</DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-    ),
+    render: (locale) => <DropdownMenuInteractiveDemo vi={locale === "vi"} />,
   },
   {
     slug: "context-menu",
@@ -1270,41 +1691,7 @@ export const UI_SHOWCASE_ITEMS: ShowcaseItemDef[] = [
     description: "Right-click ink context menu and classic studio Menubar with shortcuts.",
     descriptionVi: "Menu chuột phải khung mực và thanh Menubar Xưởng Vẽ.",
     code: `<ContextMenu items={items}><div>Right-click here</div></ContextMenu>`,
-    render: (locale) => (
-      <div className="space-y-3">
-        <Menubar
-          menus={[
-            {
-              id: "file",
-              label: locale === "vi" ? "Tệp" : "File",
-              items: [
-                { id: "new", label: "New Sketch", shortcut: "⌘N" },
-                { id: "exp", label: "Export SVG", shortcut: "⌘E" },
-              ],
-            },
-            {
-              id: "edit",
-              label: locale === "vi" ? "Sửa" : "Edit",
-              items: [
-                { id: "undo", label: "Undo Stroke", shortcut: "⌘Z" },
-                { id: "clear", label: "Clear Paper", destructive: true, separatorBefore: true },
-              ],
-            },
-          ]}
-        />
-        <ContextMenu
-          items={[
-            { id: "stamp", label: "Stamp Woodblock Seal", shortcut: "S", checked: true },
-            { id: "wash", label: "Add Watercolor Wash", shortcut: "W" },
-            { id: "del", label: "Erase Layer", destructive: true, separatorBefore: true },
-          ]}
-        >
-          <div className="ink-surface border-dashed p-3 text-center text-xs text-[var(--ink-muted)]">
-            {locale === "vi" ? "Nhấp chuột phải vào khung giấy này để mở ContextMenu" : "Right-click inside this paper sheet to open ContextMenu"}
-          </div>
-        </ContextMenu>
-      </div>
-    ),
+    render: (locale) => <ContextMenubarInteractiveDemo vi={locale === "vi"} />,
   },
 
   // Navigation & Layout (15)
@@ -1875,29 +2262,6 @@ export const UI_SHOWCASE_ITEMS: ShowcaseItemDef[] = [
     description: "Quiet hand-drawn blank sheet empty state with role='status', organic nib illustration, and primary/secondary actions.",
     descriptionVi: "Trạng thái rỗng như tờ giấy dó còn trắng, gắn role='status', tranh minh họa ngòi bút tối giản và cụm nút hành động.",
     code: `<EmptyState title="A fresh sheet of paper" description="Create your first sketch." action={<Button>New sketch</Button>} />`,
-    render: (locale) => {
-      const vi = locale === "vi";
-      return (
-        <EmptyState
-          size="sm"
-          title={vi ? "Trang giấy còn trắng" : "A fresh sheet of paper"}
-          description={
-            vi
-              ? "Chưa có bản phác thảo nào trong ngăn này."
-              : "No sketches live in this folder yet."
-          }
-          action={
-            <Button size="sm" variant="primary">
-              {vi ? "Tạo bản phác mới" : "New sketch"}
-            </Button>
-          }
-          secondaryAction={
-            <Button size="sm" variant="outline">
-              {vi ? "Xóa bộ lọc" : "Clear filters"}
-            </Button>
-          }
-        />
-      );
-    },
+    render: (locale) => <EmptyStateInteractiveDemo vi={locale === "vi"} />,
   },
 ];

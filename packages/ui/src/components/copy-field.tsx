@@ -12,6 +12,7 @@ export interface CopyFieldProps {
   prefix?: React.ReactNode;
   copyLabel?: string;
   copiedLabel?: string;
+  errorLabel?: string;
   onCopy?: (value: string) => void;
   truncate?: boolean;
   className?: string;
@@ -23,12 +24,13 @@ export function CopyField({
   prefix,
   copyLabel = "Copy",
   copiedLabel = "Copied",
+  errorLabel = "Copy failed · Retry",
   onCopy,
   truncate = true,
   className,
 }: CopyFieldProps) {
   const { playSound } = useInkwell();
-  const [copied, setCopied] = React.useState(false);
+  const [status, setStatus] = React.useState<"idle" | "copied" | "error">("idle");
   const timerRef = React.useRef<number | null>(null);
 
   React.useEffect(() => {
@@ -37,18 +39,36 @@ export function CopyField({
     };
   }, []);
 
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard?.writeText(value);
-    } catch {
-      // Clipboard may be unavailable in restricted contexts
-    }
-    playSound("nib");
-    setCopied(true);
-    onCopy?.(value);
+  const scheduleReset = (ms: number) => {
     if (timerRef.current) window.clearTimeout(timerRef.current);
-    timerRef.current = window.setTimeout(() => setCopied(false), 1800);
+    timerRef.current = window.setTimeout(() => {
+      setStatus("idle");
+      timerRef.current = null;
+    }, ms);
   };
+
+  const handleCopy = async () => {
+    if (timerRef.current) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    try {
+      if (typeof navigator === "undefined" || !navigator.clipboard?.writeText) {
+        throw new Error("Clipboard API unavailable");
+      }
+      await navigator.clipboard.writeText(value);
+      playSound("nib");
+      setStatus("copied");
+      onCopy?.(value);
+      scheduleReset(1800);
+    } catch {
+      setStatus("error");
+      scheduleReset(3200);
+    }
+  };
+
+  const copied = status === "copied";
+  const failed = status === "error";
 
   return (
     <div className={cn("flex w-full min-w-0 max-w-full flex-col gap-1.5", className)}>
@@ -67,7 +87,7 @@ export function CopyField({
         <code
           title={value}
           className={cn(
-            "ink-font-mono min-w-0 flex-1 text-xs text-[var(--ink-fg)]",
+            "ink-font-mono min-w-0 flex-1 text-xs text-[var(--ink-fg)] select-text",
             truncate ? "truncate" : "overflow-x-auto whitespace-nowrap",
           )}
         >
@@ -76,10 +96,11 @@ export function CopyField({
         <button
           type="button"
           onClick={handleCopy}
-          aria-label={copied ? copiedLabel : copyLabel}
+          aria-label={copied ? copiedLabel : failed ? errorLabel : copyLabel}
           className={cn(
             "ink-btn ink-interactive ink-touch inline-flex h-8 min-w-[78px] shrink-0 cursor-pointer items-center justify-center gap-1.5 border border-[var(--ink-border-subtle)] bg-[var(--ink-surface)] px-2.5 text-xs font-medium text-[var(--ink-fg)] [border-radius:var(--ink-radius-sm)]",
             copied && "border-[var(--ink-success)] text-[var(--ink-success)]",
+            failed && "border-[var(--ink-danger)] text-[var(--ink-danger)]",
           )}
         >
           {copied ? (
@@ -104,12 +125,17 @@ export function CopyField({
           ) : (
             <CopyIcon size={13} aria-hidden="true" />
           )}
-          <span>{copied ? copiedLabel : copyLabel}</span>
+          <span>{copied ? copiedLabel : failed ? errorLabel : copyLabel}</span>
         </button>
         <span className="sr-only" aria-live="polite">
-          {copied ? `${copiedLabel}: ${value}` : ""}
+          {copied ? `${copiedLabel} to clipboard.` : failed ? `${errorLabel}.` : ""}
         </span>
       </div>
+      {failed ? (
+        <p role="alert" className="text-[11px] font-medium text-[var(--ink-danger)]">
+          Clipboard unavailable — select the text above to copy manually or retry.
+        </p>
+      ) : null}
     </div>
   );
 }

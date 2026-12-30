@@ -18,6 +18,7 @@ import {
   Combobox,
   DataTable,
   DoodleCircle,
+  DoodleConnector,
   DoodleUnderline,
   FileDropzone,
   FlashcardDeck,
@@ -37,6 +38,7 @@ import {
   OtpInput,
   PalettePicker,
   PaperDivider,
+  PaperTape,
   PricingTable,
   Progress,
   ProjectChecklist,
@@ -48,6 +50,7 @@ import {
   SketchTerminal,
   Spinner,
   StatBar,
+  StickyNote,
   Switch,
   TagInput,
   TemplateEdTechLesson,
@@ -272,6 +275,11 @@ describe("Components, Icons, Bilingual Blocks & Sumi Dev Studio", () => {
           <DoodleCircle seed="c1">102/102</DoodleCircle>{" "}
           <HighlighterMark tone="butter">Giấy điệp</HighlighterMark>
         </SketchBox>
+        <StickyNote title="Ghi chú sen" tag="Thực địa" date="06:30" tone="butter">
+          Chấm đỏ son đầu cánh
+        </StickyNote>
+        <PaperTape tone="sage" />
+        <DoodleConnector x1={0} y1={10} x2={48} y2={10} active />
         <WatercolorWashCard palette="dongho" title="Tranh Đông Hồ">
           <WoodblockSeal text={"ĐÔNG\nHỒ"} />
         </WatercolorWashCard>

@@ -791,6 +791,13 @@
     },
     {
       "interfaceName": "CopyFieldProps",
+      "name": "errorLabel",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "CopyFieldProps",
       "name": "onCopy",
       "required": false,
       "type": "(value: string) => void",
@@ -1843,6 +1850,13 @@
       "required": false,
       "type": "boolean",
       "description": ""
+    },
+    {
+      "interfaceName": "SecretFieldProps",
+      "name": "onCopy",
+      "required": false,
+      "type": "() => void",
+      "description": ""
     }
   ],
   "segmented-control": [],
@@ -2279,6 +2293,118 @@
       "required": false,
       "type": "\"left\" | \"right\"",
       "description": ""
+    },
+    {
+      "interfaceName": "PaperTapeProps",
+      "name": "tone",
+      "required": false,
+      "type": "\"cream\" | \"sage\" | \"vermilion\" | \"ochre\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "PaperTapeProps",
+      "name": "angle",
+      "required": false,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "StickyNoteProps",
+      "name": "title",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "StickyNoteProps",
+      "name": "tag",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "StickyNoteProps",
+      "name": "date",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "StickyNoteProps",
+      "name": "tone",
+      "required": false,
+      "type": "\"paper\" | \"butter\" | \"sage\" | \"coral\"",
+      "description": ""
+    },
+    {
+      "interfaceName": "StickyNoteProps",
+      "name": "tape",
+      "required": false,
+      "type": "boolean",
+      "description": ""
+    },
+    {
+      "interfaceName": "StickyNoteProps",
+      "name": "tapeTone",
+      "required": false,
+      "type": "PaperTapeProps[\"tone\"]",
+      "description": ""
+    },
+    {
+      "interfaceName": "StickyNoteProps",
+      "name": "footer",
+      "required": false,
+      "type": "React.ReactNode",
+      "description": ""
+    },
+    {
+      "interfaceName": "DoodleConnectorProps",
+      "name": "x1",
+      "required": true,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "DoodleConnectorProps",
+      "name": "y1",
+      "required": true,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "DoodleConnectorProps",
+      "name": "x2",
+      "required": true,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "DoodleConnectorProps",
+      "name": "y2",
+      "required": true,
+      "type": "number",
+      "description": ""
+    },
+    {
+      "interfaceName": "DoodleConnectorProps",
+      "name": "seed",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "DoodleConnectorProps",
+      "name": "color",
+      "required": false,
+      "type": "string",
+      "description": ""
+    },
+    {
+      "interfaceName": "DoodleConnectorProps",
+      "name": "active",
+      "required": false,
+      "type": "boolean",
+      "description": ""
     }
   ],
   "execution-trace": [
@@ -2617,6 +2743,13 @@
       "required": false,
       "type": "(swatch: PigmentSwatch) => void",
       "description": ""
+    },
+    {
+      "interfaceName": "PalettePickerProps",
+      "name": "onCopyHex",
+      "required": false,
+      "type": "(hex: string) => void",
+      "description": ""
     }
   ],
   "pricing-table": [
@@ -2657,6 +2790,13 @@
       "name": "items",
       "required": false,
       "type": "PromptItem[]",
+      "description": ""
+    },
+    {
+      "interfaceName": "PromptLibraryProps",
+      "name": "onCopyPrompt",
+      "required": false,
+      "type": "(item: PromptItem) => void",
       "description": ""
     }
   ],

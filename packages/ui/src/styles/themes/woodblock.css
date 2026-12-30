@@ -47,28 +47,22 @@
   --ink-hatch-color: rgba(192, 50, 33, 0.22);
   --ink-font-display: "Lora", Georgia, "Times New Roman", serif;
 
-  /* Brushed pine-needle giay diep scallop-shell shimmer & warm ochre fiber */
+  /* Subtle brushed giay diep scallop-shell shimmer & warm ochre paper fiber (never noisy behind prose) */
   --ink-paper-size: auto;
   --ink-paper-pattern:
-    radial-gradient(circle at 20% 15%, rgba(255, 252, 236, 0.65) 0%, transparent 40%),
-    radial-gradient(circle at 82% 72%, rgba(217, 155, 38, 0.18) 0%, transparent 46%),
+    radial-gradient(circle at 18% 14%, rgba(255, 252, 236, 0.52) 0%, transparent 42%),
+    radial-gradient(circle at 84% 76%, rgba(217, 155, 38, 0.14) 0%, transparent 48%),
     repeating-linear-gradient(
       122deg,
-      rgba(255, 250, 228, 0.5) 0px,
-      rgba(255, 250, 228, 0.5) 2px,
-      transparent 2px,
-      transparent 7px
+      rgba(255, 250, 232, 0.2) 0px,
+      rgba(255, 250, 232, 0.2) 1px,
+      transparent 1px,
+      transparent 12px
     );
 
   --ink-surface-size: auto;
   --ink-surface-pattern:
-    repeating-linear-gradient(
-      122deg,
-      rgba(255, 252, 238, 0.44) 0px,
-      rgba(255, 252, 238, 0.44) 2px,
-      transparent 2px,
-      transparent 8px
-    );
+    radial-gradient(circle at 14% 12%, rgba(255, 253, 242, 0.48) 0%, transparent 56%);
 
   /* Isolated Heavy Carved Woodblock Double Relief Frame (Outer Black + Inner Vermilion) */
   --ink-frame-border: 3px solid var(--ink-border);

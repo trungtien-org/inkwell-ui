@@ -502,10 +502,10 @@ function generateSitemapXml(items) {
     "/releases",
   ];
   const docRoutes = items
-    .filter((i) => i.type === "registry:ui" || i.type === "registry:block")
+    .filter((i) => i.type === "registry:ui" || i.type === "registry:block" || i.type === "registry:style")
     .map((i) => `/docs/${i.name}`);
   const allUrls = [...staticRoutes, ...docRoutes].map((route) => {
-    const loc = route ? `${DEFAULT_BASE_URL}${route}` : `${DEFAULT_BASE_URL}/`;
+    const loc = route ? `${DEFAULT_BASE_URL}${route}/` : `${DEFAULT_BASE_URL}/`;
     const priority = route === "" ? "1.0" : route.startsWith("/docs/") ? "0.7" : "0.85";
     return `  <url>\n    <loc>${loc}</loc>\n    <priority>${priority}</priority>\n  </url>`;
   });

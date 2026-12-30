@@ -64,8 +64,10 @@ export function SealCrafterStudio({ locale = "en", className, ...props }: SealCr
     const a = document.createElement("a");
     a.href = url;
     a.download = "inkwell-woodblock-seal.svg";
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    document.body.removeChild(a);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     playSound("success");
   };
 

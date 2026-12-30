@@ -16,6 +16,7 @@ export type AppRoute =
   | { name: "not-found"; pathname: string };
 
 const SPA_REDIRECT_KEY = "inkwell:spa-redirect";
+const PREFS_STORAGE_KEY = "inkwell:prefs-v1";
 
 export function getBasePath(): string {
   const raw = import.meta.env.BASE_URL || "/";
@@ -75,8 +76,12 @@ export function parseRoute(pathname: string, search = ""): AppRoute {
   if (clean === "/blocks") return { name: "blocks" };
   if (clean === "/docs") return { name: "docs" };
   if (clean.startsWith("/docs/")) {
-    const slug = decodeURIComponent(clean.slice("/docs/".length)).split("/")[0];
-    if (slug) return { name: "doc-detail", slug };
+    const rest = clean.slice("/docs/".length);
+    const parts = rest.split("/").filter(Boolean);
+    if (parts.length === 1 && parts[0]) {
+      return { name: "doc-detail", slug: decodeURIComponent(parts[0]) };
+    }
+    return { name: "not-found", pathname: clean };
   }
   if (clean === "/studios") return { name: "studios" };
   if (clean === "/templates") return { name: "templates" };
@@ -100,11 +105,49 @@ export function readInitialPreferences(): {
   const rawMode = params.get("mode") as InkwellMode | null;
   const rawLang = params.get("lang") as Locale | null;
 
-  return {
-    theme: rawTheme && INKWELL_THEMES.includes(rawTheme) ? rawTheme : "ink",
-    mode: rawMode === "dark" || rawMode === "light" ? rawMode : "light",
-    lang: rawLang === "vi" || rawLang === "en" ? rawLang : "en",
-  };
+  let stored: Partial<{ theme: InkwellTheme; mode: InkwellMode; lang: Locale }> = {};
+  try {
+    const saved = window.localStorage.getItem(PREFS_STORAGE_KEY);
+    if (saved) stored = JSON.parse(saved);
+  } catch {
+    // ignore storage restrictions
+  }
+
+  const theme =
+    rawTheme && INKWELL_THEMES.includes(rawTheme)
+      ? rawTheme
+      : stored.theme && INKWELL_THEMES.includes(stored.theme)
+        ? stored.theme
+        : "ink";
+
+  const mode =
+    rawMode === "dark" || rawMode === "light"
+      ? rawMode
+      : stored.mode === "dark" || stored.mode === "light"
+        ? stored.mode
+        : "light";
+
+  const lang =
+    rawLang === "vi" || rawLang === "en"
+      ? rawLang
+      : stored.lang === "vi" || stored.lang === "en"
+        ? stored.lang
+        : "en";
+
+  return { theme, mode, lang };
+}
+
+export function persistPreferences(prefs: {
+  theme: InkwellTheme;
+  mode: InkwellMode;
+  lang: Locale;
+}): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(prefs));
+  } catch {
+    // ignore storage restrictions
+  }
 }
 
 export function buildUrl(
@@ -147,7 +190,7 @@ export function useRouter() {
         window.history.replaceState(null, "", nextUrl);
       } else {
         window.history.pushState(null, "", nextUrl);
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: "auto" });
       }
       setRoute(parseRoute(window.location.pathname, window.location.search));
     },
@@ -157,6 +200,7 @@ export function useRouter() {
   const syncQuery = React.useCallback(
     (prefs: { theme: InkwellTheme; mode: InkwellMode; lang: Locale }) => {
       if (typeof window === "undefined") return;
+      persistPreferences(prefs);
       const currentPath = stripBase(window.location.pathname);
       const nextUrl = buildUrl(currentPath, prefs);
       const currentFull = `${window.location.pathname}${window.location.search}`;

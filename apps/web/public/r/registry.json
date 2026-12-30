@@ -1573,8 +1573,8 @@
     {
       "name": "doodle-annotations",
       "type": "registry:block",
-      "title": "DoodleUnderline, DoodleCircle, HighlighterMark & MarginNote",
-      "description": "Hand-drawn wavy/double/chalk-double/highlighter/brush underlines, organic hand-circled emphasis loops, translucent watercolor highlighter sweeps, and editorial margin annotations.",
+      "title": "DoodleUnderline, DoodleCircle, HighlighterMark, MarginNote, StickyNote, PaperTape & DoodleConnector",
+      "description": "Hand-drawn underlines, organic hand-circled emphasis loops, translucent watercolor highlighters, editorial margin annotations, taped field-journal sticky notes, and curved SVG callout connectors.",
       "dependencies": [
         "clsx",
         "tailwind-merge"

@@ -5,487 +5,491 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/components</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/components/</loc>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/blocks</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/blocks/</loc>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/</loc>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/studios</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/studios/</loc>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/templates</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/templates/</loc>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/icons</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/icons/</loc>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/skills</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/skills/</loc>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/releases</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/releases/</loc>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/inkwell-provider</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/inkwell-styles/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/ink-icons</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/inkwell-provider/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/accordion</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/ink-icons/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/action-button</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/accordion/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/alert-dialog</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/action-button/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/alert</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/alert-dialog/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/animated-number</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/alert/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/announcement-bar</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/animated-number/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/avatar-group</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/announcement-bar/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/avatar</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/avatar-group/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/badge</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/avatar/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/breadcrumb</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/badge/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/button</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/breadcrumb/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/calendar</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/button/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/card</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/calendar/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/carousel</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/card/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/checkbox</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/carousel/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/code-block</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/checkbox/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/collapsible</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/code-block/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/color-swatch-picker</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/collapsible/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/combobox</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/color-swatch-picker/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/context-menu</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/combobox/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/copy-field</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/context-menu/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/date-picker</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/copy-field/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/dialog</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/date-picker/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/drawer</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/dialog/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/dropdown-menu</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/drawer/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/empty-state</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/dropdown-menu/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/file-dropzone</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/empty-state/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/form-field</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/file-dropzone/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/hold-to-confirm</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/form-field/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/hover-card</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/hold-to-confirm/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/inline-edit</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/hover-card/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/input-group</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/inline-edit/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/input</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/input-group/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/kbd</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/input/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/label</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/kbd/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/layout-primitives</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/label/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/meter</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/layout-primitives/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/number-stepper</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/meter/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/otp-input</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/number-stepper/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/pagination</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/otp-input/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/popover</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/pagination/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/progress</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/popover/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/radio-group</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/progress/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/rating</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/radio-group/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/resizable</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/rating/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/scroll-area</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/resizable/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/secret-field</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/scroll-area/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/segmented-control</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/secret-field/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/select</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/segmented-control/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/separator</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/select/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/sheet</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/separator/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/skeleton</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/sheet/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/slider</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/skeleton/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/sparkline</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/slider/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/spinner</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/sparkline/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/status-dot</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/spinner/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/switch</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/status-dot/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/table</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/switch/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/tabs</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/table/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/tag-input</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/tabs/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/textarea</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/tag-input/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/toast</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/textarea/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/toggle-group</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/toast/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/tooltip</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/toggle-group/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/ai-agent-card</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/tooltip/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/app-shell</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/ai-agent-card/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/auth-card</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/app-shell/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/comic-panel-grid</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/auth-card/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/control-center</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/comic-panel-grid/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/data-table</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/control-center/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/doodle-annotations</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/data-table/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/execution-trace</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/doodle-annotations/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/export-panel</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/execution-trace/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/flashcard-deck</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/export-panel/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/floating-dock</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/flashcard-deck/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/focus-timer</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/floating-dock/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/folder-deck</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/focus-timer/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/full-chat</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/folder-deck/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/illustrated-timeline</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/full-chat/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/ink-command-palette</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/illustrated-timeline/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/kanban-board</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/ink-command-palette/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/leaderboard</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/kanban-board/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/living-botanical-canvas</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/leaderboard/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/marketing-showcase</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/living-botanical-canvas/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/notification-center</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/marketing-showcase/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/palette-picker</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/notification-center/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/pricing-table</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/palette-picker/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/project-checklist</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/pricing-table/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/prompt-library</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/project-checklist/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/questionnaire</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/prompt-library/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/scenic-footer</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/questionnaire/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/seal-crafter-studio</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/scenic-footer/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/sketch-404</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/seal-crafter-studio/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/sketch-audio-player</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/sketch-404/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/sketch-box</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/sketch-audio-player/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/sketch-canvas-studio</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/sketch-box/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/sketch-chart</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/sketch-canvas-studio/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/sketch-flowchart</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/sketch-chart/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/sketch-terminal</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/sketch-flowchart/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/stat-bar</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/sketch-terminal/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/storybook-callout</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/stat-bar/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/template-brainstorm-workspace</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/storybook-callout/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/template-edtech-lesson</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/template-brainstorm-workspace/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/template-sumi-dev</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/template-edtech-lesson/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/template-travel-journal</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/template-sumi-dev/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/uptime-heatmap</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/template-travel-journal/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/watercolor-gallery-studio</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/uptime-heatmap/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/watercolor-wash-card</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/watercolor-gallery-studio/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/weather-sketch-card</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/watercolor-wash-card/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/window-frame</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/weather-sketch-card/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://trungtien-org.github.io/inkwell-ui/docs/woodblock-seal</loc>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/window-frame/</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://trungtien-org.github.io/inkwell-ui/docs/woodblock-seal/</loc>
     <priority>0.7</priority>
   </url>
 </urlset>

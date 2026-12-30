@@ -10,18 +10,35 @@ export interface SecretFieldProps extends React.HTMLAttributes<HTMLDivElement> {
   label?: string;
   value: string;
   defaultRevealed?: boolean;
+  onCopy?: () => void;
 }
 
 export function SecretField({
   label,
   value,
   defaultRevealed = false,
+  onCopy,
   className,
   ...props
 }: SecretFieldProps) {
   const { playSound } = useInkwell();
   const [revealed, setRevealed] = React.useState(defaultRevealed);
-  const [copied, setCopied] = React.useState(false);
+  const [status, setStatus] = React.useState<"idle" | "copied" | "error">("idle");
+  const timerRef = React.useRef<number | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const scheduleReset = (ms: number) => {
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => {
+      setStatus("idle");
+      timerRef.current = null;
+    }, ms);
+  };
 
   const masked =
     value.length <= 8
@@ -29,14 +46,23 @@ export function SecretField({
       : `${value.slice(0, 6)}${"•".repeat(Math.min(18, value.length - 10))}${value.slice(-4)}`;
 
   const handleCopy = async () => {
-    playSound("stamp");
-    try {
-      await navigator.clipboard?.writeText(value);
-    } catch {
-      // Fallback ignored in restricted environments
+    if (timerRef.current) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
     }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1600);
+    try {
+      if (typeof navigator === "undefined" || !navigator.clipboard?.writeText) {
+        throw new Error("Clipboard API unavailable");
+      }
+      await navigator.clipboard.writeText(value);
+      playSound("stamp");
+      setStatus("copied");
+      onCopy?.();
+      scheduleReset(1600);
+    } catch {
+      setStatus("error");
+      scheduleReset(3200);
+    }
   };
 
   return (
@@ -49,7 +75,7 @@ export function SecretField({
       ) : null}
 
       <div className="ink-inset flex items-center justify-between gap-2 px-3 py-2">
-        <code className="ink-font-mono min-w-0 flex-1 truncate text-xs text-[var(--ink-fg)]">
+        <code className="ink-font-mono min-w-0 flex-1 truncate text-xs text-[var(--ink-fg)] select-text">
           {revealed ? value : masked}
         </code>
         <div className="flex shrink-0 items-center gap-1">
@@ -68,13 +94,23 @@ export function SecretField({
             type="button"
             aria-label="Copy secret"
             onClick={handleCopy}
-            className="ink-interactive inline-flex h-7 items-center gap-1 border border-[var(--ink-border-subtle)] bg-[var(--ink-surface)] px-2 text-xs font-medium [border-radius:var(--ink-radius-sm)]"
+            className={cn(
+              "ink-interactive inline-flex h-7 items-center gap-1 border border-[var(--ink-border-subtle)] bg-[var(--ink-surface)] px-2 text-xs font-medium [border-radius:var(--ink-radius-sm)]",
+              status === "copied" && "border-[var(--ink-success)] text-[var(--ink-success)]",
+              status === "error" && "border-[var(--ink-danger)] text-[var(--ink-danger)]",
+            )}
           >
-            {copied ? <CheckIcon size={13} className="text-[var(--ink-success)]" /> : <CopyIcon size={13} />}
-            <span>{copied ? "Copied" : "Copy"}</span>
+            {status === "copied" ? <CheckIcon size={13} className="text-[var(--ink-success)]" /> : <CopyIcon size={13} />}
+            <span>{status === "copied" ? "Copied" : status === "error" ? "Retry" : "Copy"}</span>
           </button>
         </div>
       </div>
+
+      {status === "error" ? (
+        <p role="alert" className="text-[11px] font-medium text-[var(--ink-danger)]">
+          Clipboard blocked — reveal to copy manually or retry.
+        </p>
+      ) : null}
     </div>
   );
 }

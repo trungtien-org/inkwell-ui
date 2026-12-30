@@ -86,9 +86,13 @@ export function OverviewSection({
     vi ? "Sổ sen Hồ Tây · Tháng Sáu" : "West Lake Lotus · June Study",
   );
   const [sealDone, setSealDone] = React.useState(false);
+  const [actionLog, setActionLog] = React.useState<string>(
+    vi ? "Chưa có thao tác · chọn nút để thử" : "Ready · click any action below",
+  );
 
   React.useEffect(() => {
     setSheetLabel(vi ? "Sổ sen Hồ Tây · Tháng Sáu" : "West Lake Lotus · June Study");
+    setActionLog(vi ? "Chưa có thao tác · chọn nút để thử" : "Ready · click any action below");
   }, [vi]);
 
   return (
@@ -267,16 +271,50 @@ export function OverviewSection({
               </button>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <Button size="sm" variant="primary" onClick={() => playSound("toggle")}>
+              <Button
+                size="sm"
+                variant="primary"
+                onClick={() => {
+                  playSound("toggle");
+                  setActionLog(
+                    vi
+                      ? `Đã lưu nháp “${sheetLabel}” (${copies} bản)`
+                      : `Saved draft “${sheetLabel}” (${copies} copies)`,
+                  );
+                }}
+              >
                 {vi ? "Lưu bản vẽ" : "Save Study"}
               </Button>
-              <Button size="sm" variant="secondary" onClick={() => playSound("toggle")}>
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={() => {
+                  playSound("toggle");
+                  setInkDensity((d) => Math.min(100, d + 8));
+                  setActionLog(
+                    vi ? "Đã tăng sắc tố thêm +8%" : "Boosted pigment glaze by +8%",
+                  );
+                }}
+              >
                 {vi ? "Pha màu" : "Mix Wash"}
               </Button>
-              <Button size="sm" variant="outline" onClick={() => playSound("toggle")}>
-                {vi ? "Xuất SVG" : "Export"}
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => {
+                  playSound("toggle");
+                  setCopies(3);
+                  setInkDensity(74);
+                  setSealDone(false);
+                  setActionLog(vi ? "Đã đặt lại bảng thử về mặc định" : "Reset workbench to defaults");
+                }}
+              >
+                {vi ? "Đặt lại" : "Reset"}
               </Button>
             </div>
+            <p role="status" className="text-[11px] text-[var(--ink-muted)]">
+              {actionLog}
+            </p>
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-dashed border-[var(--ink-border-subtle)] pt-3.5">
               <SealHoldConfirm
                 durationMs={750}

@@ -2,6 +2,7 @@ import * as React from "react";
 import {
   BrushRating,
   Button,
+  DownloadIcon,
   INKWELL_ROUGHNESS_LEVELS,
   INKWELL_THEMES,
   INKWELL_THEME_META,
@@ -258,20 +259,16 @@ function getThemePalette(theme: InkwellTheme, mode: InkwellMode, accentHex: stri
   };
 }
 
-export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
-  const vi = locale === "vi";
-  const { theme, setTheme, mode, roughness, setRoughness, playSound } = useInkwell();
-  const [selectedPart, setSelectedPart] = React.useState<SpecimenPartId>("bloom");
-  const [pigmentHex, setPigmentHex] = React.useState<string>(FIELD_PIGMENTS[0].value);
-  const [noteTitle, setNoteTitle] = React.useState<string>(
-    vi ? SPECIMEN_PARTS[0].defaultNoteTitleVi : SPECIMEN_PARTS[0].defaultNoteTitleEn,
-  );
-  const [noteBody, setNoteBody] = React.useState<string>(
-    vi ? SPECIMEN_PARTS[0].defaultNoteBodyVi : SPECIMEN_PARTS[0].defaultNoteBodyEn,
-  );
-  const [saturation, setSaturation] = React.useState<number>(4);
-  const [includeSeal, setIncludeSeal] = React.useState<boolean>(true);
-  const [pinnedNotes, setPinnedNotes] = React.useState<PinnedFieldNote[]>(() => [
+interface FieldJournalSnapshot {
+  theme: InkwellTheme;
+  roughness: InkwellRoughness;
+  pigmentHex: string;
+  selectedPart: SpecimenPartId;
+  pinnedNotes: PinnedFieldNote[];
+}
+
+function makeDefaultNotes(locale: Locale): PinnedFieldNote[] {
+  return [
     {
       id: "seed-1",
       partId: "bloom",
@@ -304,7 +301,36 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
       tone: "sage",
       date: "06:45",
     },
-  ]);
+  ];
+}
+
+export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
+  const vi = locale === "vi";
+  const { theme, setTheme, mode, roughness, setRoughness, playSound } = useInkwell();
+  const svgRef = React.useRef<SVGSVGElement | null>(null);
+  const [selectedPart, setSelectedPart] = React.useState<SpecimenPartId>("bloom");
+  const [pigmentHex, setPigmentHex] = React.useState<string>(FIELD_PIGMENTS[0].value);
+  const [noteTitle, setNoteTitle] = React.useState<string>(
+    vi ? SPECIMEN_PARTS[0].defaultNoteTitleVi : SPECIMEN_PARTS[0].defaultNoteTitleEn,
+  );
+  const [noteBody, setNoteBody] = React.useState<string>(
+    vi ? SPECIMEN_PARTS[0].defaultNoteBodyVi : SPECIMEN_PARTS[0].defaultNoteBodyEn,
+  );
+  const [saturation, setSaturation] = React.useState<number>(4);
+  const [includeSeal, setIncludeSeal] = React.useState<boolean>(true);
+  const [pinnedNotes, setPinnedNotes] = React.useState<PinnedFieldNote[]>(() =>
+    makeDefaultNotes(locale),
+  );
+  const [history, setHistory] = React.useState<FieldJournalSnapshot[]>([]);
+  const [formError, setFormError] = React.useState<string | null>(null);
+  const [exportStatus, setExportStatus] = React.useState<{ ok: boolean; text: string } | null>(null);
+
+  const pushSnapshot = React.useCallback(() => {
+    setHistory((prev) => [
+      ...prev.slice(-14),
+      { theme, roughness, pigmentHex, selectedPart, pinnedNotes },
+    ]);
+  }, [theme, roughness, pigmentHex, selectedPart, pinnedNotes]);
 
   const activePart = SPECIMEN_PARTS.find((p) => p.id === selectedPart) ?? SPECIMEN_PARTS[0];
   const activePigment = FIELD_PIGMENTS.find((p) => p.value === pigmentHex) ?? FIELD_PIGMENTS[0];
@@ -318,21 +344,64 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
     setSelectedPart(part.id);
     setNoteTitle(vi ? part.defaultNoteTitleVi : part.defaultNoteTitleEn);
     setNoteBody(vi ? part.defaultNoteBodyVi : part.defaultNoteBodyEn);
+    setFormError(null);
     playSound("page");
   };
 
-  // Sync default prefilled title/body when switching locale unless user typed custom text
   React.useEffect(() => {
     const part = SPECIMEN_PARTS.find((p) => p.id === selectedPart) ?? SPECIMEN_PARTS[0];
     setNoteTitle(vi ? part.defaultNoteTitleVi : part.defaultNoteTitleEn);
     setNoteBody(vi ? part.defaultNoteBodyVi : part.defaultNoteBodyEn);
+    setFormError(null);
   }, [vi, selectedPart]);
+
+  const handleThemeChange = (next: InkwellTheme) => {
+    if (next === theme) return;
+    pushSnapshot();
+    setTheme(next);
+    setExportStatus(null);
+    playSound("toggle");
+  };
+
+  const handleRoughnessChange = (next: InkwellRoughness) => {
+    if (next === roughness) return;
+    pushSnapshot();
+    setRoughness(next);
+    setExportStatus(null);
+    playSound("toggle");
+  };
+
+  const handlePigmentChange = (val: string) => {
+    if (val === pigmentHex) return;
+    pushSnapshot();
+    setPigmentHex(val);
+    setExportStatus(null);
+    playSound("toggle");
+  };
 
   const handlePinNote = (e: React.FormEvent) => {
     e.preventDefault();
     const cleanTitle = noteTitle.trim();
     const cleanBody = noteBody.trim();
-    if (!cleanTitle && !cleanBody) return;
+    if (cleanTitle.length < 2) {
+      setFormError(
+        vi
+          ? "Vui lòng nhập tiêu đề ghi chú tối thiểu 2 ký tự trước khi dán vào sổ."
+          : "Please enter a field note title (at least 2 characters) before pinning.",
+      );
+      return;
+    }
+    if (cleanBody.length < 5) {
+      setFormError(
+        vi
+          ? "Vui lòng nhập nội dung quan sát tối thiểu 5 ký tự để thẻ ghi chú có ngữ cảnh."
+          : "Please enter an observation note (at least 5 characters) before pinning.",
+      );
+      return;
+    }
+
+    setFormError(null);
+    pushSnapshot();
 
     const tones: PinnedFieldNote["tone"][] = ["paper", "butter", "sage", "coral"];
     const nextTone = tones[pinnedNotes.length % tones.length];
@@ -343,8 +412,8 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
     const next: PinnedFieldNote = {
       id: `note-${Date.now()}`,
       partId: selectedPart,
-      title: cleanTitle || (vi ? activePart.labelVi : activePart.labelEn),
-      body: cleanBody || (vi ? activePart.noteVi : activePart.noteEn),
+      title: cleanTitle,
+      body: cleanBody,
       medium: theme,
       pigmentName: activePigment.label,
       pigmentHex: activePigment.value,
@@ -359,8 +428,69 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
   };
 
   const removeNote = (id: string) => {
+    pushSnapshot();
     setPinnedNotes((prev) => prev.filter((n) => n.id !== id));
     playSound("toggle");
+  };
+
+  const handleUndo = () => {
+    const last = history[history.length - 1];
+    if (!last) return;
+    setHistory((prev) => prev.slice(0, -1));
+    setTheme(last.theme);
+    setRoughness(last.roughness);
+    setPigmentHex(last.pigmentHex);
+    setSelectedPart(last.selectedPart);
+    setPinnedNotes(last.pinnedNotes);
+    setFormError(null);
+    setExportStatus(null);
+    playSound("toggle");
+  };
+
+  const handleReset = () => {
+    setHistory([]);
+    setRoughness("hand");
+    setPigmentHex(FIELD_PIGMENTS[0].value);
+    setSelectedPart("bloom");
+    setNoteTitle(vi ? SPECIMEN_PARTS[0].defaultNoteTitleVi : SPECIMEN_PARTS[0].defaultNoteTitleEn);
+    setNoteBody(vi ? SPECIMEN_PARTS[0].defaultNoteBodyVi : SPECIMEN_PARTS[0].defaultNoteBodyEn);
+    setSaturation(4);
+    setIncludeSeal(true);
+    setPinnedNotes(makeDefaultNotes(locale));
+    setFormError(null);
+    setExportStatus(null);
+    playSound("page");
+  };
+
+  const handleExportSvg = () => {
+    try {
+      const el = svgRef.current;
+      if (!el) throw new Error("SVG node missing");
+      const clone = el.cloneNode(true) as SVGSVGElement;
+      clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n${new XMLSerializer().serializeToString(clone)}`;
+      const blob = new Blob([xml], { type: "image/svg+xml;charset=utf-8" });
+      const filename = `inkwell-lotus-${theme}-${roughness}.svg`;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      const kb = (blob.size / 1024).toFixed(1);
+      setExportStatus({
+        ok: true,
+        text: vi ? `Đã xuất ${filename} (${kb} KB)` : `Exported ${filename} (${kb} KB)`,
+      });
+      playSound("success");
+    } catch {
+      setExportStatus({
+        ok: false,
+        text: vi ? "Không thể xuất SVG trên trình duyệt này." : "Failed to serialize SVG in this browser.",
+      });
+    }
   };
 
   return (
@@ -372,7 +502,7 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
       <div className="sketchbook-spread grid grid-cols-1 overflow-hidden border-[length:var(--ink-stroke-width)] border-[var(--ink-border)] bg-[var(--ink-surface)] shadow-[0_14px_34px_-18px_var(--ink-shadow-color)] [border-radius:var(--ink-radius-md)] lg:grid-cols-12">
         {/* LEFT SHEET (7 cols): Detailed Interactive Lotus & Dragonfly Botanical Plate */}
         <div className="relative flex flex-col justify-between border-b border-dashed border-[var(--ink-border-subtle)] p-4 sm:p-6 lg:col-span-7 lg:border-r lg:border-b-0">
-          {/* Top Plate Caption Bar */}
+          {/* Top Plate Caption Bar + Real SVG Export */}
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex items-center gap-2">
               <span className="ink-font-serif font-semibold text-[var(--ink-fg)]">
@@ -383,10 +513,29 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
                 {vi ? INKWELL_THEME_META[theme].nameVi : INKWELL_THEME_META[theme].name}
               </span>
             </div>
-            <span className="ink-tabular text-[11px] text-[var(--ink-muted)]">
-              {vi ? "Chọn điểm 1–4 trên tranh" : "Select callouts 1–4 on plate"}
-            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleExportSvg}
+                className="inline-flex cursor-pointer items-center gap-1 border border-[var(--ink-border-subtle)] bg-[var(--ink-surface-alt)]/70 px-2 py-0.5 text-[11px] font-medium text-[var(--ink-fg)] [border-radius:var(--ink-radius-sm)] hover:border-[var(--ink-border)] hover:text-[var(--ink-accent)]"
+              >
+                <DownloadIcon size={12} aria-hidden="true" />
+                <span>{vi ? "Xuất SVG" : "Export SVG"}</span>
+              </button>
+            </div>
           </div>
+          {exportStatus ? (
+            <div
+              role="status"
+              className={`mb-2 px-2.5 py-1 text-[11px] font-medium [border-radius:var(--ink-radius-sm)] ${
+                exportStatus.ok
+                  ? "bg-[var(--ink-wash-b)] text-[var(--ink-fg)]"
+                  : "bg-[var(--ink-wash-a)] text-[var(--ink-danger)]"
+              }`}
+            >
+              {exportStatus.text}
+            </div>
+          ) : null}
 
           {/* Interactive Botanical SVG Stage */}
           <div
@@ -406,6 +555,7 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
             />
 
             <svg
+              ref={svgRef}
               viewBox="0 0 640 420"
               role="img"
               aria-label={
@@ -998,10 +1148,7 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
                       key={id}
                       type="button"
                       aria-pressed={active}
-                      onClick={() => {
-                        setTheme(id);
-                        playSound("toggle");
-                      }}
+                      onClick={() => handleThemeChange(id)}
                       className={`ink-touch inline-flex cursor-pointer items-center gap-1 border px-2 py-1 text-xs font-medium transition-colors [border-radius:var(--ink-radius-sm)] ${
                         active
                           ? "border-[var(--ink-border)] bg-[var(--ink-accent)] text-[var(--ink-accent-fg)]"
@@ -1029,10 +1176,7 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
                   size="sm"
                   aria-label={vi ? "Chọn độ dày ngòi" : "Select nib weight"}
                   value={roughness}
-                  onValueChange={(next) => {
-                    setRoughness(next);
-                    playSound("toggle");
-                  }}
+                  onValueChange={handleRoughnessChange}
                   options={INKWELL_ROUGHNESS_LEVELS.map((lvl) => ({
                     value: lvl,
                     label: ROUGHNESS_LABEL[lvl][locale],
@@ -1050,10 +1194,7 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
                   size="sm"
                   showLabel={false}
                   showHex={false}
-                  onValueChange={(val) => {
-                    setPigmentHex(val);
-                    playSound("toggle");
-                  }}
+                  onValueChange={handlePigmentChange}
                 />
               </div>
             </div>
@@ -1076,19 +1217,32 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
             <div className="space-y-2.5">
               <Input
                 value={noteTitle}
-                onChange={(e) => setNoteTitle(e.target.value)}
+                onChange={(e) => {
+                  setNoteTitle(e.target.value);
+                  if (formError) setFormError(null);
+                }}
                 aria-label={vi ? "Tiêu đề ghi chú" : "Note title"}
+                aria-invalid={Boolean(formError && noteTitle.trim().length < 2)}
                 placeholder={vi ? "Tiêu đề ghi chú..." : "Field note title..."}
                 className="h-9 text-base sm:text-sm"
               />
               <Textarea
                 value={noteBody}
-                onChange={(e) => setNoteBody(e.target.value)}
+                onChange={(e) => {
+                  setNoteBody(e.target.value);
+                  if (formError) setFormError(null);
+                }}
                 aria-label={vi ? "Nội dung quan sát" : "Observation details"}
+                aria-invalid={Boolean(formError && noteBody.trim().length < 5)}
                 placeholder={vi ? "Ghi lại màu mực, độ ẩm giấy hoặc nét bút..." : "Record pigment mix, paper tooth, or stroke note..."}
                 rows={2}
                 className="min-h-[64px] text-base sm:text-sm"
               />
+              {formError ? (
+                <p role="alert" className="text-xs font-medium text-[var(--ink-danger)]">
+                  {formError}
+                </p>
+              ) : null}
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-0.5">
@@ -1114,14 +1268,33 @@ export function FieldSketchbookSpread({ locale }: { locale: Locale }) {
               </label>
             </div>
 
-            <div className="flex items-center justify-between gap-2 pt-1">
-              <span className="text-[11px] text-[var(--ink-muted)]">
-                {vi ? `Đang chọn: ${activePigment.label}` : `Pigment: ${activePigment.label}`}
-              </span>
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  disabled={history.length === 0}
+                  onClick={handleUndo}
+                  className="cursor-pointer border border-[var(--ink-border-subtle)] bg-[var(--ink-surface-alt)]/60 px-2 py-1 text-[11px] font-medium text-[var(--ink-fg)] [border-radius:var(--ink-radius-sm)] hover:border-[var(--ink-border)] disabled:cursor-not-allowed disabled:opacity-45"
+                >
+                  {vi ? "Hoàn tác" : "Undo"}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  className="cursor-pointer border border-transparent px-2 py-1 text-[11px] font-medium text-[var(--ink-muted)] [border-radius:var(--ink-radius-sm)] hover:border-[var(--ink-border-subtle)] hover:text-[var(--ink-fg)]"
+                >
+                  {vi ? "Đặt lại" : "Reset"}
+                </button>
+              </div>
               <Button type="submit" size="sm" variant="primary">
                 {vi ? "Dán vào sổ" : "Pin to Journal"}
               </Button>
             </div>
+            <p className="text-[11px] text-[var(--ink-muted)]">
+              {vi
+                ? `Màu chấm: ${activePigment.label} · Dữ liệu mẫu cục bộ trong trình duyệt.`
+                : `Pigment: ${activePigment.label} · Local demo state only.`}
+            </p>
           </form>
         </div>
       </div>

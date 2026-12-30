@@ -113,12 +113,13 @@ export function ComponentDetailPage({
   const [previewTheme, setPreviewTheme] = React.useState<InkwellTheme>(globalTheme);
   const [previewMode, setPreviewMode] = React.useState<InkwellMode>(globalMode);
   const [previewRoughness, setPreviewRoughness] = React.useState<InkwellRoughness>(globalRoughness);
-  const [copiedUrl, setCopiedUrl] = React.useState(false);
+  const [copyState, setCopyState] = React.useState<"idle" | "copied" | "error">("idle");
 
   React.useEffect(() => {
     setPreviewTheme(globalTheme);
     setPreviewMode(globalMode);
     setPreviewRoughness(globalRoughness);
+    setCopyState("idle");
   }, [globalTheme, globalMode, globalRoughness, slug]);
 
   const isStyleSlug = slug === "inkwell-styles";
@@ -148,14 +149,31 @@ export function ComponentDetailPage({
         ? "Khối Minh Họa"
         : "Blocks";
 
+  const isCustomized =
+    previewTheme !== globalTheme ||
+    previewMode !== globalMode ||
+    previewRoughness !== globalRoughness;
+
+  const resetPlayground = () => {
+    setPreviewTheme(globalTheme);
+    setPreviewMode(globalMode);
+    setPreviewRoughness(globalRoughness);
+  };
+
+  const liveSnippet = isStyleSlug
+    ? `${item.code}\n\n/* Active playground attributes:\n * data-inkwell-theme="${previewTheme}"\n * data-inkwell-mode="${previewMode}"\n * data-inkwell-roughness="${previewRoughness}"\n */`
+    : `<InkwellProvider target="self" theme="${previewTheme}" mode="${previewMode}" roughness="${previewRoughness}">\n  ${item.code.split("\n").join("\n  ")}\n</InkwellProvider>`;
+
   const copyShadcn = async () => {
     try {
-      await navigator.clipboard?.writeText(shadcnCmd);
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard API unavailable");
+      await navigator.clipboard.writeText(shadcnCmd);
+      setCopyState("copied");
+      window.setTimeout(() => setCopyState("idle"), 1800);
     } catch {
-      // ignore
+      setCopyState("error");
+      window.setTimeout(() => setCopyState("idle"), 2600);
     }
-    setCopiedUrl(true);
-    window.setTimeout(() => setCopiedUrl(false), 1600);
   };
 
   return (
@@ -202,8 +220,20 @@ export function ComponentDetailPage({
 
           <div className="flex shrink-0 flex-wrap items-center gap-2 sm:flex-nowrap">
             <Button size="sm" variant="primary" onClick={copyShadcn} className="h-8 whitespace-nowrap">
-              {copiedUrl ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
-              <span>{copiedUrl ? (vi ? "Đã chép lệnh!" : "Copied!") : vi ? "Chép shadcn add" : "Copy shadcn add"}</span>
+              {copyState === "copied" ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
+              <span>
+                {copyState === "copied"
+                  ? vi
+                    ? "Đã chép lệnh!"
+                    : "Copied!"
+                  : copyState === "error"
+                    ? vi
+                      ? "Lỗi clipboard · chép ở dưới"
+                      : "Clipboard blocked · copy below"
+                    : vi
+                      ? "Chép shadcn add"
+                      : "Copy shadcn add"}
+              </span>
             </Button>
             <a
               href={jsonUrl}
@@ -254,6 +284,14 @@ export function ComponentDetailPage({
                 {previewMode === "light" ? <MoonIcon size={14} aria-hidden="true" /> : <SunIcon size={14} aria-hidden="true" />}
                 <span>{previewMode === "light" ? (vi ? "Tối" : "Dark") : vi ? "Sáng" : "Light"}</span>
               </button>
+              <button
+                type="button"
+                disabled={!isCustomized}
+                onClick={resetPlayground}
+                className="inline-flex h-8 shrink-0 cursor-pointer items-center border border-[var(--ink-border-subtle)] bg-[var(--ink-surface)] px-2.5 text-xs font-medium text-[var(--ink-fg)] [border-radius:var(--ink-radius-sm)] hover:border-[var(--ink-border)] disabled:cursor-not-allowed disabled:opacity-45"
+              >
+                {vi ? "Đặt lại" : "Reset"}
+              </button>
             </div>
           </div>
 
@@ -291,7 +329,7 @@ export function ComponentDetailPage({
                 <TabsTrigger value="cli">Standalone CLI</TabsTrigger>
               </TabsList>
               <TabsContent value="jsx">
-                <CodeBlock language="tsx" filename={`${item.slug}.tsx`} code={item.code} />
+                <CodeBlock language="tsx" filename={`${item.slug}.tsx (${previewTheme}/${previewMode}/${previewRoughness})`} code={liveSnippet} />
               </TabsContent>
               <TabsContent value="shadcn">
                 <CodeBlock
